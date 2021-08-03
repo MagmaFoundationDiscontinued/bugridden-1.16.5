@@ -20,6 +20,7 @@ package org.magmafoundation.magma.forge;
 
 import static org.bukkit.Material.normalizeName;
 
+import java.util.HashMap;
 import java.util.Map;
 import java.util.stream.IntStream;
 
@@ -31,6 +32,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
 import org.bukkit.World;
 import org.bukkit.block.banner.PatternType;
 import org.bukkit.craftbukkit.v1_16_R3.enchantments.CraftEnchantment;
@@ -38,6 +40,7 @@ import org.bukkit.craftbukkit.v1_16_R3.potion.CraftPotionEffectType;
 import org.bukkit.craftbukkit.v1_16_R3.util.CraftMagicNumbers;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.EntityType;
+import org.bukkit.entity.Villager;
 import org.bukkit.potion.PotionEffectType;
 import org.magmafoundation.magma.configuration.MagmaConfig;
 import org.magmafoundation.magma.craftbukkit.entity.CraftCustomEntity;
@@ -77,6 +80,7 @@ public class ForgeInject {
         addForgeEnchantments();
         addForgePotions();
         addForgeBannerPatters();
+        addVillagerProfession();
     }
 
     private static void addForgeItems() {
@@ -168,12 +172,25 @@ public class ForgeInject {
             if (environment1 == null) {
                 String name = normalizeName(key.location().toString());
                 int id = i - 1;
-                environment1 = EnumHelper.addEnum(World.Environment.class, name, new Class[]{Integer.TYPE}, new Object[]{id});
+                environment1 = EnumHelper.addEnum(World.Environment.class, name, new Class[] {Integer.TYPE}, new Object[] {id});
                 environment.put(key, environment1);
                 LOGGER.info(String.format("Injected new Forge DimensionType %s.", environment1));
                 i++;
             }
         }
+    }
+
+    private static void addVillagerProfession() {
+        Map<Villager.Profession, ResourceLocation> PROFESSION_MAP = new HashMap();
+        ForgeRegistries.PROFESSIONS.forEach(villagerProfession -> {
+            ResourceLocation resourceLocation = villagerProfession.getRegistryName();
+            String name = normalizeName(resourceLocation.toString());
+            if (!resourceLocation.getNamespace().equals(NamespacedKey.MINECRAFT)) {
+                Villager.Profession profession = EnumHelper.addEnum0(Villager.Profession.class, name, new Class[0]);
+                PROFESSION_MAP.put(profession, resourceLocation);
+                LOGGER.info(String.format("Injected new Forge Villager Profession %s", profession.name()));
+            }
+        });
     }
 
 }

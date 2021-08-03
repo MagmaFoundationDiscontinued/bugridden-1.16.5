@@ -42,6 +42,11 @@ import sun.misc.Unsafe;
 public class EnumHelper {
 
 	@Nullable
+	public static <T extends Enum<?>> T addEnum0(Class<T> enumType, String enumName, Class<?>[] pramsTypes, Object... paramValues) {
+		return addEnum(enumType, enumName, pramsTypes, paramValues);
+	}
+
+	@Nullable
 	public static <T extends Enum<?>> T addEnum(Class<T> enumType, String enumName, Class<?>[] paramTypes, Object[] paramValues) {
 		if (Float.parseFloat(System.getProperty("java.class.version")) != 52.0) {
 			return Java9.addEnum(enumType, enumName, paramTypes, paramValues);
