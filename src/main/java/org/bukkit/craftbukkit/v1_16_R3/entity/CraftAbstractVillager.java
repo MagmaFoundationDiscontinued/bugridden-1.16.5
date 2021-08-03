@@ -20,7 +20,7 @@ public class CraftAbstractVillager extends CraftAgeable implements AbstractVilla
 
     @Override
     public AbstractVillagerEntity getHandle() {
-        return (VillagerEntity) entity;
+        return (AbstractVillagerEntity) entity; // Magma - Modded Villager cast #132
     }
 
     @Override
