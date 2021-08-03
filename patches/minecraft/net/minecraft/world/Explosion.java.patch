@@ -98,7 +98,7 @@
 +                  // CraftBukkit start
 +                  CraftEventFactory.entityDamage = field_77283_e;
 +                  entity.forceExplosionKnockback = false;
-+                  boolean wasDamaged = entity.func_70097_a(this.func_199591_b(), (float) ((int) ((d13 * d13 + d13) / 2.0D * 7.0D * (double) f2 + 1.0D)));
++                  boolean wasDamaged = entity.func_70097_a(this.func_199591_b(), (float) ((int) ((d10 * d10 + d10) / 2.0D * 7.0D * (double) f2 + 1.0D)));
 +                  CraftEventFactory.entityDamage = null;
 +                  if (!wasDamaged && !(entity instanceof TNTEntity || entity instanceof FallingBlockEntity) && !entity.forceExplosionKnockback) {
 +                     continue;
