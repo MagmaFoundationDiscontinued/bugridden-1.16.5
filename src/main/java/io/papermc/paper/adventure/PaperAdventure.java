@@ -156,7 +156,8 @@ public final class PaperAdventure {
     }
 
     public static ITextComponent asVanilla(final Component component) {
-        if (true) return new AdventureComponent(component);
+        // TODO: 03/08/2021 Finish adding Paper.
+//        if (true) return new AdventureComponent(component);
         return ITextComponent.Serializer.fromJson(GSON.serializer().toJsonTree(component));
     }
 
