@@ -35,11 +35,12 @@
              boolean flag = entity.func_70097_a(DamageSource.func_233547_a_(this, entity1), 5.0F);
              if (!flag) {
                 entity.func_241209_g_(i);
-@@ -49,9 +_,9 @@
+@@ -49,9 +_,10 @@
        super.func_230299_a_(p_230299_1_);
        if (!this.field_70170_p.field_72995_K) {
           Entity entity = this.func_234616_v_();
 -         if (entity == null || !(entity instanceof MobEntity) || this.field_70170_p.func_82736_K().func_223586_b(GameRules.field_223599_b)) {
++         // TODO: 17/08/2021 Missing Forge Event {ForgeEventFactory.getMobGriefingEvent}
 +         if (isIncendiary) { // CraftBukkit
              BlockPos blockpos = p_230299_1_.func_216350_a().func_177972_a(p_230299_1_.func_216354_b());
 -            if (this.field_70170_p.func_175623_d(blockpos)) {
