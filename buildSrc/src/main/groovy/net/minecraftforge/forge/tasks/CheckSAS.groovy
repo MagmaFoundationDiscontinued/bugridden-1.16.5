@@ -1,24 +1,22 @@
 package net.minecraftforge.forge.tasks
 
-import java.util.ArrayList
-import java.util.TreeMap
-
 import org.gradle.api.DefaultTask
+import org.gradle.api.file.ConfigurableFileCollection
+import org.gradle.api.file.RegularFileProperty
 import org.gradle.api.tasks.InputFile
 import org.gradle.api.tasks.InputFiles
 import org.gradle.api.tasks.TaskAction
-import org.objectweb.asm.Opcodes
 
-public class CheckSAS extends DefaultTask {
-	@InputFile File inheritance
-	@InputFiles File[] sass
-	
+abstract class CheckSAS extends DefaultTask {
+	@InputFile abstract RegularFileProperty getInheritance()
+	@InputFiles abstract ConfigurableFileCollection getSass()
+
     @TaskAction
     protected void exec() {
 		Util.init()
-		def json = inheritance.json()
-		
-		sass.each { f -> 
+		def json = inheritance.get().asFile.json()
+
+		sass.each { f ->
 			def lines = []
 			f.eachLine { line ->
 				if (line[0] == '\t') return //Skip any tabbed lines, those are ones we add
@@ -27,10 +25,8 @@ public class CheckSAS extends DefaultTask {
 					lines.add(line)
 					return
 				}
-				
 				def comment = idx == -1 ? null : line.substring(idx)
 				if (idx != -1) line = line.substring(0, idx - 1)
-				
 				def (cls, desc) = (line.trim() + '    ').split(' ', -1)
 				cls = cls.replaceAll('\\.', '/')
 				desc = desc.replace('(', ' (')
@@ -39,7 +35,7 @@ public class CheckSAS extends DefaultTask {
 					println('Invalid: ' + line)
 					return
 				}
-				
+
 				//Class SAS
 				if (desc.isEmpty()) {
 					lines.add(cls + (comment == null ? '' : ' ' + comment))
