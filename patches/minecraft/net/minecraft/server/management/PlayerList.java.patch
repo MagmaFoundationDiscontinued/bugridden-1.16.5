@@ -910,7 +910,7 @@
     }
  
     @Nullable
-@@ -799,11 +_,14 @@
+@@ -799,11 +_,15 @@
     }
  
     public void func_193244_w() {
@@ -920,8 +920,9 @@
 +         player.func_192039_O().func_240918_a_(this.field_72400_f.func_191949_aK());
 +         player.func_192039_O().func_192741_b(player); // CraftBukkit - trigger immediate flush of advancements
        }
-+
  
++
++      net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.OnDatapackSyncEvent(this, null));
        this.func_148540_a(new STagsListPacket(this.field_72400_f.func_244266_aF()));
 +      net.minecraftforge.fml.network.NetworkHooks.syncCustomTagTypes(this.field_72400_f.func_244266_aF());
        SUpdateRecipesPacket supdaterecipespacket = new SUpdateRecipesPacket(this.field_72400_f.func_199529_aN().func_199510_b());
