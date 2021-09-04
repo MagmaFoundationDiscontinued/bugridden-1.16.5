@@ -214,23 +214,20 @@
        } else {
           this.func_213293_j(0.0D, 0.1D, 0.0D);
        }
-@@ -603,12 +_,17 @@
+@@ -603,12 +_,14 @@
     }
  
     public boolean func_225609_n_(boolean p_225609_1_) {
 -      return this.func_146097_a(this.field_71071_by.func_70298_a(this.field_71071_by.field_70461_c, p_225609_1_ && !this.field_71071_by.func_70448_g().func_190926_b() ? this.field_71071_by.func_70448_g().func_190916_E() : 1), false, true) != null;
 +      ItemStack stack = field_71071_by.func_70448_g();
-+      if (stack.func_190926_b() || !stack.onDroppedByPlayer(this))
-+         return false;
-+      return net.minecraftforge.common.ForgeHooks
-+          .onPlayerTossEvent(this, this.field_71071_by.func_70298_a(this.field_71071_by.field_70461_c, p_225609_1_ && !this.field_71071_by.func_70448_g().func_190926_b() ? this.field_71071_by.func_70448_g().func_190916_E() : 1),
-+              true) != null;
++      if (stack.func_190926_b() || !stack.onDroppedByPlayer(this)) return false;
++      return net.minecraftforge.common.ForgeHooks.onPlayerTossEvent(this, this.field_71071_by.func_70298_a(this.field_71071_by.field_70461_c, p_225609_1_ && !this.field_71071_by.func_70448_g().func_190926_b() ? this.field_71071_by.func_70448_g().func_190916_E() : 1), true) != null;
     }
  
     @Nullable
     public ItemEntity func_71019_a(ItemStack p_71019_1_, boolean p_71019_2_) {
 -      return this.func_146097_a(p_71019_1_, false, p_71019_2_);
-+      return net.minecraftforge.common.ForgeHooks.onPlayerTossEvent(this, p_71019_1_, false);
++      return net.minecraftforge.common.ForgeHooks.onPlayerTossEvent(this, p_71019_1_, p_71019_2_);
     }
  
     @Nullable
