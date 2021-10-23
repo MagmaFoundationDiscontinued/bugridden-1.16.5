@@ -72,6 +72,7 @@ public class ForgeInject {
             .build());
 
     public static final Logger LOGGER = LogManager.getLogger();
+    public static Map<Villager.Profession, ResourceLocation> PROFESSION_MAP = new HashMap();
 
     public static void injectForge() {
         addForgeItems();
@@ -181,7 +182,6 @@ public class ForgeInject {
     }
 
     private static void addVillagerProfession() {
-        Map<Villager.Profession, ResourceLocation> PROFESSION_MAP = new HashMap();
         ForgeRegistries.PROFESSIONS.forEach(villagerProfession -> {
             ResourceLocation resourceLocation = villagerProfession.getRegistryName();
             String name = normalizeName(resourceLocation.toString());
