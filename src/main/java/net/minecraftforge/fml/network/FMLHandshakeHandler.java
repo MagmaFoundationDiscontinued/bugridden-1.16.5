@@ -37,6 +37,7 @@ import org.apache.logging.log4j.Marker;
 import org.apache.logging.log4j.MarkerManager;
 
 import com.google.common.collect.Maps;
+import org.magmafoundation.magma.api.PlayerAPI;
 
 import java.util.*;
 import java.util.concurrent.CountDownLatch;
@@ -212,6 +213,11 @@ public class FMLHandshakeHandler {
             LOGGER.error(FMLHSMARKER, "Terminating connection with client, mismatched mod list");
             c.get().getNetworkManager().disconnect(new StringTextComponent("Connection closed - mismatched mod channel list"));
             return;
+        }
+        if(!clientModList.getModList().isEmpty() && c.get().getRemoteAddress() != null){
+            PlayerAPI.mods.put(c.get().getRemoteAddress(), clientModList.getModList().size());
+            PlayerAPI.modList.put(c.get().getRemoteAddress(), String.join(", ", clientModList.getModList()));
+            LOGGER.debug(FMLHSMARKER, "Mod list saved for {}", c.get().getRemoteAddress());
         }
         LOGGER.debug(FMLHSMARKER, "Accepted client connection mod list");
     }

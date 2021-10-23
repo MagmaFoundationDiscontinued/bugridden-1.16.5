@@ -37,6 +37,7 @@ public class ServerAPI {
     public static Map<String, Integer> mods = new ConcurrentHashMap<>();
     public static Set<String> modList = new ConcurrentSet<>();
     public static Map<String, String> commands = new ConcurrentHashMap<>();
+    public static Map<net.minecraft.entity.EntityType<?>, String> entityTypeMap = new ConcurrentHashMap<>();
 
     /**
      * How many mods are loaded.

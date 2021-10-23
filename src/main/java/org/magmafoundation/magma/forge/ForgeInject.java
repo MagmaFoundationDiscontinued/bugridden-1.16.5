@@ -42,6 +42,7 @@ import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Villager;
 import org.bukkit.potion.PotionEffectType;
+import org.magmafoundation.magma.api.ServerAPI;
 import org.magmafoundation.magma.configuration.MagmaConfig;
 import org.magmafoundation.magma.craftbukkit.entity.CraftCustomEntity;
 import org.magmafoundation.magma.util.EnumHelper;
@@ -140,6 +141,7 @@ public class ForgeInject {
 
                 NAME_MAP.put(entityname.toLowerCase(), bukkitType);
                 ID_MAP.put((short) entity.getKey().getRegistryName().getNamespace().hashCode(), bukkitType);
+                ServerAPI.entityTypeMap.put(entity.getValue(), entityType);
             }
         });
 

@@ -31,6 +31,7 @@ import net.minecraft.entity.item.TNTEntity;
 import net.minecraft.entity.item.minecart.AbstractMinecartEntity;
 import net.minecraft.entity.item.minecart.ChestMinecartEntity;
 import net.minecraft.entity.item.minecart.CommandBlockMinecartEntity;
+import net.minecraft.entity.item.minecart.ContainerMinecartEntity;
 import net.minecraft.entity.item.minecart.FurnaceMinecartEntity;
 import net.minecraft.entity.item.minecart.HopperMinecartEntity;
 import net.minecraft.entity.item.minecart.MinecartEntity;
@@ -174,6 +175,8 @@ import org.bukkit.util.BoundingBox;
 import org.bukkit.util.NumberConversions;
 import org.bukkit.util.Vector;
 import org.magmafoundation.magma.craftbukkit.entity.CraftCustomEntity;
+import org.magmafoundation.magma.craftbukkit.entity.CraftCustomMinecart;
+import org.magmafoundation.magma.craftbukkit.entity.CraftCustomMinecartConatiner;
 import org.magmafoundation.magma.craftbukkit.entity.CraftFakePlayer;
 
 public abstract class CraftEntity implements org.bukkit.entity.Entity {
@@ -387,6 +390,7 @@ public abstract class CraftEntity implements org.bukkit.entity.Entity {
             else if (entity instanceof SpawnerMinecartEntity) { return new CraftMinecartMobSpawner(server, (SpawnerMinecartEntity) entity); }
             else if (entity instanceof MinecartEntity) { return new CraftMinecartRideable(server, (MinecartEntity) entity); }
             else if (entity instanceof CommandBlockMinecartEntity) { return new CraftMinecartCommand(server, (CommandBlockMinecartEntity) entity); }
+            else { return new CraftMinecart(server, (AbstractMinecartEntity) entity); }
         } else if (entity instanceof HangingEntity) {
             if (entity instanceof PaintingEntity) { return new CraftPainting(server, (PaintingEntity) entity); }
             else if (entity instanceof ItemFrameEntity) { return new CraftItemFrame(server, (ItemFrameEntity) entity); }
@@ -399,8 +403,10 @@ public abstract class CraftEntity implements org.bukkit.entity.Entity {
         else if (entity instanceof AreaEffectCloudEntity) { return new CraftAreaEffectCloud(server, (AreaEffectCloudEntity) entity); }
         else if (entity instanceof EvokerFangsEntity) { return new CraftEvokerFangs(server, (EvokerFangsEntity) entity); }
         else if (entity instanceof LlamaSpitEntity) { return new CraftLlamaSpit(server, (LlamaSpitEntity) entity); }
-        // CHECKSTYLE:ON
+        else if (entity instanceof AbstractMinecartEntity) { return new CraftCustomMinecart(server, (AbstractMinecartEntity) entity); }
+        else if (entity instanceof ContainerMinecartEntity) { return new CraftCustomMinecartConatiner(server, (ContainerMinecartEntity) entity); }
         return  new CraftCustomEntity(server, entity);
+        // CHECKSTYLE:ON
     }
 
     @Override
