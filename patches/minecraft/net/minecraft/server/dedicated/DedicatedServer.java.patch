@@ -221,12 +221,11 @@
     }
  
     public boolean func_230537_U_() {
-@@ -280,7 +_,7 @@
-       if (this.field_71342_m != null) {
+@@ -281,6 +_,7 @@
           this.field_71342_m.func_219591_b();
        }
--
-+      System.exit(0); // CraftBukkit
+ 
++      Runtime.getRuntime().halt(0);
     }
  
     public void func_71190_q(BooleanSupplier p_71190_1_) {

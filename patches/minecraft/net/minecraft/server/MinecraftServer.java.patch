@@ -422,14 +422,6 @@
        if (this.func_147137_ag() != null) {
           this.func_147137_ag().func_151268_b();
        }
-@@ -551,6 +_,7 @@
-          field_147145_h.info("Saving players");
-          this.field_71318_t.func_72389_g();
-          this.field_71318_t.func_72392_r();
-+         try { Thread.sleep(100); } catch (InterruptedException ex) {} // CraftBukkit - SPIGOT-625 - give server at least a chance to send packets
-       }
- 
-       field_147145_h.info("Saving worlds");
 @@ -563,13 +_,17 @@
  
        this.func_213211_a(false, true, false);
@@ -602,21 +594,17 @@
           this.func_71228_a(crashreport);
        } finally {
           try {
-@@ -670,6 +_,14 @@
+@@ -670,7 +_,10 @@
           } catch (Throwable throwable) {
              field_147145_h.error("Exception stopping the server", throwable);
           } finally {
-+            org.spigotmc.WatchdogThread.doStop(); // Spigot
 +            net.minecraftforge.fml.server.ServerLifecycleHooks.handleServerStopped(this);
-+            // CraftBukkit start - Restore terminal to original settings
-+            try {
-+               reader.getTerminal().restore();
-+            } catch (Exception ignored) {
-+            }
-+            // CraftBukkit end
++            org.spigotmc.WatchdogThread.doStop(); // Spigot
              this.func_71240_o();
++            Runtime.getRuntime().halt(0);
           }
  
+       }
 @@ -678,8 +_,15 @@
     }
  
