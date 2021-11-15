@@ -176,7 +176,7 @@ project(':forge') {
         VERSION_JSON = project(':mcp').file('build/mcp/downloadJson/version.json')
         BINPATCH_TOOL = 'net.minecraftforge:binarypatcher:1.0.12:fatjar'
         INSTALLER_TOOLS = 'net.minecraftforge:installertools:1.2.6'
-        FORGE_VERSION = '36.2.8'
+        FORGE_VERSION = '36.2.9'
     }
 
     if (System.getenv("STABLE_BUILD") != null) {
