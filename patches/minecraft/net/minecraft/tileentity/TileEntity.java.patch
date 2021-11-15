@@ -8,7 +8,7 @@
  import net.minecraft.network.play.server.SUpdateTileEntityPacket;
  import net.minecraft.util.Mirror;
  import net.minecraft.util.ResourceLocation;
-@@ -15,20 +_,34 @@
+@@ -15,20 +_,35 @@
  import net.minecraftforge.api.distmarker.OnlyIn;
  import org.apache.logging.log4j.LogManager;
  import org.apache.logging.log4j.Logger;
@@ -43,6 +43,7 @@
 +      super(TileEntity.class);
        this.field_200663_e = p_i48289_1_;
 +      this.gatherCapabilities();
++      persistentDataContainer = new CraftPersistentDataContainer(DATA_TYPE_REGISTRY);
     }
  
     @Nullable
@@ -53,7 +54,7 @@
 +      if (p_230337_2_.func_74764_b("ForgeData")) this.customTileData = p_230337_2_.func_74775_l("ForgeData");
 +      if (getCapabilities() != null && p_230337_2_.func_74764_b("ForgeCaps")) deserializeCaps(p_230337_2_.func_74775_l("ForgeCaps"));
 +      // CraftBukkit start - read container
-+      this.persistentDataContainer = new CraftPersistentDataContainer(DATA_TYPE_REGISTRY);
++      this.persistentDataContainer.clear(); // Paper - clear instead of reinitialize
 +      INBT persistentDataTag = p_230337_2_.func_74781_a("PublicBukkitValues");
 +      if (persistentDataTag instanceof CompoundNBT) {
 +         this.persistentDataContainer.putAll((CompoundNBT) persistentDataTag);
@@ -113,14 +114,18 @@
     public void func_222814_r() {
        if (!this.field_222816_g) {
           this.field_222816_g = true;
-@@ -183,4 +_,10 @@
+@@ -183,4 +_,14 @@
           }, this::func_174877_v);
        }
     }
 +
 +   // CraftBukkit start
++   // Paper start
 +   public InventoryHolder getOwner() {
-+      return InventoryHelper.getHolder(field_145850_b, field_174879_c);
++      return getOwner(true);
++   }
++   public InventoryHolder getOwner(boolean useSnapshot){
++      return InventoryHelper.getHolder(field_145850_b, field_174879_c, useSnapshot);
 +   }
 +   // CraftBukkit start
  }

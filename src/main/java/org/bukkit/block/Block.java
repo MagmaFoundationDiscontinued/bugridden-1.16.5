@@ -1,6 +1,7 @@
 package org.bukkit.block;
 
 import java.util.Collection;
+
 import org.bukkit.Chunk;
 import org.bukkit.FluidCollisionMode;
 import org.bukkit.Location;
@@ -268,6 +269,16 @@ public interface Block extends Metadatable {
      */
     @NotNull
     BlockState getState();
+
+    // Paper start
+    /**
+     * @param useSnapshot if this block is a TE, should we create a fully copy of the TileEntity
+     * @return BlockState with the current state of this block
+     * @see #getState() optionally disables use of snapshot, to operate on real block data
+     */
+    @NotNull
+    BlockState getState(boolean useSnapshot);
+    // Paper end
 
     /**
      * Returns the biome that this block resides in

@@ -42,8 +42,8 @@ public class InventoryHelper {
      * @param tileEntity The Tile entity
      * @return {@link InventoryHolder} or {@link CraftCustomInventory}
      */
-    public static InventoryHolder getHolder(TileEntity tileEntity) {
-        return getHolder(tileEntity.getLevel(), tileEntity.getBlockPos());
+    public static InventoryHolder getHolder(TileEntity tileEntity, boolean useSnapshot) {
+        return getHolder(tileEntity.getLevel(), tileEntity.getBlockPos(), useSnapshot);
     }
 
     /**
@@ -53,7 +53,7 @@ public class InventoryHelper {
      * @param pos The tile entity block position
      * @return {@link InventoryHolder} or {@link CraftCustomInventory}
      */
-    public static InventoryHolder getHolder(World world, BlockPos pos) {
+    public static InventoryHolder getHolder(World world, BlockPos pos, Boolean useSnapshot) {
         if (world == null) {
             return null;
         }
@@ -64,7 +64,7 @@ public class InventoryHelper {
             return null;
         }
         // Spigot end
-        org.bukkit.block.BlockState state = block.getState();
+        org.bukkit.block.BlockState state = block.getState(useSnapshot);
         if (state instanceof InventoryHolder) {
             return (InventoryHolder) state;
             // Magma start - add forge inventory support
@@ -88,7 +88,7 @@ public class InventoryHelper {
         try {
             return inventory.getOwner();
         } catch (AbstractMethodError error) {
-            return (inventory instanceof TileEntity) ? getHolder((TileEntity) inventory) : null;
+            return (inventory instanceof TileEntity) ? getHolder((TileEntity) inventory, true) : null;
         }
     }
 
