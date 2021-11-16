@@ -20,7 +20,11 @@ import org.bukkit.configuration.file.YamlConfiguration;
 
 import net.minecraft.server.MinecraftServer;
 
-public class PaperConfig {
+
+// TODO: Rename to PaperConfig
+// This has been changed to stop PaperLib from detecting it as a Paper server.
+// We don't have enough api implementations to support this.
+public class PaperConfigNR {
 
     private static File CONFIG_FILE;
     private static final String HEADER = "This is the main configuration file for Paper.\n"
@@ -61,7 +65,7 @@ public class PaperConfig {
 
         version = getInt("config-version", 20);
         set("config-version", 20);
-        readConfig(PaperConfig.class, null);
+        readConfig(PaperConfigNR.class, null);
     }
 
     protected static void logError(String s) {

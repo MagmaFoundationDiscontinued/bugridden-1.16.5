@@ -1,6 +1,6 @@
 package com.destroystokyo.paper;
 
-import static com.destroystokyo.paper.PaperConfig.log;
+import static com.destroystokyo.paper.PaperConfigNR.log;
 
 import java.util.List;
 
@@ -17,14 +17,14 @@ public class PaperWorldConfig {
 	public PaperWorldConfig(String worldName, SpigotWorldConfig spigotConfig) {
 		this.worldName = worldName;
 		this.spigotConfig = spigotConfig;
-		this.config = PaperConfig.config;
+		this.config = PaperConfigNR.config;
 		init();
 	}
 
 	public void init() {
-		this.config = PaperConfig.config; // grab updated reference
+		this.config = PaperConfigNR.config; // grab updated reference
 		log("-------- World Settings For [" + worldName + "] --------");
-		PaperConfig.readConfig(PaperWorldConfig.class, this);
+		PaperConfigNR.readConfig(PaperWorldConfig.class, this);
 	}
 
 	private void set(String path, Object val) {
