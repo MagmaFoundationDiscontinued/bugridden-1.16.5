@@ -43,7 +43,7 @@ public class RemapperUtils {
 	private static final Map<String, Boolean> classNeedRemap = new ConcurrentHashMap<>();
 
 	public static String reverseMapExternal(Class<?> name) {
-		return reverseMap(name).replace('$', '.').replace('/', '.');
+		return reverseMap(name).replace('/', '.');
 	}
 
 	public static String reverseMap(Class<?> name) {

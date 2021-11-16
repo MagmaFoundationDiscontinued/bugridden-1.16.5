@@ -63,7 +63,7 @@ public class MappingLoader {
 
 			// Load Mappings
 			Map<String, String> relocations = new HashMap<>();
-			relocations.put("net.minecraft.server", "net.minecraft.server" + Magma.getBukkitVersion());
+			relocations.put("net.minecraft.server", "net.minecraft.server." + Magma.getBukkitVersion());
 			jarMappingGlobal.loadMappings(new BufferedReader(new InputStreamReader(Magma.class.getClassLoader().getResourceAsStream("mappings/nms.srg"))), new MavenShade(relocations), null, false);
 
 			fieldPackages = JarMapping.class.getDeclaredField("packages");
