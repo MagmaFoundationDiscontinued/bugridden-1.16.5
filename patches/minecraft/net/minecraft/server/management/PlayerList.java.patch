@@ -558,7 +558,7 @@
        serverplayerentity.func_145769_d(p_232644_1_.func_145782_y());
        serverplayerentity.func_184819_a(p_232644_1_.func_184591_cq());
  
-@@ -431,48 +_,108 @@
+@@ -431,48 +_,109 @@
           serverplayerentity.func_184211_a(s);
        }
  
@@ -657,7 +657,6 @@
 -      serverworld1.func_217433_d(serverplayerentity);
 -      this.field_72404_b.add(serverplayerentity);
 -      this.field_177454_f.put(serverplayerentity.func_110124_au(), serverplayerentity);
--      serverplayerentity.func_71116_b();
 +      if (!p_232644_1_.field_71135_a.isDisconnected()) {
 +         worldserver1.func_217433_d(serverplayerentity);
 +         this.field_72404_b.add(serverplayerentity);
@@ -665,6 +664,7 @@
 +         this.field_177454_f.put(serverplayerentity.func_110124_au(), serverplayerentity);
 +      }
 +      // serverplayerentity.addSelfToInternalCraftingInventory();
+       serverplayerentity.func_71116_b();
        serverplayerentity.func_70606_j(serverplayerentity.func_110143_aJ());
 +      net.minecraftforge.fml.hooks.BasicEventHooks.firePlayerRespawnEvent(serverplayerentity, conqueredEnd);
        if (flag2) {
