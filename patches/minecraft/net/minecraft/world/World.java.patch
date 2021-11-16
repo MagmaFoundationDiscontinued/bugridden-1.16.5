@@ -160,6 +160,18 @@
     }
  
     public boolean func_201670_d() {
+@@ -155,6 +_,11 @@
+       return this.func_212866_a_(p_175726_1_.func_177958_n() >> 4, p_175726_1_.func_177952_p() >> 4);
+    }
+ 
++   // Magma: NMS compatibility
++   public Chunk getChunkAt(int chunkX, int chunkZ) {
++      return this.func_212866_a_(chunkX, chunkZ);
++   }
++
+    public Chunk func_212866_a_(int p_212866_1_, int p_212866_2_) {
+       return (Chunk)this.func_217348_a(p_212866_1_, p_212866_2_, ChunkStatus.field_222617_m);
+    }
 @@ -173,6 +_,17 @@
     }
  
