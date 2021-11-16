@@ -44,6 +44,7 @@ import net.minecraftforge.registries.ObjectHolderRegistry;
 import net.minecraftforge.versions.forge.ForgeVersion;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.magmafoundation.magma.api.ServerAPI;
 
 import java.util.Arrays;
 import java.util.Collection;
@@ -190,6 +191,8 @@ public class ModLoader
             throw new LoadingFailedException(loadingExceptions);
         }
         modList.setLoadedMods(modContainers);
+        ServerAPI.mods.put("mods", modList.size());
+        modList.getMods().forEach(modInfo -> ServerAPI.modList.add(modInfo.getModId()));
         statusConsumer.ifPresent(c->c.accept(String.format("Constructing %d mods", modList.size())));
         dispatchAndHandleError(ModLoadingStage.CONSTRUCT, syncExecutor, parallelExecutor, periodicTask);
         statusConsumer.ifPresent(c->c.accept("Creating registries"));

@@ -68,7 +68,7 @@ public class MagmaCommand extends Command {
 
         switch (args[0].toLowerCase()) {
             case "mods":
-                sender.sendMessage(ChatColor.GREEN + "" + ServerAPI.getModSize() + " " + ServerAPI.getModList());
+                sender.sendMessage("Server Mods ("+ ServerAPI.getModSize() + "): "+ ChatColor.GREEN + ServerAPI.getModList());
                 break;
             case "playermods":
                 if (args.length == 1) {
@@ -78,7 +78,7 @@ public class MagmaCommand extends Command {
 
                 Player player = Bukkit.getPlayer(args[1].toString());
                 if (player != null) {
-                    sender.sendMessage(ChatColor.GREEN + "" + PlayerAPI.getModSize(player) + " " + PlayerAPI.getModlist(player));
+                    sender.sendMessage(player.getName() + " Mods ("+ PlayerAPI.getModSize(player) + "): "+ ChatColor.GREEN + PlayerAPI.getModlist(player));
                 } else {
                     sender.sendMessage(ChatColor.RED + "The player [" + args[1] + "] is not online.");
                 }
