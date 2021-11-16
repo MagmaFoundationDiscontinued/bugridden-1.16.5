@@ -18,5 +18,5 @@ jobs:
       - uses: actions/upload-artifact@v2.2.2
         with:
           name: Builds
-          path: build/distributions/*server.*
+          path: projects/magma/build/libs/*installer*.jar
 
