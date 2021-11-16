@@ -187,7 +187,7 @@ public final class CraftScoreboard implements org.bukkit.scoreboard.Scoreboard {
     public Team registerNewTeam(String name) throws IllegalArgumentException {
         Validate.notNull(name, "Team name cannot be null");
         Validate.isTrue(name.length() <= 16, "Team name '" + name + "' is longer than the limit of 16 characters");
-        Validate.isTrue(board.getPlayersTeam(name) == null, "Team name '" + name + "' is already in use");
+        Validate.isTrue(board.getPlayerTeam(name) == null, "Team name '" + name + "' is already in use");
 
         return new CraftTeam(this, board.addPlayerTeam(name));
     }

@@ -172,7 +172,7 @@ final class CraftTeam extends CraftScoreboardComponent implements Team {
     public void setCanSeeFriendlyInvisibles(boolean enabled) throws IllegalStateException {
         CraftScoreboard scoreboard = checkState();
 
-        team.setSeeFriendlyInvisibles(enabled);
+        team.setAllowFriendlyFire(enabled);
     }
 
     @Override
@@ -259,7 +259,7 @@ final class CraftTeam extends CraftScoreboardComponent implements Team {
 
     @Override
     public boolean hasEntry(String entry) throws IllegalArgumentException, IllegalStateException {
-        Validate.notNull("Entry cannot be null");
+        Validate.notNull(entry,"Entry cannot be null");
 
         CraftScoreboard scoreboard = checkState();
 
@@ -340,7 +340,7 @@ final class CraftTeam extends CraftScoreboardComponent implements Team {
 
     @Override
     CraftScoreboard checkState() throws IllegalStateException {
-        if (getScoreboard().board.getPlayersTeam(team.getName()) == null) {
+        if (getScoreboard().board.getPlayerTeam(team.getName()) == null) {
             throw new IllegalStateException("Unregistered scoreboard component");
         }
 
