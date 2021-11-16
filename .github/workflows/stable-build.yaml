@@ -12,7 +12,7 @@ jobs:
           submodules: recursive
       - uses: gradle/wrapper-validation-action@v1.0.3
       - run: chmod +x ./gradlew
-      - run: ./gradlew setup installerJar
+      - run: ./gradlew setup installerJar githubRelease
         env:
           STABLE_BUILD: 1
       - uses: actions/upload-artifact@v2.2.2
