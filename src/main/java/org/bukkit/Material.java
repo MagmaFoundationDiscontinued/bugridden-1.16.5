@@ -3644,7 +3644,10 @@ public enum Material implements Keyed {
     @NotNull
     @Override
     public NamespacedKey getKey() {
-        Validate.isTrue(!legacy, "Cannot get key of Legacy Material");
+//        Validate.isTrue(!legacy, "Cannot get key of Legacy Material");
+        if(legacy){
+            return keyForge;
+        }
         return key;
     }
 
