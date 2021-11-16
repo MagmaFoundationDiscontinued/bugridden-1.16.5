@@ -82,6 +82,7 @@ import org.bukkit.block.data.type.WallSign;
 import org.bukkit.material.MaterialData;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.magmafoundation.magma.util.EnumHelper;
 
 /**
  * An enum of all material IDs accepted by the official server and client
@@ -3516,6 +3517,7 @@ public enum Material implements Keyed {
     public static final String LEGACY_PREFIX = "LEGACY_";
 
     private final int id;
+    private int forgeBlockID;
     private final Constructor<? extends MaterialData> ctor;
     private static final Map<String, Material> BY_NAME = Maps.newHashMap();
     private final int maxStack;
@@ -3524,8 +3526,28 @@ public enum Material implements Keyed {
     private final boolean legacy;
     private final NamespacedKey key;
 
+    private String modName;
+    private NamespacedKey keyForge;
+    private boolean isForgeBlock = false;
+
     private Material(final int id) {
         this(id, 64);
+    }
+
+    private Material(final int id, boolean flag) {
+        this(id, 64);
+        this.isForgeBlock = flag;
+    }
+
+    private Material(final int id, boolean flag, String modName) {
+        this(id, flag, modName, null);
+    }
+
+    private Material(final int id, boolean flag, String modName, NamespacedKey keyForge) {
+        this(id, 64);
+        this.isForgeBlock = flag;
+        this.modName = modName;
+        this.keyForge = keyForge == null ? new NamespacedKey(modName, this.name().toLowerCase(Locale.ROOT).substring(modName.length() + 1)) : keyForge;
     }
 
     private Material(final int id, final int stack) {
@@ -3546,11 +3568,16 @@ public enum Material implements Keyed {
 
     private Material(final int id, final int stack, final int durability, /*@NotNull*/ final Class<?> data) {
         this.id = id;
+        this.forgeBlockID = id;
         this.durability = (short) durability;
         this.maxStack = stack;
         this.data = data;
         this.legacy = this.name().startsWith(LEGACY_PREFIX);
         this.key = NamespacedKey.minecraft(this.name().toLowerCase(Locale.ROOT));
+        if (this.modName == null) {
+            this.modName = "minecraft";
+            this.keyForge = this.key;
+        }
         // try to cache the constructor for this material
         try {
             if (MaterialData.class.isAssignableFrom(data)) {
@@ -3566,6 +3593,33 @@ public enum Material implements Keyed {
     }
 
     /**
+     * Gets the ForgeBlock ID of this Material
+     *
+     * @return ID of this material's Block
+     */
+
+    public int getForgeBlockID() {
+        return forgeBlockID;
+    }
+
+    /**
+     * Gets the mod that add the material
+     * @return the mod name
+     */
+    public String getModName() {
+        return modName;
+    }
+
+    /**
+     * Gets the correct NamespacedKey (modName:blockName)
+     * @return correct NamespacedKey
+     */
+    public NamespacedKey getKeyForge() {
+        return keyForge;
+    }
+
+
+    /**
      * Do not use for any reason.
      *
      * @return ID of this material
@@ -3573,7 +3627,7 @@ public enum Material implements Keyed {
      */
     @Deprecated
     public int getId() {
-        Validate.isTrue(legacy, "Cannot get ID of Modern Material");
+        if(!legacy && !isForgeBlock) return -1;
         return id;
     }
 
@@ -4462,9 +4516,16 @@ public enum Material implements Keyed {
             //</editor-fold>
                 return true;
             default:
-                return 0 <= id && id < 256;
+                return (0 <= id && id < 256) || isForgeBlock;
         }
     }
+
+    /**
+     * Checks if this Material is a forge block
+     *
+     * @return true if this material is a forge block
+     */
+    public boolean isForgeBlock() { return isForgeBlock; }
 
     /**
      * Checks if this Material is edible.
@@ -8625,11 +8686,22 @@ public enum Material implements Keyed {
         return name.toUpperCase(java.util.Locale.ENGLISH).replaceAll("(:|\\s)", "_").replaceAll("\\W", "");
     }
 
-    @javax.annotation.Nullable
-    public static Material addMaterial(Material material) {
-        BY_NAME.put(normalizeName(material.name()), material);
-        BY_NAME.put("X" + String.valueOf(material.id), material);
-        return material;
+    public static Material addMaterial(String materialName, int id, boolean isBlock, String modName, NamespacedKey keyForge) {
+        if (isBlock) {
+            Material material = BY_NAME.get(materialName);
+            if (material != null) {
+                material.forgeBlockID = id;
+                material.isForgeBlock = true;
+            } else {
+                material = (Material) EnumHelper.addEnum(Material.class, materialName, new Class[] {Integer.TYPE, Boolean.TYPE, String.class, NamespacedKey.class}, new Object[] {id, true, modName, keyForge});
+            }
+            BY_NAME.put(materialName, material);
+            return material;
+        } else {
+            Material material = (Material) EnumHelper.addEnum(Material.class, materialName, new Class[] {Integer.TYPE, Boolean.TYPE, String.class, NamespacedKey.class}, new Object[] {id, false, modName, keyForge});
+            BY_NAME.put(materialName, material);
+            return material;
+        }
     }
     // Magma - end
 

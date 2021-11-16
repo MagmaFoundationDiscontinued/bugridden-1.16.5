@@ -38,6 +38,7 @@ import org.bukkit.block.banner.PatternType;
 import org.bukkit.craftbukkit.v1_16_R3.enchantments.CraftEnchantment;
 import org.bukkit.craftbukkit.v1_16_R3.potion.CraftPotionEffectType;
 import org.bukkit.craftbukkit.v1_16_R3.util.CraftMagicNumbers;
+import org.bukkit.craftbukkit.v1_16_R3.util.CraftNamespacedKey;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Villager;
@@ -92,7 +93,7 @@ public class ForgeInject {
             Item item = registryKeyItemEntry.getValue();
             if(!resourceLocation.getNamespace().equals("minecraft")) {
                 String materialName = normalizeName(registryKeyItemEntry.getKey().toString()).replace("RESOURCEKEYMINECRAFT_ITEM__", "");
-                Material material = Material.addMaterial(EnumHelper.addEnum(Material.class, materialName, new Class[] {Integer.TYPE, Integer.TYPE}, new Object[] {Item.getId(item), item.getMaxStackSize()}));
+                Material material = Material.addMaterial(materialName, Item.getId(item), false, resourceLocation.getNamespace(), CraftNamespacedKey.fromMinecraft(resourceLocation));
                 CraftMagicNumbers.ITEM_MATERIAL.put(item, material);
                 CraftMagicNumbers.MATERIAL_ITEM.put(material, item);
                 if (MagmaConfig.instance.debugPrintBukkitMatterials.getValues()) {
@@ -113,7 +114,7 @@ public class ForgeInject {
             Block block = registryKeyBlockEntry.getValue();
             if(!resourceLocation.getNamespace().equals("minecraft")) {
                 String materialName = normalizeName(registryKeyBlockEntry.getKey().toString()).replace("RESOURCEKEYMINECRAFT_BLOCK__", "");
-                Material material = Material.addMaterial(EnumHelper.addEnum(Material.class, materialName, new Class[]{Integer.TYPE}, new Object[]{Item.getId(block.asItem())}));
+                Material material = Material.addMaterial(materialName, Item.getId(block.asItem()), true, resourceLocation.getNamespace(), CraftNamespacedKey.fromMinecraft(resourceLocation));
                 CraftMagicNumbers.BLOCK_MATERIAL.put(block, material);
                 CraftMagicNumbers.MATERIAL_BLOCK.put(material, block);
                 if (MagmaConfig.instance.debugPrintBukkitMatterials.getValues()) {
