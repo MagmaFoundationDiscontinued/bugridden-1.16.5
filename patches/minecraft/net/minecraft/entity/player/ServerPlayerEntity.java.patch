@@ -293,7 +293,7 @@
        } catch (Throwable throwable) {
           CrashReport crashreport = CrashReport.func_85055_a(throwable, "Ticking player");
           CrashReportCategory crashreportcategory = crashreport.func_85058_a("Player being ticked");
-@@ -469,15 +_,43 @@
+@@ -469,15 +_,31 @@
     }
  
     private void func_184849_a(ScoreCriteria p_184849_1_, int p_184849_2_) {
@@ -313,23 +313,11 @@
 +      if (this.field_70729_aU) {
 +         return;
 +      }
-+      java.util.List<org.bukkit.inventory.ItemStack> loot = new java.util.ArrayList<org.bukkit.inventory.ItemStack>(this.field_71071_by.func_70302_i_());
-+      boolean keepInventory = this.field_70170_p.func_82736_K().func_223586_b(GameRules.field_223600_c) || this.func_175149_v();
-+      if (!keepInventory) {
-+         for (ItemStack item : this.field_71071_by.getContents()) {
-+            if (!item.func_190926_b() && !EnchantmentHelper.func_190939_c(item)) {
-+               loot.add(CraftItemStack.asCraftMirror(item));
-+            }
-+         }
-+      }
-+      // SPIGOT-5071: manually add player loot tables (SPIGOT-5195 - ignores keepInventory rule)
-+      this.func_213354_a(p_70645_1_, this.field_110153_bc > 0);
-+      loot.addAll(this.drops);
-+      this.drops.clear(); // SPIGOT-5188: make sure to clear
++      boolean keepInventory = this.field_70170_p.func_82736_K().func_223586_b(GameRules.field_223600_c);
 +
 +      ITextComponent defaultMessage = this.func_110142_aN().func_151521_b();
 +      String deathmessage = defaultMessage.getString();
-+      org.bukkit.event.entity.PlayerDeathEvent event = CraftEventFactory.callPlayerDeathEvent(this, loot, PaperAdventure.asAdventure(defaultMessage), defaultMessage.getString(), keepInventory); // Paper - Adventure
++      org.bukkit.event.entity.PlayerDeathEvent event = CraftEventFactory.callPlayerDeathEvent(this, this.drops, PaperAdventure.asAdventure(defaultMessage), defaultMessage.getString(), keepInventory); // Paper - Adventure
 +      // SPIGOT-943 - only call if they have an inventory open
 +      if (this.field_71070_bA != this.field_71069_bz) {
 +         this.func_71128_l();
@@ -340,20 +328,23 @@
           this.field_71135_a.func_211148_a(new SCombatPacket(this.func_110142_aN(), SCombatPacket.Event.ENTITY_DIED, itextcomponent), (p_212356_2_) -> {
              if (!p_212356_2_.isSuccess()) {
                 int i = 256;
-@@ -509,11 +_,20 @@
+@@ -509,11 +_,24 @@
           this.func_241157_eT_();
        }
  
 -      if (!this.func_175149_v()) {
--         this.func_213345_d(p_70645_1_);
++      if(!this.func_175149_v()){
+          this.func_213345_d(p_70645_1_);
+       }
+ 
+-      this.func_96123_co().func_197893_a(ScoreCriteria.field_96642_c, this.func_195047_I_(), Score::func_96648_a);
 +      // SPIGOT-5478 must be called manually now
 +      this.func_226294_cV_();
 +      // we clean the player's inventory after the EntityDeathEvent is called so plugins can get the exact state of the inventory.
 +      if (!event.getKeepInventory()) {
 +         this.field_71071_by.func_174888_l();
-       }
- 
--      this.func_96123_co().func_197893_a(ScoreCriteria.field_96642_c, this.func_195047_I_(), Score::func_96648_a);
++      }
++
 +      //      this.getWorldScoreboard().forAllObjectives(ScoreCriteria.DEATH_COUNT, this.getScoreboardName(), Score::incrementScore);
 +      this.func_175399_e(this); // Remove spectated target
 +      // CraftBukkit end
