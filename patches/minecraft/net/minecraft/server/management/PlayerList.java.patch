@@ -558,7 +558,7 @@
        serverplayerentity.func_145769_d(p_232644_1_.func_145782_y());
        serverplayerentity.func_184819_a(p_232644_1_.func_184591_cq());
  
-@@ -431,48 +_,109 @@
+@@ -431,48 +_,108 @@
           serverplayerentity.func_184211_a(s);
        }
  
@@ -663,7 +663,6 @@
 +         this.playersByName.put(serverplayerentity.func_195047_I_().toLowerCase(java.util.Locale.ROOT), serverplayerentity); // Spigot
 +         this.field_177454_f.put(serverplayerentity.func_110124_au(), serverplayerentity);
 +      }
-+      // serverplayerentity.addSelfToInternalCraftingInventory();
        serverplayerentity.func_71116_b();
        serverplayerentity.func_70606_j(serverplayerentity.func_110143_aJ());
 +      net.minecraftforge.fml.hooks.BasicEventHooks.firePlayerRespawnEvent(serverplayerentity, conqueredEnd);

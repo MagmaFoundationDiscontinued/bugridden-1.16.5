@@ -383,16 +383,9 @@
              iterator.remove();
           }
  
-@@ -807,17 +_,51 @@
-       return this.field_70713_bf.get(p_70660_1_);
+@@ -808,16 +_,45 @@
     }
  
-+   // Magma start
-+   public boolean addPotionEffect(EffectInstance effectInstanceIn, EntityPotionEffectEvent.Cause cause) {
-+      return addEffect(effectInstanceIn, org.bukkit.event.entity.EntityPotionEffectEvent.Cause.UNKNOWN);
-+   }
-+   // Magma end
-+
     public boolean func_195064_c(EffectInstance p_195064_1_) {
 -      if (!this.func_70687_e(p_195064_1_)) {
 +      // CraftBkkit start
@@ -435,6 +428,7 @@
 +            // CraftBukkit start
 +         // } else if (effectinstance.combine(effectInstanceIn)) {
 +         } else if (event.isOverride()) {
++            effectinstance.func_199308_a(effectInstanceIn);
              this.func_70695_b(effectinstance, true);
 +            // CraftBukkit end
              return true;
@@ -687,9 +681,9 @@
 -            this.func_195064_c(new EffectInstance(Effects.field_76426_n, 800, 0));
 +            // CraftBukkit start
 +            this.clearActivePotions(Cause.TOTEM);
-+            this.addPotionEffect(new EffectInstance(Effects.field_76428_l, 900, 1), Cause.TOTEM);
-+            this.addPotionEffect(new EffectInstance(Effects.field_76444_x, 100, 1), Cause.TOTEM);
-+            this.addPotionEffect(new EffectInstance(Effects.field_76426_n, 800, 0), Cause.TOTEM);
++            this.addEffect(new EffectInstance(Effects.field_76428_l, 900, 1), Cause.TOTEM);
++            this.addEffect(new EffectInstance(Effects.field_76444_x, 100, 1), Cause.TOTEM);
++            this.addEffect(new EffectInstance(Effects.field_76426_n, 800, 0), Cause.TOTEM);
 +            // CraftBukkit end
              this.field_70170_p.func_72960_a(this, (byte)35);
           }
@@ -1438,7 +1432,7 @@
           for(Pair<EffectInstance, Float> pair : item.func_219967_s().func_221464_f()) {
              if (!p_213349_2_.field_72995_K && pair.getFirst() != null && p_213349_2_.field_73012_v.nextFloat() < pair.getSecond()) {
 -               p_213349_3_.func_195064_c(new EffectInstance(pair.getFirst()));
-+               p_213349_3_.addPotionEffect(new EffectInstance(pair.getFirst()), Cause.FOOD); // CraftBukkit
++               p_213349_3_.addEffect(new EffectInstance(pair.getFirst()), Cause.FOOD); // CraftBukkit
              }
           }
        }
