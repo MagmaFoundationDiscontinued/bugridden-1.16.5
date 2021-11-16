@@ -1020,7 +1020,7 @@ public enum Sound implements Keyed, net.kyori.adventure.sound.Sound.Type { // Pa
     // Paper start
     @NotNull
     @Override
-    public net.kyori.adventure.key.@org.checkerframework.checker.nullness.qual.NonNull Key key() {
+    public net.kyori.adventure.key.Key key() {
         return this.key;
     }
     // Paper end

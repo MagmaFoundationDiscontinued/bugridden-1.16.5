@@ -16,7 +16,7 @@ public class CraftFluidTag extends CraftTag<Fluid, org.bukkit.Fluid> {
     }
 
     @Override
-    public boolean isTagged(org.bukkit.@NotNull Fluid fluid) {
+    public boolean isTagged(@NotNull org.bukkit.Fluid fluid) {
         return getHandle().contains(CraftMagicNumbers.getFluid(fluid));
 
     }
