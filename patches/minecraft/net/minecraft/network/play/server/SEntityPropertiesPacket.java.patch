@@ -9,11 +9,3 @@
  
  public class SEntityPropertiesPacket implements IPacket<IClientPlayNetHandler> {
     private int field_149445_a;
-@@ -73,6 +_,7 @@
-       p_148833_1_.func_147290_a(this);
-    }
- 
-+   @OnlyIn(Dist.CLIENT)
-    public int func_149442_c() {
-       return this.field_149445_a;
-    }

@@ -1004,7 +1004,7 @@ githubRelease {
     body {
         """\
 ## Change Log
-${changelog().call().replace('\n', '\n* ')}s
+${changelog().call().replace('\n', '\n')}
 """
     }
     draft false
