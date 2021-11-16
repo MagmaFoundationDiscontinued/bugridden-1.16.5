@@ -2834,10 +2834,11 @@ CL: net/minecraft/server/WorldServer net/minecraft/world/server/ServerWorld
 CL: net/minecraft/server/WorldSettings net/minecraft/world/WorldSettings
 CL: net/minecraft/server/WorldUpgrader net/minecraft/util/WorldOptimizer
 CL: net/minecraft/server/WorldUpgraderIterator net/minecraft/world/storage/AnvilSaveConverter
-FD: net/minecraft/client/main/Main$1/a net/minecraft/client/main/Main$1/field_178749_a
-FD: net/minecraft/client/main/Main$1/b net/minecraft/client/main/Main$1/field_178748_b
-FD: net/minecraft/client/main/Main$3/a net/minecraft/client/main/Main$3/field_229732_a_
-FD: net/minecraft/client/main/Main/a net/minecraft/client/main/Main/field_199741_a
+CL: net/minecraft/server/MinecraftServer net/minecraft/server/MinecraftServer
+CL: net/minecraft/server/MinecraftServer$1 net/minecraft/server/MinecraftServer$1
+CL: net/minecraft/server/MinecraftServer$2 net/minecraft/server/MinecraftServer$2
+CL: net/minecraft/server/MinecraftServer$3 net/minecraft/server/MinecraftServer$3
+CL: net/minecraft/server/MinecraftServer$4 net/minecraft/server/MinecraftServer$4
 FD: net/minecraft/server/AbstractDragonController/a net/minecraft/entity/boss/dragon/phase/Phase/field_188661_a
 FD: net/minecraft/server/Activity/ADMIRE_ITEM net/minecraft/entity/ai/brain/schedule/Activity/field_234623_m_
 FD: net/minecraft/server/Activity/AVOID net/minecraft/entity/ai/brain/schedule/Activity/field_234624_n_
