@@ -1,13 +1,14 @@
 --- a/net/minecraft/server/management/PlayerList.java
 +++ b/net/minecraft/server/management/PlayerList.java
-@@ -1,5 +_,6 @@
+@@ -1,20 +_,47 @@
  package net.minecraft.server.management;
  
-+import com.destroystokyo.paper.PaperConfigNR;
- import com.google.common.collect.Lists;
- import com.google.common.collect.Maps;
- import com.google.common.collect.Sets;
-@@ -9,11 +_,14 @@
+-import com.google.common.collect.Lists;
+-import com.google.common.collect.Maps;
+-import com.google.common.collect.Sets;
+-import com.mojang.authlib.GameProfile;
+-import com.mojang.serialization.Dynamic;
+-import io.netty.buffer.Unpooled;
  import java.io.File;
  import java.net.SocketAddress;
  import java.text.SimpleDateFormat;
@@ -19,9 +20,40 @@
  import java.util.Set;
  import java.util.UUID;
 +import java.util.stream.Collectors;
++
  import javax.annotation.Nullable;
++
++import com.destroystokyo.paper.PaperConfigNR;
++import com.google.common.collect.Lists;
++import com.google.common.collect.Maps;
++import com.google.common.collect.Sets;
++import com.mojang.authlib.GameProfile;
++import com.mojang.serialization.Dynamic;
++import io.netty.buffer.Unpooled;
++import io.papermc.paper.adventure.PaperAdventure;
++import net.minecraftforge.api.distmarker.Dist;
++import net.minecraftforge.api.distmarker.OnlyIn;
++import org.apache.logging.log4j.LogManager;
++import org.apache.logging.log4j.Logger;
++import org.bukkit.Bukkit;
++import org.bukkit.Location;
++import org.bukkit.craftbukkit.v1_16_R3.CraftServer;
++import org.bukkit.craftbukkit.v1_16_R3.CraftWorld;
++import org.bukkit.craftbukkit.v1_16_R3.command.ColouredConsoleSender;
++import org.bukkit.craftbukkit.v1_16_R3.command.ConsoleCommandCompleter;
++import org.bukkit.craftbukkit.v1_16_R3.util.CraftChatMessage;
++import org.bukkit.entity.Player;
++import org.bukkit.event.player.PlayerChangedWorldEvent;
++import org.bukkit.event.player.PlayerJoinEvent;
++import org.bukkit.event.player.PlayerLoginEvent;
++import org.bukkit.event.player.PlayerQuitEvent;
++import org.bukkit.event.player.PlayerRespawnEvent;
++import org.magmafoundation.magma.forge.ForgeInject;
++import org.spigotmc.event.player.PlayerSpawnLocationEvent;
++
  import net.minecraft.advancements.PlayerAdvancements;
  import net.minecraft.block.BlockState;
+ import net.minecraft.block.Blocks;
 @@ -27,10 +_,12 @@
  import net.minecraft.network.IPacket;
  import net.minecraft.network.NetworkManager;
@@ -52,31 +84,14 @@
  import net.minecraft.stats.ServerStatisticsManager;
  import net.minecraft.stats.Stats;
  import net.minecraft.tags.BlockTags;
-@@ -81,10 +_,27 @@
+@@ -81,10 +_,6 @@
  import net.minecraft.world.storage.FolderName;
  import net.minecraft.world.storage.IWorldInfo;
  import net.minecraft.world.storage.PlayerData;
-+
-+import io.papermc.paper.adventure.PaperAdventure;
- import net.minecraftforge.api.distmarker.Dist;
- import net.minecraftforge.api.distmarker.OnlyIn;
- import org.apache.logging.log4j.LogManager;
- import org.apache.logging.log4j.Logger;
-+import org.bukkit.Bukkit;
-+import org.bukkit.Location;
-+import org.bukkit.craftbukkit.v1_16_R3.CraftServer;
-+import org.bukkit.craftbukkit.v1_16_R3.CraftWorld;
-+import org.bukkit.craftbukkit.v1_16_R3.command.ColouredConsoleSender;
-+import org.bukkit.craftbukkit.v1_16_R3.command.ConsoleCommandCompleter;
-+import org.bukkit.craftbukkit.v1_16_R3.util.CraftChatMessage;
-+import org.bukkit.entity.Player;
-+import org.bukkit.event.player.PlayerChangedWorldEvent;
-+import org.bukkit.event.player.PlayerJoinEvent;
-+import org.bukkit.event.player.PlayerLoginEvent;
-+import org.bukkit.event.player.PlayerQuitEvent;
-+import org.bukkit.event.player.PlayerRespawnEvent;
-+import org.magmafoundation.magma.forge.ForgeInject;
-+import org.spigotmc.event.player.PlayerSpawnLocationEvent;
+-import net.minecraftforge.api.distmarker.Dist;
+-import net.minecraftforge.api.distmarker.OnlyIn;
+-import org.apache.logging.log4j.LogManager;
+-import org.apache.logging.log4j.Logger;
  
  public abstract class PlayerList {
     public static final File field_152613_a = new File("banned-players.json");
@@ -181,7 +196,7 @@
        this.func_187243_f(p_72355_2_);
        p_72355_2_.func_147099_x().func_150877_d();
        p_72355_2_.func_192037_E().func_192826_c(p_72355_2_);
-@@ -167,20 +_,55 @@
+@@ -167,19 +_,54 @@
        } else {
           iformattabletextcomponent = new TranslationTextComponent("multiplayer.player.joined.renamed", p_72355_2_.func_145748_c_(), s);
        }
@@ -215,6 +230,10 @@
  
        for(int i = 0; i < this.field_72404_b.size(); ++i) {
           p_72355_2_.field_71135_a.func_147359_a(new SPlayerListItemPacket(SPlayerListItemPacket.Action.ADD_PLAYER, this.field_72404_b.get(i)));
+-      }
+-
+-      serverworld1.func_217435_c(p_72355_2_);
+-      this.field_72400_f.func_201300_aS().func_201383_a(p_72355_2_);
 +         ServerPlayerEntity entityplayer1 = (ServerPlayerEntity) this.field_72404_b.get(i);
 +         if (entityplayer1.getBukkitEntity().canSee(p_72355_2_.getBukkitEntity())) {
 +            entityplayer1.field_71135_a.func_147359_a(packet);
@@ -223,35 +242,30 @@
 +            continue;
 +         }
 +         p_72355_2_.field_71135_a.func_147359_a(new SPlayerListItemPacket(Action.ADD_PLAYER, new ServerPlayerEntity[] { entityplayer1}));
-       }
--
--      serverworld1.func_217435_c(p_72355_2_);
++      }
 +      p_72355_2_.sentListPacket = true;
 +      // CraftBukkit end
 +      p_72355_2_.field_71135_a.func_147359_a(new SEntityMetadataPacket(p_72355_2_.func_145782_y(), p_72355_2_.func_184212_Q(), true)); // CraftBukkit - BungeeCord#2321, send complete data to self on spawn
 +      // CraftBukkit start - Only add if the player wasn't moved in the event
-+      if (p_72355_2_.field_70170_p == serverworld && !serverworld.func_217369_A().contains(p_72355_2_)) {
-+         serverworld.func_217435_c(p_72355_2_);
-       this.field_72400_f.func_201300_aS().func_201383_a(p_72355_2_);
--      this.func_72354_b(p_72355_2_, serverworld1);
++      if (p_72355_2_.field_70170_p == serverworld1 && !serverworld1.func_217369_A().contains(p_72355_2_)) {
++         serverworld1.func_217435_c(p_72355_2_);
++         this.field_72400_f.func_201300_aS().func_201383_a(p_72355_2_);
 +      }
 +
-+      serverworld = p_72355_2_.func_71121_q(); // CraftBukkit - Update in case join event changed it
++      serverworld1 = p_72355_2_.func_71121_q(); // CraftBukkit - Update in case join event changed it
 +      // CraftBukkit end
 +
-+      this.func_72354_b(p_72355_2_, serverworld);
+       this.func_72354_b(p_72355_2_, serverworld1);
        if (!this.field_72400_f.func_147133_T().isEmpty()) {
           p_72355_2_.func_175397_a(this.field_72400_f.func_147133_T(), this.field_72400_f.func_175581_ab());
-       }
 @@ -191,8 +_,11 @@
  
        if (compoundnbt != null && compoundnbt.func_150297_b("RootVehicle", 10)) {
           CompoundNBT compoundnbt1 = compoundnbt.func_74775_l("RootVehicle");
--         Entity entity1 = EntityType.func_220335_a(compoundnbt1.func_74775_l("Entity"), serverworld1, (p_217885_1_) -> {
--            return !serverworld1.func_217470_d(p_217885_1_) ? null : p_217885_1_;
 +         // CraftBukkit start
-+         final ServerWorld worldf = serverworld;
-+         Entity entity1 = EntityType.func_220335_a(compoundnbt1.func_74775_l("Entity"), serverworld, (p_217885_1_) -> {
++         final ServerWorld worldf = serverworld1;
+          Entity entity1 = EntityType.func_220335_a(compoundnbt1.func_74775_l("Entity"), serverworld1, (p_217885_1_) -> {
+-            return !serverworld1.func_217470_d(p_217885_1_) ? null : p_217885_1_;
 +            return !worldf.func_217470_d(p_217885_1_) ? null : p_217885_1_;
 +            // CraftBukkit end
           });
@@ -554,7 +568,7 @@
        serverplayerentity.func_145769_d(p_232644_1_.func_145782_y());
        serverplayerentity.func_184819_a(p_232644_1_.func_184591_cq());
  
-@@ -431,48 +_,108 @@
+@@ -431,48 +_,112 @@
           serverplayerentity.func_184211_a(s);
        }
  
@@ -609,6 +623,7 @@
 +            location = new Location(serverworld1.getWorldCB(), (double) ((float) blockpos.func_177958_n() + 0.5F), (double) ((float) blockpos.func_177956_o() + 0.1F), (double) ((float) blockpos.func_177952_p() + 0.5F));
 +         }
 +         Player respawnPlayer = cserver.getPlayer(serverplayerentity);
++         respawnPlayer.setGameMode(p_232644_1_.getBukkitEntity().getGameMode());
 +         PlayerRespawnEvent respawnEvent = new PlayerRespawnEvent(respawnPlayer, location, isBedSpawn && !flag2, flag2);
 +         cserver.getPluginManager().callEvent(respawnEvent);
 +         // Spigot Start
@@ -616,7 +631,9 @@
 +            return p_232644_1_;
 +         }
 +         // Spigot End
-+         location = respawnEvent.getRespawnLocation();
++         if (!location.equals(respawnEvent.getRespawnLocation()) ) {
++            location = respawnEvent.getRespawnLocation();
++         }
 +         if (!flag) p_232644_1_.reset(); // SPIGOT-4785
 +      } else {
 +         location.setWorld(serverWorld.getWorldCB());
@@ -626,6 +643,7 @@
 +      // CraftBukkit end
  
 -      while(!serverworld1.func_226669_j_(serverplayerentity) && serverplayerentity.func_226278_cu_() < 256.0D) {
++      this.func_72381_a(serverplayerentity, p_232644_1_, serverWorld);
 +      while (avoidSuffocation && !worldserver1.func_226669_j_(serverplayerentity) && serverplayerentity.func_226278_cu_() < 256.0D) {
           serverplayerentity.func_70107_b(serverplayerentity.func_226277_ct_(), serverplayerentity.func_226278_cu_() + 1.0D, serverplayerentity.func_226281_cx_());
        }
