@@ -126,7 +126,7 @@
     private final Set<String> field_184236_aF = Sets.newHashSet();
     private boolean field_184237_aG;
     private final double[] field_191505_aI = new double[]{0.0D, 0.0D, 0.0D};
-@@ -194,7 +_,32 @@
+@@ -194,7 +_,33 @@
     private EntitySize field_213325_aI;
     private float field_213326_aJ;
  
@@ -137,7 +137,8 @@
 +   public boolean forceExplosionKnockback; // SPIGOT-949
 +   public boolean persistentInvisibility = false;
 +   public CustomTimingsHandler tickTimer = SpigotTimings.getEntityTimings(this); // Spigot
-+
++   public org.bukkit.Location origin; // Paper
++   private @Nullable UUID originWorldId; // Paper
 +   // Spigot start
 +   public final org.spigotmc.ActivationRange.ActivationType activationType = org.spigotmc.ActivationRange.initializeEntityActivationType(this);
 +   public final boolean defaultActivationState;
@@ -537,7 +538,7 @@
           this.func_213281_b(p_189511_1_);
           if (this.func_184207_aI()) {
              ListNBT listnbt1 = new ListNBT();
-@@ -1404,6 +_,12 @@
+@@ -1404,6 +_,20 @@
              }
           }
  
@@ -546,7 +547,15 @@
 +            this.bukkitEntity.storeBukkitValues(p_189511_1_);
 +         }
 +         // CraftBukkit end
-+
++         // Paper start - Save the entity's origin location
++         if (this.origin != null) {
++            if (this.originWorldId != null) {
++               // Technically it is legal to no longer know the origin world... so that's fun.
++               p_189511_1_.func_186854_a("Paper.OriginWorld", this.originWorldId);
++            }
++            p_189511_1_.func_218657_a("Paper.Origin", this.createList(origin.getX(), origin.getY(), origin.getZ()));
++         }
++         // Paper end
           return p_189511_1_;
        } catch (Throwable throwable) {
           CrashReport crashreport = CrashReport.func_85055_a(throwable, "Saving entity NBT");
@@ -560,7 +569,7 @@
                 if (p_70020_1_.func_150297_b("Tags", 9)) {
                    this.field_184236_aF.clear();
                    ListNBT listnbt3 = p_70020_1_.func_150295_c("Tags", 8);
-@@ -1479,6 +_,46 @@
+@@ -1479,6 +_,58 @@
           } else {
              throw new IllegalStateException("Entity has invalid position");
           }
@@ -604,9 +613,29 @@
 +         }
 +         // CraftBukkit end
 +
++         // Paper start - Restore the entity's origin location
++         ListNBT originTag = p_70020_1_.func_150295_c("Paper.Origin", 6);
++         if (!originTag.isEmpty()) {
++            org.bukkit.World originWorld = field_70170_p.getWorldCB();
++            if (p_70020_1_.func_74764_b("Paper.OriginWorld")) {
++               originWorld = Bukkit.getWorld(p_70020_1_.func_186857_a("Paper.OriginWorld"));
++            }
++            this.originWorldId = originWorld == null ? null : originWorld.getUID();
++            origin = new org.bukkit.Location(originWorld, originTag.getDoubleAt(0), originTag.getDoubleAt(1), originTag.getDoubleAt(2));
++         }
++         // Paper end
++
        } catch (Throwable throwable) {
           CrashReport crashreport = CrashReport.func_85055_a(throwable, "Loading entity NBT");
           CrashReportCategory crashreportcategory = crashreport.func_85058_a("Entity being loaded");
+@@ -1502,6 +_,7 @@
+ 
+    protected abstract void func_213281_b(CompoundNBT p_213281_1_);
+ 
++   protected final ListNBT createList(double... adouble) { return func_70087_a(adouble); } // Paper - OBFHELPER
+    protected ListNBT func_70087_a(double... p_70087_1_) {
+       ListNBT listnbt = new ListNBT();
+ 
 @@ -1544,8 +_,23 @@
        } else if (this.field_70170_p.field_72995_K) {
           return null;

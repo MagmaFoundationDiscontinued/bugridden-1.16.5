@@ -40,7 +40,7 @@
        } else {
           this.func_233566_aG_();
           if (this.field_70170_p.field_72995_K) {
-@@ -79,8 +_,13 @@
+@@ -79,12 +_,25 @@
     }
  
     protected void func_70515_d() {
@@ -56,3 +56,15 @@
     }
  
     protected void func_213281_b(CompoundNBT p_213281_1_) {
+       p_213281_1_.func_74777_a("Fuse", (short)this.func_184536_l());
++      // Paper start - Try and load origin location from the old NBT tags for backwards compatibility
++      if (p_213281_1_.func_74764_b("SourceLoc_x")) {
++         int srcX = p_213281_1_.func_74762_e("SourceLoc_x");
++         int srcY = p_213281_1_.func_74762_e("SourceLoc_y");
++         int srcZ = p_213281_1_.func_74762_e("SourceLoc_z");
++         origin = new org.bukkit.Location(field_70170_p.getWorldCB(), srcX, srcY, srcZ);
++      }
++      // Paper end
+    }
+ 
+    protected void func_70037_a(CompoundNBT p_70037_1_) {

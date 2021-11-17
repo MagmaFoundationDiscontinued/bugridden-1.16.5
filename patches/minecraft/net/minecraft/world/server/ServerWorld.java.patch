@@ -610,7 +610,7 @@
           }
        }
  
-@@ -894,39 +_,61 @@
+@@ -894,39 +_,66 @@
        }
  
        this.func_96441_U().func_181140_a(p_217484_1_);
@@ -656,6 +656,11 @@
              this.field_217495_I.add(((MobEntity)p_217465_1_).func_70661_as());
           }
 +         p_217465_1_.valid = true; // CraftBukkit
++         // Paper start - Set origin location when the entity is being added to the world
++         if (p_217465_1_.origin == null) {
++            p_217465_1_.origin = p_217465_1_.getBukkitEntity().getLocation();
++         }
++         // Paper end
        }
  
 +      p_217465_1_.onAddedToWorld();

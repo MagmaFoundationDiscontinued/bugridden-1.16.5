@@ -1,0 +1,10 @@
+--- a/net/minecraft/nbt/ListNBT.java
++++ b/net/minecraft/nbt/ListNBT.java
+@@ -171,6 +_,7 @@
+       return new int[0];
+    }
+ 
++   public final double getDoubleAt(int i) { return this.func_150309_d(i); } // Paper - OBFHELPER
+    public double func_150309_d(int p_150309_1_) {
+       if (p_150309_1_ >= 0 && p_150309_1_ < this.field_74747_a.size()) {
+          INBT inbt = this.field_74747_a.get(p_150309_1_);

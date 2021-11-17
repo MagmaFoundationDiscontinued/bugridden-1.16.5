@@ -63,3 +63,19 @@
              }
  
              if (flag && (double)this.field_70146_Z.nextFloat() < (double)0.05F + (double)i * 0.05D) {
+@@ -247,6 +_,15 @@
+       if (this.field_175132_d.func_196958_f()) {
+          this.field_175132_d = Blocks.field_150354_m.func_176223_P();
+       }
++
++      // Paper start - Try and load origin location from the old NBT tags for backwards compatibility
++      if (p_70037_1_.func_74764_b("SourceLoc_x")) {
++         int srcX = p_70037_1_.func_74762_e("SourceLoc_x");
++         int srcY = p_70037_1_.func_74762_e("SourceLoc_y");
++         int srcZ = p_70037_1_.func_74762_e("SourceLoc_z");
++         origin = new org.bukkit.Location(field_70170_p.getWorldCB(), srcX, srcY, srcZ);
++      }
++      // Paper end
+ 
+    }
+ 
