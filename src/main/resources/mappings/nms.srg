@@ -38313,6 +38313,7 @@ MD: net/minecraft/server/World/getGameRules ()Lnet/minecraft/server/GameRules; n
 MD: net/minecraft/server/World/getMethodProfiler ()Lnet/minecraft/server/GameProfilerFiller; net/minecraft/world/World/func_217381_Z ()Lnet/minecraft/profiler/IProfiler;
 MD: net/minecraft/server/World/getMethodProfilerSupplier ()Ljava/util/function/Supplier; net/minecraft/world/World/func_234924_Y_ ()Ljava/util/function/Supplier;
 MD: net/minecraft/server/World/getMinecraftServer ()Lnet/minecraft/server/MinecraftServer; net/minecraft/world/World/func_73046_m ()Lnet/minecraft/server/MinecraftServer;
+MD: net/minecraft/server/World/getServer ()Lorg/bukkit/craftbukkit/v1_16_R3/CraftServer; net/minecraft/world/World/getServerCB ()Lorg/bukkit/craftbukkit/v1_16_R3/CraftServer;
 MD: net/minecraft/server/World/getScoreboard ()Lnet/minecraft/server/Scoreboard; net/minecraft/world/World/func_96441_U ()Lnet/minecraft/scoreboard/Scoreboard;
 MD: net/minecraft/server/World/getTime ()J net/minecraft/world/World/func_82737_E ()J
 MD: net/minecraft/server/World/getWorldMapCount ()I net/minecraft/world/World/func_217395_y ()I
