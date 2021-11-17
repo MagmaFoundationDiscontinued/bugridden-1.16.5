@@ -1001,12 +1001,7 @@ githubRelease {
     } else {
         prerelease true
     }
-    body {
-        """\
-## Change Log
-${changelog().call().replace('\n', '\n')}
-"""
-    }
+    body “”
     draft false
     releaseAssets = [
             fileTree("projects/magma/build/libs/").filter { it.name.endsWith("jar") || it.name.endsWith("zip") },
