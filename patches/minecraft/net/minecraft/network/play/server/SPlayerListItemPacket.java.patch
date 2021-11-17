@@ -1,0 +1,10 @@
+--- a/net/minecraft/network/play/server/SPlayerListItemPacket.java
++++ b/net/minecraft/network/play/server/SPlayerListItemPacket.java
+@@ -159,7 +_,6 @@
+       return this.field_179769_b;
+    }
+ 
+-   @OnlyIn(Dist.CLIENT)
+    public SPlayerListItemPacket.Action func_179768_b() {
+       return this.field_179770_a;
+    }
