@@ -74,13 +74,17 @@
     protected boolean field_204230_bP;
     public final PlayerAbilities field_71075_bZ = new PlayerAbilities();
     public int field_71068_ca;
-@@ -150,6 +_,20 @@
+@@ -150,6 +_,24 @@
     private final CooldownTracker field_184832_bU = this.func_184815_l();
     @Nullable
     public FishingBobberEntity field_71104_cf;
 +   private final java.util.Collection<IFormattableTextComponent> prefixes = new java.util.LinkedList<>();
 +   private final java.util.Collection<IFormattableTextComponent> suffixes = new java.util.LinkedList<>();
 +   @Nullable private Pose forcedPose;
++
++   // Paper start
++   public boolean affectsSpawning = true;
++   // Paper end
 +
 +   // CraftBukkit start
 +   public boolean fauxSleeping;

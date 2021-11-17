@@ -1,0 +1,48 @@
+--- a/net/minecraft/world/IEntityReader.java
++++ b/net/minecraft/world/IEntityReader.java
+@@ -1,6 +_,8 @@
+ package net.minecraft.world;
+ 
+ import com.google.common.collect.Lists;
++
++import java.util.Iterator;
+ import java.util.List;
+ import java.util.UUID;
+ import java.util.function.Predicate;
+@@ -74,8 +_,9 @@
+       }
+    }
+ 
+-   @Nullable
+-   default PlayerEntity func_190525_a(double p_190525_1_, double p_190525_3_, double p_190525_5_, double p_190525_7_, @Nullable Predicate<Entity> p_190525_9_) {
++   default PlayerEntity findNearbyPlayer(Entity entity, double p_190525_1_, @Nullable Predicate<Entity> p_190525_9_) { return this.findNearbyPlayer(entity.func_226277_ct_(), entity.func_226278_cu_(), entity.func_226281_cx_(), p_190525_1_, p_190525_9_);} // Paper
++   @Nullable default PlayerEntity findNearbyPlayer(double d0, double d1, double d2, double d3, @Nullable Predicate<Entity> predicate) { return func_190525_a(d0, d1, d2, d3, predicate); } // Paper - OBFHELPER
++   @Nullable default PlayerEntity func_190525_a(double p_190525_1_, double p_190525_3_, double p_190525_5_, double p_190525_7_, @Nullable Predicate<Entity> p_190525_9_) {
+       double d0 = -1.0D;
+       PlayerEntity playerentity = null;
+ 
+@@ -102,6 +_,24 @@
+       Predicate<Entity> predicate = p_217366_9_ ? EntityPredicates.field_188444_d : EntityPredicates.field_180132_d;
+       return this.func_190525_a(p_217366_1_, p_217366_3_, p_217366_5_, p_217366_7_, predicate);
+    }
++
++   // Paper end
++   default boolean isAffectsSpawningPlayerNearby(double d0, double d1, double d2, double d3) {
++      Iterator iterator = this.func_217369_A().iterator();
++      double d4;
++      do {
++         PlayerEntity entityhuman;
++         do {
++            if (!iterator.hasNext()) {
++               return false;
++            }
++            entityhuman = (PlayerEntity) iterator.next();
++         } while (!EntityPredicates.affectsSpawning.test(entityhuman));
++         d4 = entityhuman.getDistanceSquared(d0, d1, d2);
++      } while (d3 >= 0.0D && d4 >= d3 * d3);
++      return true;
++   }
++   // Paper end
+ 
+    default boolean func_217358_a(double p_217358_1_, double p_217358_3_, double p_217358_5_, double p_217358_7_) {
+       for(PlayerEntity playerentity : this.func_217369_A()) {

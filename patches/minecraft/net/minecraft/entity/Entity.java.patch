@@ -455,6 +455,14 @@
     }
  
     public void func_233576_c_(Vector3d p_233576_1_) {
+@@ -1155,6 +_,7 @@
+       return MathHelper.func_76129_c(f * f + f1 * f1 + f2 * f2);
+    }
+ 
++   public double getDistanceSquared(double x, double y, double z) { return func_70092_e(x, y, z); } // Paper - OBFHELPER
+    public double func_70092_e(double p_70092_1_, double p_70092_3_, double p_70092_5_) {
+       double d0 = this.func_226277_ct_() - p_70092_1_;
+       double d1 = this.func_226278_cu_() - p_70092_3_;
 @@ -1297,6 +_,7 @@
        return false;
     }
