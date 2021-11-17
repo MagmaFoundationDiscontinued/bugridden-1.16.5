@@ -1001,7 +1001,7 @@ githubRelease {
     } else {
         prerelease true
     }
-    body “”
+    body "Magma-1.16.x"
     draft false
     releaseAssets = [
             fileTree("projects/magma/build/libs/").filter { it.name.endsWith("jar") || it.name.endsWith("zip") },
