@@ -714,7 +714,22 @@
                    this.field_70170_p.func_180501_a(blockpos, blockstate, 3);
                    flag = true;
                 }
-@@ -1216,36 +_,54 @@
+@@ -1207,6 +_,14 @@
+ 
+             if (!flag) {
+                ItemEntity itementity = new ItemEntity(this.field_70170_p, this.func_226277_ct_(), this.func_226278_cu_(), this.func_226281_cx_(), new ItemStack(Items.field_221690_bg));
++
++               // CraftBukkit start
++               org.bukkit.event.entity.EntityDropItemEvent event = new org.bukkit.event.entity.EntityDropItemEvent(this.getBukkitEntity(), (org.bukkit.entity.Item) itementity.getBukkitEntity());
++               CraftEventFactory.callEvent(event);
++               if (event.isCancelled()) {
++                  return;
++               }
++               // CraftBukkit end
+                this.field_70170_p.func_217376_c(itementity);
+             }
+          }
+@@ -1216,36 +_,53 @@
  
     protected void func_213345_d(DamageSource p_213345_1_) {
        Entity entity = p_213345_1_.func_76346_g();
@@ -737,8 +752,7 @@
 +      Collection<ItemEntity> drops = captureDrops(null);
 +      this.expToDrop = this.getExpReward();
 +      if (!net.minecraftforge.common.ForgeHooks.onLivingDrops(this, p_213345_1_, drops, i, field_70718_bc > 0)) {
-+         this.drops = new ArrayList<>();
-+         drops.forEach(e -> this.drops.add(CraftItemStack.asCraftMirror(e.func_92059_d())));
++         drops.forEach(drop -> this.drops.add(CraftItemStack.asCraftMirror(drop.func_92059_d())));
 +         CraftEventFactory.callEntityDeathEvent(this, this.drops);
  
 -      this.func_213337_cE();

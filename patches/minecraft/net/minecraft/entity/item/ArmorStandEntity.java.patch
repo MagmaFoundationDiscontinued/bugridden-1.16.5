@@ -170,7 +170,7 @@
           ItemStack itemstack = this.field_184799_bw.get(i);
           if (!itemstack.func_190926_b()) {
 -            Block.func_180635_a(this.field_70170_p, this.func_233580_cy_().func_177984_a(), itemstack);
-+            drops.add(CraftItemStack.asBukkitCopy(itemstack)); // CraftBukkit - add to drops
++            drops.add(CraftItemStack.asCraftMirror(itemstack)); // CraftBukkit - add to drops
              this.field_184799_bw.set(i, ItemStack.field_190927_a);
           }
        }
@@ -179,7 +179,7 @@
           ItemStack itemstack1 = this.field_184800_bx.get(j);
           if (!itemstack1.func_190926_b()) {
 -            Block.func_180635_a(this.field_70170_p, this.func_233580_cy_().func_177984_a(), itemstack1);
-+            drops.add(CraftItemStack.asBukkitCopy(itemstack1)); // CraftBukkit - add to drops
++            drops.add(CraftItemStack.asCraftMirror(itemstack1)); // CraftBukkit - add to drops
              this.field_184800_bx.set(j, ItemStack.field_190927_a);
           }
        }
@@ -188,7 +188,7 @@
     }
  
     private void func_190773_I() {
-@@ -601,7 +_,16 @@
+@@ -601,6 +_,14 @@
        return this.func_175410_n();
     }
  
@@ -201,10 +201,8 @@
 +   // CraftBukkit end
 +
     public void func_174812_G() {
-+      CraftEventFactory.callEntityDeathEvent(this, drops); // CraftBukkit - call event
        this.func_70106_y();
     }
- 
 @@ -613,7 +_,7 @@
        return this.func_181026_s() ? PushReaction.IGNORE : super.func_184192_z();
     }
