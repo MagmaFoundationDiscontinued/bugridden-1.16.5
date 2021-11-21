@@ -1,11 +1,17 @@
 package org.magmafoundation.magma;
 
+import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStream;
 import java.net.URL;
 import java.nio.channels.Channels;
 import java.nio.channels.ReadableByteChannel;
+import java.nio.file.Files;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 
 import org.jetbrains.annotations.NotNull;
 import org.magmafoundation.magma.installer.Installer;
@@ -27,6 +33,8 @@ public class MagmaStart {
 		System.out.println("Starting Magma Installer...");
 		Installer.start();
 		new JarLoader().loadJar(Installer.extra);
+
+		eulaAction();
 //		System.out.println("Checking for updates...");
 //		System.out.println("Downloading updates...");
 //		System.out.println("Downloading complete!");
@@ -72,6 +80,58 @@ public class MagmaStart {
 			}
 		}
 		return file;
+	}
+
+	private static void eulaAction() throws IOException {
+		File eula = new File("eula.txt");
+		eula.createNewFile();
+
+		StringBuilder builder = new StringBuilder();
+		builder.append("#By changing the setting below to TRUE you are indicating your agreement to our EULA (https://account.mojang.com/documents/minecraft_eula).\n");
+		builder.append(new SimpleDateFormat("yyyy-MM-dd").format(new Date()) + "\n");
+		builder.append("eula=false");
+
+		OutputStream outputStream = new FileOutputStream(eula);
+		outputStream.write(builder.toString().getBytes());
+		outputStream.close();
+
+		if (Files.readAllLines(eula.toPath()).contains("eula=true")) {
+			try {
+				System.out.println("You need to agree to the EULA in order to run the server.");
+				System.out.println("By Typing yes you are indicating your agreement to mojangs EULA (https://account.mojang.com/documents/minecraft_eula).");
+				System.out.println("Would you like to accept the EULA? (Type `yes` or `no`):");
+				boolean startServer = false;
+				int wrongCounter = 0;
+				while (!startServer) {
+					BufferedReader input = new BufferedReader(new InputStreamReader(System.in));
+					String answer = input.readLine();
+					switch (answer.toLowerCase()) {
+					case "yes":
+						new File("eula.txt").delete();
+						new File("eula.txt").createNewFile();
+						OutputStream os = new FileOutputStream(new File("eula.txt"));
+						os.write("eula=true".getBytes(), 0, "eula=true".length());
+						System.out.println("Accepted the EULA! starting Magma....");
+						startServer = true;
+						continue;
+					case "no":
+						System.out.println("EULA NOT ACCEPTED!\nStoping Server...");
+						return;
+					default:
+						if (wrongCounter >= 2) {
+							System.out.println("You need to agree to the EULA. Go to eula.txt and accept it.");
+							return;
+						}
+						wrongCounter++;
+						System.out.println("Invalid response! (" + wrongCounter + "/3) Input 'yes' or 'no'");
+						System.out.println("Would you like to accept the EULA? (Type `yes` or `no`):");
+						break;
+					}
+				}
+			} catch (Exception exception) {
+				exception.printStackTrace();
+			}
+		}
 	}
 
 
