@@ -404,6 +404,7 @@ project(':forge') {
         installer 'org.apache.logging.log4j:log4j-iostreams:2.8.1'
         installer 'org.reflections:reflections:0.9.12'
         installer 'org.javassist:javassist:3.28.0-GA'
+        installer 'me.tongfei:progressbar:0.9.2'
 
         // Paper
         installer 'it.unimi.dsi:fastutil:8.2.2'
@@ -741,7 +742,7 @@ project(':forge') {
     }
 
     task launcherJar(type: Jar) {
-        baseName 'magma'
+        baseName 'Magma'
         classifier 'launcher'
         from sourceSets.fmllauncher.output
         doFirst {
@@ -755,6 +756,8 @@ project(':forge') {
             MANIFESTS.each{ pkg, values ->
                 if (pkg == '/') {
                     manifest.attributes(values += [
+                            'Premain-Class': 'org.magmafoundation.magma.utils.JarLoader',
+                            'Launcher-Agent-Class': 'org.magmafoundation.magma.utils.JarLoader',
                             'Main-Class'      : 'net.minecraftforge.server.ServerMain',
                             'Class-Path'      : classpath.toString(),
                             'ServerLaunchArgs': [
@@ -779,7 +782,7 @@ project(':forge') {
     }
 
     task installerJar(type: Zip, dependsOn: [downloadInstaller, installerJson, launcherJson, genClientBinPatches, genServerBinPatches, 'signUniversalJar', 'signLauncherJar']) {
-        baseName 'magma'
+        baseName 'Magma'
         archiveClassifier = 'installer'
         archiveExtension = 'jar' //Needs to be Zip task to not override Manifest, so set extension
         destinationDirectory = file('build/libs')
@@ -809,7 +812,50 @@ project(':forge') {
         }
     }
 
-    [universalJar, launcherJar, installerJar].each { t ->
+    task MagmaJar(type: Jar, dependsOn: [genServerBinPatches, 'signUniversalJar']) {
+        baseName 'Magma'
+        archiveClassifier = 'server'
+        extension = 'jar'
+        destinationDirectory = file('build/libs')
+        from sourceSets.fmllauncher.output
+        doFirst {
+            def classpath = new StringBuilder()
+            def artifacts = getArtifacts(project, project.configurations.installer, false)
+            artifacts.each { key, lib ->
+                classpath += "libraries/${lib.downloads.artifact.path} "
+            }
+
+            MANIFESTS.each{ pkg, values ->
+                if (pkg == '/') {
+                    manifest.attributes(values += [
+                            'Premain-Class': 'org.magmafoundation.magma.utils.JarLoader',
+                            'Launcher-Agent-Class': 'org.magmafoundation.magma.utils.JarLoader',
+                            'Main-Class'      : 'net.minecraftforge.server.ServerMain',
+                            'Class-Path'      : classpath.toString(),
+                            'ServerLaunchArgs': [
+                                    '--gameDir', '.',
+                                    '--launchTarget', 'fmlserver',
+                                    '--fml.forgeVersion', "${project.version.substring(MC_VERSION.length() + 1)}".toString(),
+                                    '--fml.mcpVersion', MCP_VERSION,
+                                    '--fml.mcVersion', MC_VERSION,
+                                    '--fml.forgeGroup', project.group
+                            ].join(' ')
+                    ])
+                } else {
+                    manifest.attributes(values, pkg)
+                }
+            }
+        }
+
+        from(genServerBinPatches.output) {
+            rename{'data/server.lzma'}
+        }
+        from(universalJar) {
+            into "/data/"
+        }
+    }
+
+    [universalJar, launcherJar, MagmaJar, installerJar].each { t ->
         task "sign${t.name.capitalize()}"(type: SignJar, dependsOn: t) {
             onlyIf {
                 JAR_SIGNER != null && t.state.failure == null

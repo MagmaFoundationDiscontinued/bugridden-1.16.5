@@ -21,6 +21,7 @@ package net.minecraftforge.server;
 
 import cpw.mods.modlauncher.InvalidLauncherSetupException;
 import cpw.mods.modlauncher.Launcher;
+import org.magmafoundation.magma.MagmaStart;
 
 import java.io.File;
 import java.io.IOException;
@@ -35,10 +36,12 @@ import java.util.jar.Manifest;
 public class ServerMain {
     public static void main(String[] args) {
         try {
+            MagmaStart.main();
             Class.forName("cpw.mods.modlauncher.Launcher", false, ClassLoader.getSystemClassLoader());
             Class.forName("net.minecraftforge.forgespi.Environment", false, ClassLoader.getSystemClassLoader());
-        } catch (ClassNotFoundException cnfe) {
+        } catch (Exception cnfe) {
             System.err.println("FATAL ERROR, You need to run the installer. The libraries required to launch a server are missing");
+            cnfe.printStackTrace();
             System.exit(1);
         }
 

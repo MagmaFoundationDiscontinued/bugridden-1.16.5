@@ -1,0 +1,326 @@
+{
+  "version": "1.0",
+  "libraries": [
+    {
+      "name": "org.ow2.asm:asm:9.1",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "54b9f5d15e4877a4ea4cf9ec48e07afa"
+    },
+    {
+      "name": "org.ow2.asm:asm-commons:9.1",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "81cc6b8f5ce8f2767d39fbd4b6c37a6a"
+    },
+    {
+      "name": "org.ow2.asm:asm-tree:9.1",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "c2536add9ebcfa8066fcfb0dbe865879"
+    },
+    {
+      "name": "org.ow2.asm:asm-util:9.1",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "2f1a28f6b0f3e02b17d38a0f657a1527"
+    },
+    {
+      "name": "org.ow2.asm:asm-analysis:9.1",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "f0e82941173b6049c03e8214ace70ecd"
+    },
+    {
+      "name": "cpw.mods:modlauncher:8.0.9",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "dae78c82a7ca7599ae6a10938cd22d58"
+    },
+    {
+      "name": "cpw.mods:grossjava9hacks:1.3.3",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "d19b487241008d8e6111137a289ea1d7"
+    },
+    {
+      "name": "net.minecraftforge:accesstransformers:3.0.1",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "ada4c365c3d0de73c05a94010432b547"
+    },
+    {
+      "name": "org.antlr:antlr4-runtime:4.9.1",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "0dcc4b860d5d8d2852ab94d58c56ca2d"
+    },
+    {
+      "name": "net.minecraftforge:eventbus:4.0.0",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "84c4758e6139b70146104be5bb1300b5"
+    },
+    {
+      "name": "net.minecraftforge:forgespi:3.2.0",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "8f1f6942d17d88d704324e8000666a1a"
+    },
+    {
+      "name": "net.minecraftforge:coremods:4.0.6",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "e56551f2586d3ff08beb24f5ea44a7d3"
+    },
+    {
+      "name": "net.minecraftforge:unsafe:0.2.0",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "2d1016ebe4c1a63dd50a59d26bd12db1"
+    },
+    {
+      "name": "com.electronwill.night-config:core:3.6.3",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "093b0ca357d3f8b922170b8d7f43948c"
+    },
+    {
+      "name": "com.electronwill.night-config:toml:3.6.3",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "615b8e62371c536f876764591990118d"
+    },
+    {
+      "name": "org.jline:jline:3.12.1",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "ffd8c9d6eb8a8456ef505c8ef9fc777d"
+    },
+    {
+      "name": "org.apache.maven:maven-artifact:3.6.3",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "b83c1943a0783f3f81d4cd4c83c363e1"
+    },
+    {
+      "name": "net.jodah:typetools:0.8.3",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "ee4596e1413cc1a5e080c971d6064753"
+    },
+    {
+      "name": "org.apache.logging.log4j:log4j-api:2.11.2",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "3f7ee51e3dd0830de799dae0b90243dd"
+    },
+    {
+      "name": "org.apache.logging.log4j:log4j-core:2.11.2",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "c8bd8b5c5aaaa07a3dcbf57de01c9266"
+    },
+    {
+      "name": "net.minecrell:terminalconsoleappender:1.2.0",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "679363fa893293791e55a21f81342f87"
+    },
+    {
+      "name": "net.sf.jopt-simple:jopt-simple:5.0.4",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "eb0d9dffe9b0eddead68fe678be76c49"
+    },
+    {
+      "name": "org.spongepowered:mixin:0.8.4",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "25fbb8ff965e88cc2252c99be0cf5cbb"
+    },
+    {
+      "name": "net.minecraftforge:nashorn-core-compat:15.1.1.1",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "ae37ed8407982eefc9f85fdb1c95a3a0"
+    },
+    {
+      "name": "com.google.guava:guava:21.0",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "ddc91fd850fa6177c91aab5d4e4d1fa6"
+    },
+    {
+      "name": "com.google.guava:guava:20.0",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "f32a8a2524620dbecc9f6bf6a20c293f"
+    },
+    {
+      "name": "com.google.guava:guava:25.1-jre",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "da3838847d109ac435f0d3ed4ae1c794"
+    },
+    {
+      "name": "com.google.code.gson:gson:2.8.0",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "a42f1f5bfa4e6f123ddcab3de7e0ff81"
+    },
+    {
+      "name": "org.fusesource.jansi:jansi:1.18",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "6ee32de8880da9f02552474f60ab6fbd"
+    },
+    {
+      "name": "jline:jline:2.13",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "f251ba666cccb260ff7215b2cbeee8d4"
+    },
+    {
+      "name": "com.googlecode.json-simple:json-simple:1.1.1",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "5cc2c478d73e8454b4c369cee66c5bc7"
+    },
+    {
+      "name": "org.xerial:sqlite-jdbc:3.30.1",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "bbde6eab4b489843f8dee0ff823efedf"
+    },
+    {
+      "name": "mysql:mysql-connector-java:5.1.48",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "2cc2c864c3f003e804c09275ebfad861"
+    },
+    {
+      "name": "org.jetbrains:annotations:18.0.0",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "41394aa3eb6669e70aed2630132d3e66"
+    },
+    {
+      "name": "commons-lang:commons-lang:2.6",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "4d5c1693079575b362edf41500630bbd"
+    },
+    {
+      "name": "org.yaml:snakeyaml:1.27",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "466ff09da784f9f21b2e6bf3b486a8cd"
+    },
+    {
+      "name": "net.md-5:bungeecord-chat:1.16-R0.3",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "589a8726f35801b55a7b2d9cc7778d79"
+    },
+    {
+      "name": "net.md-5:SpecialSource:1.8.5",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "bfb833db1ebffacce294d325e1031cb9"
+    },
+    {
+      "name": "org.apache.logging.log4j:log4j-iostreams:2.8.1",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "18aca15b0b1e915ee091750aed65af73"
+    },
+    {
+      "name": "org.reflections:reflections:0.9.12",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "59386d63f168cbabb61cdece9fdd55a6"
+    },
+    {
+      "name": "org.javassist:javassist:3.28.0-GA",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "1a2dd8c76321cef26cc2669fe70a2557"
+    },
+    {
+      "name": "it.unimi.dsi:fastutil:8.2.2",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "c8f4236df0f16a8125b415eb4371c0dd"
+    },
+    {
+      "name": "net.kyori:adventure-api:4.7.0",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "256b2247ff04e9f0e781f879b59e1ac8"
+    },
+    {
+      "name": "net.kyori:adventure-key:4.7.0",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "14aa99eb448cbd7f0e5a9ed2ee312aac"
+    },
+    {
+      "name": "net.kyori:adventure-text-serializer-gson:4.7.0",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "8ff7ab31e2d8d0f6ef0e00089281acd9"
+    },
+    {
+      "name": "net.kyori:adventure-text-serializer-legacy:4.7.0",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "55f187c7b7ea8c015f1395f2485c006f"
+    },
+    {
+      "name": "net.kyori:adventure-text-serializer-plain:4.7.0",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "564eb2d5faf4580083e51a9230a40373"
+    },
+    {
+      "name": "net.kyori:examination-api:1.1.0",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "303bc3aa791bef85d004b0c2ae760c9d"
+    },
+    {
+      "name": "net.kyori:examination-string:1.1.0",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "278b59f9e4bb1e21f0e6b60669dcddca"
+    },
+    {
+      "name": "net.minecraftforge:installertools:1.1.11",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "98a5eabc02648dccc7dbbbd046ff7da9"
+    },
+    {
+      "name": "de.oceanlabs.mcp:mcp_config:1.16.5-20210115.111550",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "05a7228e40be7a7daf6abfd19bdb4f1e",
+      "ext": "zip"
+    },
+    {
+      "name": "net.md-5:SpecialSource:1.10.0",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "a427608eace6462ea605af40f962144e"
+    },
+    {
+      "name": "de.siegmar:fastcsv:2.0.0",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "4addb828f7bf861180ff219027707f7e"
+    },
+    {
+      "name": "net.minecraftforge:srgutils:0.4.3",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "3b588ea9fd2bfaa3ab6a75779f16ad93"
+    },
+    {
+      "name": "trove:trove:1.0.2",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "487d72e3da5947890376ddfc5e14442e"
+    },
+    {
+      "name": "org.ow2.asm:asm:6.1.1",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "04b72e489b64c54d5776ab59f330bd23"
+    },
+    {
+      "name": "org.ow2.asm:asm-commons:6.1.1",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "ca6299118bc7b85201671502526bd68b"
+    },
+    {
+      "name": "org.ow2.asm:asm-tree:6.1.1",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "d640f7d0efc57192870f73a87f576469"
+    },
+    {
+      "name": "org.ow2.asm:asm-util:6.1.1",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "b29ee644463ddc153972c74db91c4501"
+    },
+    {
+      "name": "net.minecraftforge:jarsplitter:1.1.2",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "6336b555885a01ec1b129a0e4074428f"
+    },
+    {
+      "name": "net.minecraftforge:binarypatcher:1.0.12",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "838cc74c3c15daca8a30940dad489532"
+    },
+    {
+      "name": "com.github.jponge:lzma-java:1.3",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "839a86cf1533e75121d574317de78692"
+    },
+    {
+      "name": "com.nothome:javaxdelta:2.0.1",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "02058f3edd701db5a5230a427b9e8979"
+    },
+    {
+      "name": "commons-io:commons-io:2.4",
+      "repo": "https://maven.minecraftforge.net",
+      "md5": "7f97854dc04c119d461fed14f5d8bb96"
+    }
+  ]
+}
