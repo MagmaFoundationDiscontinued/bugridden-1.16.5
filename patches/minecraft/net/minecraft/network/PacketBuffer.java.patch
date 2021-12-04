@@ -16,13 +16,18 @@
  
     public PacketBuffer(ByteBuf p_i45154_1_) {
        this.field_150794_a = p_i45154_1_;
-@@ -167,12 +_,19 @@
+@@ -167,12 +_,24 @@
        return SectionPos.func_218170_a(this.readLong());
     }
  
 +   // Paper start
 +   public PacketBuffer writeComponent(final net.kyori.adventure.text.Component component) {
 +      return this.func_211400_a(PaperAdventure.asJsonString(component, this.adventure$locale), 262144);
++   }
++
++   @Deprecated
++   public PacketBuffer writeComponent(final net.md_5.bungee.api.chat.BaseComponent[] component) {
++      return this.func_211400_a(net.md_5.bungee.chat.ComponentSerializer.toString(component), 262144);
 +   }
 +   // Paper end
 +
