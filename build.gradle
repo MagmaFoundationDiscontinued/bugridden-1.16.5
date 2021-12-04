@@ -29,7 +29,7 @@ import org.gradle.plugins.ide.eclipse.model.SourceFolder
 
 plugins {
     id 'org.cadixdev.licenser' version '0.6.1'
-    id 'org.ajoberstar.grgit' version '4.1.0'
+    id 'org.ajoberstar.grgit' version '4.0.0'
     id 'com.github.ben-manes.versions' version '0.36.0'
     id 'net.minecraftforge.gradleutils' version '1.+'
     id "com.github.breadmoirai.github-release" version "2.2.12"
@@ -176,7 +176,7 @@ project(':forge') {
         VERSION_JSON = project(':mcp').file('build/mcp/downloadJson/version.json')
         BINPATCH_TOOL = 'net.minecraftforge:binarypatcher:1.0.12:fatjar'
         INSTALLER_TOOLS = 'net.minecraftforge:installertools:1.2.6'
-        FORGE_VERSION = '36.2.9'
+        FORGE_VERSION = '36.2.19'
     }
 
     if (System.getenv("STABLE_BUILD") != null) {
