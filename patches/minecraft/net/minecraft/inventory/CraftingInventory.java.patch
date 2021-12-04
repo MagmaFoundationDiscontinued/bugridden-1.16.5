@@ -20,7 +20,8 @@
     private final NonNullList<ItemStack> field_70466_a;
     private final int field_70464_b;
     private final int field_174924_c;
-    private final Container field_70465_c;
+-   private final Container field_70465_c;
++   public final Container field_70465_c;
 +
 +   // CraftBukkit start - add fields
 +   public List<HumanEntity> transaction = new java.util.ArrayList<HumanEntity>();

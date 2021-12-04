@@ -1,7 +1,7 @@
 <div align="center">
 <img src="https://i.imgur.com/zTCTCWG.png" alt="Magma logo" align="middle"></img>
 
-![](https://img.shields.io/badge/Minecraft%20Forge-1.16.5%20--%2036.2.9%20--%200ecc6c63-orange.svg?style=for-the-badge) ![](https://img.shields.io/badge/Bukkit-1.16%20r5-blue?style=for-the-badge) ![](https://img.shields.io/badge/CraftBukkit-Build%2029dd68e-orange?style=for-the-badge) ![](https://img.shields.io/badge/Spigot-Build%20988b411-yellow?style=for-the-badge) [![](https://img.shields.io/github/workflow/status/magmafoundation/Magma-1.16.x/Dev-Builds?style=for-the-badge)](https://github.com/magmafoundation/Magma-1.16.x/actions/workflows/dev-builds.yaml)
+![](https://img.shields.io/badge/Minecraft%20Forge-1.16.5%20--%2036.2.19%20--%205a2c7aa0-orange.svg?style=for-the-badge) ![](https://img.shields.io/badge/Bukkit-1.16%20r5-blue?style=for-the-badge) ![](https://img.shields.io/badge/CraftBukkit-Build%2029dd68e-orange?style=for-the-badge) ![](https://img.shields.io/badge/Spigot-Build%20988b411-yellow?style=for-the-badge) [![](https://img.shields.io/github/workflow/status/magmafoundation/Magma-1.16.x/Dev-Builds?style=for-the-badge)](https://github.com/magmafoundation/Magma-1.16.x/actions/workflows/dev-builds.yaml)
 </div>
 
 ## About

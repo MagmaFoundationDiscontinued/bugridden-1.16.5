@@ -15,7 +15,7 @@
  import net.minecraft.entity.Entity;
  import net.minecraft.entity.EntityType;
  import net.minecraft.entity.IEquipable;
-@@ -67,6 +_,12 @@
+@@ -67,8 +_,15 @@
  import net.minecraft.world.IWorld;
  import net.minecraft.world.World;
  import net.minecraft.world.server.ServerWorld;
@@ -27,7 +27,10 @@
 +import org.bukkit.event.world.StructureGrowEvent;
  
  public interface IDispenseItemBehavior {
++   org.apache.logging.log4j.Logger LOGGER = org.apache.logging.log4j.LogManager.getLogger();
     IDispenseItemBehavior field_223216_a_ = (p_210297_0_, p_210297_1_) -> {
+       return p_210297_1_;
+    };
 @@ -169,8 +_,34 @@
           public ItemStack func_82487_b(IBlockSource p_82487_1_, ItemStack p_82487_2_) {
              Direction direction = p_82487_1_.func_189992_e().func_177229_b(DispenserBlock.field_176441_a);
@@ -272,7 +275,7 @@
                    p_82487_2_.func_190918_g(1);
                    if (p_82487_2_.func_190926_b()) {
                       return new ItemStack(item);
-@@ -365,16 +_,43 @@
+@@ -365,12 +_,38 @@
        DispenserBlock.func_199774_a(Items.field_151033_d, new OptionalDispenseBehavior() {
           protected ItemStack func_82487_b(IBlockSource p_82487_1_, ItemStack p_82487_2_) {
              World world = p_82487_1_.func_197524_h();
@@ -311,14 +314,7 @@
 +               // CraftBukkit end
              } else if (CampfireBlock.func_241470_h_(blockstate)) {
                 world.func_175656_a(blockpos, blockstate.func_206870_a(BlockStateProperties.field_208190_q, Boolean.valueOf(true)));
--            } else if (blockstate.func_177230_c() instanceof TNTBlock) {
--               TNTBlock.func_196534_a(world, blockpos);
-+            } else if (blockstate.isFlammable(world, blockpos, p_82487_1_.func_189992_e().func_177229_b(DispenserBlock.field_176441_a).func_176734_d())) {
-+               blockstate.catchFire(world, blockpos, p_82487_1_.func_189992_e().func_177229_b(DispenserBlock.field_176441_a).func_176734_d(), null);
-+               if (blockstate.func_177230_c() instanceof TNTBlock)
-                world.func_217377_a(blockpos, false);
-             } else {
-                this.func_239796_a_(false);
+             } else if (blockstate.func_177230_c() instanceof TNTBlock) {
 @@ -392,12 +_,54 @@
              this.func_239796_a_(true);
              World world = p_82487_1_.func_197524_h();

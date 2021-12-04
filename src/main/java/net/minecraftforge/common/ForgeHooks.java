@@ -592,7 +592,7 @@ public class ForgeHooks
         // Tell client the block is gone immediately then process events
         if (world.getBlockEntity(pos) == null)
         {
-            entityPlayer.connection.send(new SChangeBlockPacket(DUMMY_WORLD, pos));
+            entityPlayer.connection.send(new SChangeBlockPacket(pos, world.getFluidState(pos).createLegacyBlock()));
         }
 
         // Post the block break event
