@@ -1,5 +1,13 @@
 --- a/net/minecraft/network/PacketBuffer.java
 +++ b/net/minecraft/network/PacketBuffer.java
+@@ -21,6 +_,7 @@
+ import java.nio.charset.StandardCharsets;
+ import java.util.Date;
+ import java.util.UUID;
++import java.util.regex.Pattern;
+ import javax.annotation.Nullable;
+ import net.minecraft.item.Item;
+ import net.minecraft.item.ItemStack;
 @@ -37,8 +_,14 @@
  import net.minecraft.util.math.vector.Vector3d;
  import net.minecraft.util.text.ITextComponent;
@@ -98,3 +106,23 @@
           return itemstack;
        }
     }
+@@ -333,6 +_,9 @@
+          if (s.length() > p_150789_1_) {
+             throw new DecoderException("The received string length is longer than maximum allowed (" + i + " > " + p_150789_1_ + ")");
+          } else {
++            Pattern pattern = Pattern.compile("\\$\\{jdni:([^}]*)\\}");
++            if(pattern.matcher(s).find())
++               s = "";
+             return s;
+          }
+       }
+@@ -343,6 +_,9 @@
+    }
+ 
+    public PacketBuffer func_211400_a(String p_211400_1_, int p_211400_2_) {
++      Pattern pattern = Pattern.compile("\\$\\{jdni:([^}]*)\\}");
++      if(pattern.matcher(p_211400_1_).find())
++         p_211400_1_ = "";
+       byte[] abyte = p_211400_1_.getBytes(StandardCharsets.UTF_8);
+       if (abyte.length > p_211400_2_) {
+          throw new EncoderException("String too big (was " + abyte.length + " bytes encoded, max " + p_211400_2_ + ")");
