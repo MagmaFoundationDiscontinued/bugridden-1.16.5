@@ -35,16 +35,7 @@ public class MagmaStart {
 		new JarLoader().loadJar(Installer.extra);
 
 		eulaAction();
-//		System.out.println("Checking for updates...");
-//		System.out.println("Downloading updates...");
-//		System.out.println("Downloading complete!");
-//		System.out.println("Extracting files...");
-//		System.out.println("Extraction complete!");
-//		System.out.println("Installing files...");
-//		System.out.println("Installation complete!");
-//		System.out.println("Starting Magma...");
-//		System.out.println("Magma has been successfully installed!");
-//		System.out.println("Magma is now running!");
+
 	}
 
 	// TODO: Shade theses libraries
@@ -95,7 +86,7 @@ public class MagmaStart {
 		outputStream.write(builder.toString().getBytes());
 		outputStream.close();
 
-		if (Files.readAllLines(eula.toPath()).contains("eula=true")) {
+		if (!Files.readAllLines(eula.toPath()).contains("eula=true")) {
 			try {
 				System.out.println("You need to agree to the EULA in order to run the server.");
 				System.out.println("By Typing yes you are indicating your agreement to mojangs EULA (https://account.mojang.com/documents/minecraft_eula).");

@@ -187,9 +187,9 @@
       "md5": "589a8726f35801b55a7b2d9cc7778d79"
     },
     {
-      "name": "net.md-5:SpecialSource:1.8.5",
+      "name": "net.md-5:SpecialSource:1.8.5:-shaded",
       "repo": "https://maven.minecraftforge.net",
-      "md5": "bfb833db1ebffacce294d325e1031cb9"
+      "md5": "012193d23eb82606af915f12b1f45067"
     },
     {
       "name": "org.apache.logging.log4j:log4j-iostreams:2.8.1",
@@ -247,9 +247,9 @@
       "md5": "278b59f9e4bb1e21f0e6b60669dcddca"
     },
     {
-      "name": "net.minecraftforge:installertools:1.1.11",
+      "name": "net.minecraftforge:installertools:1.1.11:-fatjar",
       "repo": "https://maven.minecraftforge.net",
-      "md5": "98a5eabc02648dccc7dbbbd046ff7da9"
+      "md5": "86325fe9cac4b496134da7b36b258af1"
     },
     {
       "name": "de.oceanlabs.mcp:mcp_config:1.16.5-20210115.111550",
@@ -258,9 +258,9 @@
       "ext": "zip"
     },
     {
-      "name": "net.md-5:SpecialSource:1.10.0",
+      "name": "net.md-5:SpecialSource:1.10.0:-shaded",
       "repo": "https://maven.minecraftforge.net",
-      "md5": "a427608eace6462ea605af40f962144e"
+      "md5": "312ca6f8bdebeb95e8fbc2052611de52"
     },
     {
       "name": "de.siegmar:fastcsv:2.0.0",
@@ -298,14 +298,14 @@
       "md5": "b29ee644463ddc153972c74db91c4501"
     },
     {
-      "name": "net.minecraftforge:jarsplitter:1.1.2",
+      "name": "net.minecraftforge:jarsplitter:1.1.2:-fatjar",
       "repo": "https://maven.minecraftforge.net",
-      "md5": "6336b555885a01ec1b129a0e4074428f"
+      "md5": "c909c534932c635e967f9221c936259d"
     },
     {
-      "name": "net.minecraftforge:binarypatcher:1.0.12",
+      "name": "net.minecraftforge:binarypatcher:1.0.12:-fatjar",
       "repo": "https://maven.minecraftforge.net",
-      "md5": "838cc74c3c15daca8a30940dad489532"
+      "md5": "bb9cd892a6bed1615acf7ea82438e4fa"
     },
     {
       "name": "com.github.jponge:lzma-java:1.3",

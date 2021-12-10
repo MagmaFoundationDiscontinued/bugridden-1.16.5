@@ -37,6 +37,7 @@ public class ServerMain {
     public static void main(String[] args) {
         System.setProperty("log4j2.formatMsgNoLookups", "true");
         try {
+            //MagmaStart.main();
             Class.forName("cpw.mods.modlauncher.Launcher", false, ClassLoader.getSystemClassLoader());
             Class.forName("net.minecraftforge.forgespi.Environment", false, ClassLoader.getSystemClassLoader());
         } catch (Exception cnfe) {
