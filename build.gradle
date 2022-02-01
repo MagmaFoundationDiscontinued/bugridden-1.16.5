@@ -177,7 +177,7 @@ project(':forge') {
         VERSION_JSON = project(':mcp').file('build/mcp/downloadJson/version.json')
         BINPATCH_TOOL = 'net.minecraftforge:binarypatcher:1.0.12:fatjar'
         INSTALLER_TOOLS = 'net.minecraftforge:installertools:1.2.6'
-        FORGE_VERSION = '36.2.19'
+        FORGE_VERSION = '36.2.23'
     }
 
     if (System.getenv("STABLE_BUILD") != null) {
@@ -374,6 +374,7 @@ project(':forge') {
         installer 'net.jodah:typetools:0.8.3'
         installer 'org.apache.logging.log4j:log4j-api:2.15.0'
         installer 'org.apache.logging.log4j:log4j-core:2.15.0'
+        installer 'org.apache.logging.log4j:log4j-slf4j18-impl:2.15.0'
         installer 'net.minecrell:terminalconsoleappender:1.2.0'
         installer 'net.sf.jopt-simple:jopt-simple:5.0.4'
         installer 'org.spongepowered:mixin:0.8.4'
