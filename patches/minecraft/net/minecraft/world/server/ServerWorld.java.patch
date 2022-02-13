@@ -468,10 +468,12 @@
           serverchunkprovider.func_217210_a(p_217445_2_);
        }
     }
-@@ -742,12 +_,30 @@
+@@ -742,12 +_,32 @@
        return list.isEmpty() ? null : list.get(this.field_73012_v.nextInt(list.size()));
     }
  
++   public CreatureSpawnEvent.SpawnReason spawnReason = CreatureSpawnEvent.SpawnReason.DEFAULT; // Magma - Pehkui
++
 +   // Magma - NMS
 +   public boolean registerEntity(Entity entityIn) {
 +      // CraftBukkit start
@@ -481,7 +483,7 @@
     public boolean func_217376_c(Entity p_217376_1_) {
 -      return this.func_72838_d(p_217376_1_);
 +      // CraftBukkit start
-+      return this.addEntity0(p_217376_1_, CreatureSpawnEvent.SpawnReason.DEFAULT);
++      return this.addEntity0(p_217376_1_, spawnReason);
 +   }
 +
 +   public boolean addEntity(Entity entity, CreatureSpawnEvent.SpawnReason reason) {

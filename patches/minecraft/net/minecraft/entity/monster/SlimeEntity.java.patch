@@ -9,10 +9,11 @@
  import java.util.Objects;
  import java.util.Optional;
  import java.util.Random;
-@@ -44,6 +_,10 @@
+@@ -44,6 +_,11 @@
  import net.minecraft.world.IWorld;
  import net.minecraft.world.World;
  import net.minecraft.world.biome.Biomes;
++import net.minecraft.world.server.ServerWorld;
 +import org.bukkit.craftbukkit.v1_16_R3.event.CraftEventFactory;
 +import org.bukkit.event.entity.CreatureSpawnEvent;
 +import org.bukkit.event.entity.EntityTransformEvent;
@@ -59,7 +60,7 @@
 +         if (!event.isCancelled() && event.getCount() > 0) {
 +            j = event.getCount();
 +         } else {
-+            super.func_70106_y();
++            super.remove(keepData);
 +            return;
 +         }
 +         List<LivingEntity> slimes = new ArrayList<>(j);
@@ -68,7 +69,7 @@
           for(int l = 0; l < k; ++l) {
              float f1 = ((float)(l % 2) - 0.5F) * f;
              float f2 = ((float)(l / 2) - 0.5F) * f;
-@@ -200,11 +_,18 @@
+@@ -200,11 +_,27 @@
              slimeentity.func_184224_h(this.func_190530_aW());
              slimeentity.func_70799_a(j, true);
              slimeentity.func_70012_b(this.func_226277_ct_() + (double)f1, this.func_226278_cu_() + 0.5D, this.func_226281_cx_() + (double)f2, this.field_70146_Z.nextFloat() * 360.0F, 0.0F);
@@ -81,7 +82,16 @@
 +         if (CraftEventFactory.callEntityTransformEvent(this, slimes, EntityTransformEvent.TransformReason.SPLIT).isCancelled()) {
 +            return;
 +         }
-+         slimes.forEach(living -> this.field_70170_p.addEntity(living, CreatureSpawnEvent.SpawnReason.SLIME_SPLIT));   // CraftBukkit - SpawnReason
++         // CraftBukkit - SpawnReason
++         for (LivingEntity living : slimes) {
++            // Magma start - Pehkui
++            // Pehkui wants to access to the addFreshEntity and we need to add a spawn reason for bukkit
++            // so we need to pass the spawnReason to the level instead and use that as the default reason when using addFreshEntity
++            ((ServerWorld) living.field_70170_p).spawnReason = CreatureSpawnEvent.SpawnReason.SLIME_SPLIT;
++            this.field_70170_p.func_217376_c(living);
++            ((ServerWorld) living.field_70170_p).spawnReason = CreatureSpawnEvent.SpawnReason.DEFAULT;
++            // Magma end
++         }
 +         // CraftBukkit end
        }
  
