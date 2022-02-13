@@ -39,7 +39,7 @@
  import net.minecraft.network.play.server.SEntityStatusPacket;
  import net.minecraft.network.play.server.SExplosionPacket;
  import net.minecraft.network.play.server.SPlaySoundEffectPacket;
-@@ -136,24 +_,36 @@
+@@ -136,24 +_,37 @@
  import net.minecraft.world.storage.DimensionSavedDataManager;
  import net.minecraft.world.storage.IServerWorldInfo;
  import net.minecraft.world.storage.MapData;
@@ -61,6 +61,7 @@
 +import org.bukkit.event.server.MapInitializeEvent;
 +import org.bukkit.event.weather.LightningStrikeEvent;
 +import org.bukkit.event.world.TimeSkipEvent;
++import org.magmafoundation.magma.craftbukkit.inventory.CraftCustomInventory;
  
 -public class ServerWorld extends World implements ISeedReader {
 +public class ServerWorld extends World implements ISeedReader, net.minecraftforge.common.extensions.IForgeWorldServer {
@@ -561,7 +562,7 @@
 +      // Spigot Start
 +      for (TileEntity tileentity : p_217466_1_.func_177434_r().values()) {
 +         if (tileentity instanceof IInventory) {
-+            for (org.bukkit.entity.HumanEntity h : Lists.newArrayList(((IInventory) tileentity).getViewers())) {
++            for (org.bukkit.entity.HumanEntity h : Lists.newArrayList(CraftCustomInventory.getViewers((IInventory) tileentity))) {
 +               h.closeInventory();
 +            }
 +         }

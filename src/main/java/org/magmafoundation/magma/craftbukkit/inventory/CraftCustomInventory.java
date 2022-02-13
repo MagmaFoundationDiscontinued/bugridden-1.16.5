@@ -33,8 +33,12 @@ import net.minecraftforge.items.wrapper.PlayerMainInvWrapper;
 import net.minecraftforge.items.wrapper.SidedInvWrapper;
 import org.bukkit.craftbukkit.v1_16_R3.inventory.CraftInventory;
 import org.bukkit.craftbukkit.v1_16_R3.inventory.CraftInventoryCustom;
+import org.bukkit.entity.HumanEntity;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * CraftCustomInventory
@@ -94,5 +98,13 @@ public class CraftCustomInventory implements InventoryHolder {
     @Override
     public Inventory getInventory() {
         return this.container;
+    }
+
+    public static List<HumanEntity> getViewers(IInventory inventory) {
+        try {
+            return inventory.getViewers();
+        } catch (AbstractMethodError e) {
+            return new ArrayList<HumanEntity>();
+        }
     }
 }
