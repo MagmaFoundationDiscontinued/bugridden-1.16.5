@@ -568,7 +568,7 @@
        serverplayerentity.func_145769_d(p_232644_1_.func_145782_y());
        serverplayerentity.func_184819_a(p_232644_1_.func_184591_cq());
  
-@@ -431,48 +_,112 @@
+@@ -431,48 +_,114 @@
           serverplayerentity.func_184211_a(s);
        }
  
@@ -624,6 +624,8 @@
 +         }
 +         Player respawnPlayer = cserver.getPlayer(serverplayerentity);
 +         respawnPlayer.setGameMode(p_232644_1_.getBukkitEntity().getGameMode());
++         serverplayerentity.getBukkitEntity().setPerm(p_232644_1_.getBukkitEntity().getPerm()); // Gets the old players perms.
++
 +         PlayerRespawnEvent respawnEvent = new PlayerRespawnEvent(respawnPlayer, location, isBedSpawn && !flag2, flag2);
 +         cserver.getPluginManager().callEvent(respawnEvent);
 +         // Spigot Start

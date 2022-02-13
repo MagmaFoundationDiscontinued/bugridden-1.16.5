@@ -67,7 +67,7 @@ import org.bukkit.plugin.Plugin;
 public class CraftHumanEntity extends CraftLivingEntity implements HumanEntity {
     private CraftInventoryPlayer inventory;
     private CraftInventory enderChest;
-    protected final PermissibleBase perm = new PermissibleBase(this);
+    protected PermissibleBase perm = new PermissibleBase(this); // Magma - make not final
     private boolean op;
     private GameMode mode;
 
@@ -587,4 +587,14 @@ public class CraftHumanEntity extends CraftLivingEntity implements HumanEntity {
     public boolean dropItem(boolean dropAll) {
         return getHandle().drop(dropAll);
     }
+
+    // Magma start
+    public PermissibleBase getPerm() {
+        return perm;
+    }
+
+    public void setPerm(PermissibleBase perm) {
+        this.perm = perm;
+    }
+    // Magma end
 }
