@@ -892,45 +892,15 @@
        }
  
     }
-@@ -1669,26 +_,34 @@
- 
-    protected void func_192030_dh() {
-       if (this.field_223730_e + 20L < this.field_70170_p.func_82737_E()) {
--         this.func_192026_k(this.func_192023_dk());
-+//         this.spawnShoulderEntity(this.getLeftShoulderEntity());
-+//         this.setLeftShoulderEntity(new CompoundNBT());
-+//         this.spawnShoulderEntity(this.getRightShoulderEntity());
-+//         this.setRightShoulderEntity(new CompoundNBT());
-+         // CraftBukkit start
-+         if (this.spawnShoulderEntity(this.func_192023_dk())) {
-          this.func_192029_h(new CompoundNBT());
--         this.func_192026_k(this.func_192025_dl());
-+         }
-+         if (this.spawnShoulderEntity(this.func_192025_dl())) {
-          this.func_192031_i(new CompoundNBT());
-       }
-+         // CraftBukkit end
-+      }
- 
-    }
- 
--   private void func_192026_k(CompoundNBT p_192026_1_) {
-+   private boolean spawnShoulderEntity(CompoundNBT p_192026_1_) { // CraftBukkit void->boolean
-       if (!this.field_70170_p.field_72995_K && !p_192026_1_.isEmpty()) {
--         EntityType.func_220330_a(p_192026_1_, this.field_70170_p).ifPresent((p_226562_1_) -> {
-+         return EntityType.func_220330_a(p_192026_1_, this.field_70170_p).map((p_226562_1_) -> {
-             if (p_226562_1_ instanceof TameableEntity) {
-                ((TameableEntity)p_226562_1_).func_184754_b(this.field_96093_i);
+@@ -1685,10 +_,9 @@
              }
  
              p_226562_1_.func_70107_b(this.func_226277_ct_(), this.func_226278_cu_() + (double)0.7F, this.func_226281_cx_());
 -            ((ServerWorld)this.field_70170_p).func_217470_d(p_226562_1_);
--         });
-+            return ((ServerWorld) this.field_70170_p).addEntity(p_226562_1_, CreatureSpawnEvent.SpawnReason.SHOULDER_ENTITY); // CraftBillot
-+         }).orElse(true); // CraftBukkit
++            ((ServerWorld) this.field_70170_p).addEntity(p_226562_1_, CreatureSpawnEvent.SpawnReason.SHOULDER_ENTITY); // CraftBukkit
+          });
        }
 -
-+      return true; // CraftBukkit
     }
  
     public abstract boolean func_175149_v();
