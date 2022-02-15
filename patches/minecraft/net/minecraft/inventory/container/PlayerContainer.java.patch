@@ -21,7 +21,7 @@
 +//   private final CraftingInventory craftMatrix = new CraftingInventory(this, 2, 2);
 +//   private final CraftResultInventory craftResult = new CraftResultInventory();
 +// CraftBukkit start
-+   private final CraftingInventory field_75181_e;
++   private final CraftingInventory field_75181_e = new CraftingInventory(this, 2, 2); // CraftBukkit - pass player - Magma - Don't pass player in construction due to breaking Fastbench mixin;
 +   private final CraftResultInventory field_75179_f;
 +   // CraftBukkit end
     public final boolean field_75180_g;
@@ -37,7 +37,7 @@
        this.field_82862_h = p_i1819_3_;
 +      // CraftBukkit start
 +      this.field_75179_f = new CraftResultInventory(); // CraftBukkit - moved to before InventoryCrafting construction
-+      this.field_75181_e = new CraftingInventory(this, 2, 2, p_i1819_1_.field_70458_d); // CraftBukkit - pass player
++      this.field_75181_e.setOwner(p_i1819_1_.field_70458_d); // Magma - Fastbench
 +      this.field_75181_e.resultInventory = this.field_75179_f; // CraftBukkit - let InventoryCrafting know about its result slo
 +      this.playerCB = p_i1819_1_; // CraftBukkit - save player
 +      setTitle(new StringTextComponent("container.crafting")); // SPIGOT-4722: Allocate title for player inventory

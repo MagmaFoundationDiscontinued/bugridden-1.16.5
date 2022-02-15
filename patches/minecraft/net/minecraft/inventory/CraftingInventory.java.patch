@@ -1,6 +1,6 @@
 --- a/net/minecraft/inventory/CraftingInventory.java
 +++ b/net/minecraft/inventory/CraftingInventory.java
-@@ -1,16 +_,85 @@
+@@ -1,16 +_,91 @@
  package net.minecraft.inventory;
  
 +import java.util.List;
@@ -84,6 +84,12 @@
 +      this.owner = player;
 +   }
 +   // CraftBukkit end
++
++   // Magma start
++   public void setOwner(PlayerEntity owner) {
++      this.owner = owner;
++   }
++   // Magma end
  
     public CraftingInventory(Container p_i1807_1_, int p_i1807_2_, int p_i1807_3_) {
        this.field_70466_a = NonNullList.func_191197_a(p_i1807_2_ * p_i1807_3_, ItemStack.field_190927_a);
