@@ -28,6 +28,7 @@ import java.util.Map;
 import net.md_5.specialsource.JarMapping;
 import net.md_5.specialsource.transformer.MavenShade;
 import org.magmafoundation.magma.Magma;
+import sun.misc.Unsafe;
 
 /**
  * MappingLoader
@@ -68,19 +69,24 @@ public class MappingLoader {
 
 			fieldPackages = JarMapping.class.getDeclaredField("packages");
 			fieldPackages.setAccessible(true);
-			modifyFiledFinal(fieldPackages);
 
 			fieldClasses = JarMapping.class.getDeclaredField("classes");
 			fieldClasses.setAccessible(true);
-			modifyFiledFinal(fieldClasses);
 
 			fieldFields = JarMapping.class.getDeclaredField("fields");
 			fieldFields.setAccessible(true);
-			modifyFiledFinal(fieldFields);
 
 			fieldMethods = JarMapping.class.getDeclaredField("methods");
 			fieldMethods.setAccessible(true);
-			modifyFiledFinal(fieldMethods);
+
+			try {
+				modifyFiledFinal(fieldFields);
+				modifyFiledFinal(fieldClasses);
+				modifyFiledFinal(fieldPackages);
+				modifyFiledFinal(fieldMethods);
+			} catch (Exception ignored) {
+
+			}
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
@@ -95,7 +101,19 @@ public class MappingLoader {
 			fieldFields.set(jarMapping, fieldFields.get(jarMappingGlobal));
 			fieldMethods.set(jarMapping, fieldMethods.get(jarMappingGlobal));
 		} catch (Exception e) {
-			e.printStackTrace();
+			// JDK 11+
+			try {
+				Class<?> unsafeClass = Class.forName("sun.misc.Unsafe");
+				Field unsafeField = unsafeClass.getDeclaredField("theUnsafe");
+				unsafeField.setAccessible(true);
+				Unsafe unsafe = (sun.misc.Unsafe) unsafeField.get(null);
+				unsafe.putObject(jarMapping, unsafe.objectFieldOffset(fieldPackages), fieldPackages.get(jarMappingGlobal));
+				unsafe.putObject(jarMapping, unsafe.objectFieldOffset(fieldClasses), fieldClasses.get(jarMappingGlobal));
+				unsafe.putObject(jarMapping, unsafe.objectFieldOffset(fieldFields), fieldFields.get(jarMappingGlobal));
+				unsafe.putObject(jarMapping, unsafe.objectFieldOffset(fieldMethods), fieldMethods.get(jarMappingGlobal));
+			}catch (Exception e1) {
+				e1.printStackTrace();
+			}
 		}
 		return jarMapping;
 	}
