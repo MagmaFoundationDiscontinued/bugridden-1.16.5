@@ -776,7 +776,7 @@
 +   }
 +   // CraftBukkit end
 +
-+   protected void func_226294_cV_() {
++   public void func_226294_cV_() {
 +      // CraftBukkit start - Update getExpReward() above if the removed if() changes!
 +      if (true) {
 +         int i = this.expToDrop;
