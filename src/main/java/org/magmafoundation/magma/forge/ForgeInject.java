@@ -91,7 +91,7 @@ public class ForgeInject {
         ForgeRegistries.ITEMS.getEntries().forEach(registryKeyItemEntry -> {
             ResourceLocation resourceLocation = registryKeyItemEntry.getValue().getRegistryName();
             Item item = registryKeyItemEntry.getValue();
-            if(!resourceLocation.getNamespace().equals("minecraft")) {
+            if(!resourceLocation.getNamespace().equals(NamespacedKey.MINECRAFT)) {
                 String materialName = normalizeName(registryKeyItemEntry.getKey().toString()).replace("RESOURCEKEYMINECRAFT_ITEM__", "");
                 Material material = Material.addMaterial(materialName, Item.getId(item), false, resourceLocation.getNamespace(), CraftNamespacedKey.fromMinecraft(resourceLocation));
                 CraftMagicNumbers.ITEM_MATERIAL.put(item, material);
@@ -112,7 +112,7 @@ public class ForgeInject {
         ForgeRegistries.BLOCKS.getEntries().forEach(registryKeyBlockEntry -> {
             ResourceLocation resourceLocation = registryKeyBlockEntry.getValue().getRegistryName();
             Block block = registryKeyBlockEntry.getValue();
-            if(!resourceLocation.getNamespace().equals("minecraft")) {
+            if(!resourceLocation.getNamespace().equals(NamespacedKey.MINECRAFT)) {
                 String materialName = normalizeName(registryKeyBlockEntry.getKey().toString()).replace("RESOURCEKEYMINECRAFT_BLOCK__", "");
                 Material material = Material.addMaterial(materialName, Item.getId(block.asItem()), true, resourceLocation.getNamespace(), CraftNamespacedKey.fromMinecraft(resourceLocation));
                 CraftMagicNumbers.BLOCK_MATERIAL.put(block, material);
@@ -133,15 +133,13 @@ public class ForgeInject {
         Map<Short, EntityType> ID_MAP = ObfuscationReflectionHelper.getPrivateValue(EntityType.class, null, "ID_MAP");
 
         ForgeRegistries.ENTITIES.getEntries().forEach(entity -> {
-            if (!entity.getValue().getRegistryName().getNamespace().equals("minecraft")) {
-                String entityname = entity.getKey().getRegistryName().getNamespace();
-                String entityType = entityname.replace("-", "_").toUpperCase();
-
-                EntityType bukkitType = EnumHelper.addEnum(EntityType.class, entityType, new Class[]{String.class, Class.class, Integer.TYPE, Boolean.TYPE},
-                    new Object[]{entityname, CraftCustomEntity.class, entity.getKey().getRegistryName().getNamespace().hashCode(), false});
-
-                NAME_MAP.put(entityname.toLowerCase(), bukkitType);
-                ID_MAP.put((short) entity.getKey().getRegistryName().getNamespace().hashCode(), bukkitType);
+            ResourceLocation resourceLocation = entity.getValue().getRegistryName();
+            if (!resourceLocation.getNamespace().equals(NamespacedKey.MINECRAFT)) {
+                String entityType = normalizeName(resourceLocation.toString());
+                int typeId = entityType.hashCode();
+                EntityType bukkitType = EnumHelper.addEnum0(EntityType.class, entityType, new Class[]{String.class, Class.class, Integer.TYPE, Boolean.TYPE}, entityType.toLowerCase(), CraftCustomEntity.class, typeId, false);
+                NAME_MAP.put(entityType.toLowerCase(), bukkitType);
+                ID_MAP.put((short) typeId, bukkitType);
                 ServerAPI.entityTypeMap.put(entity.getValue(), entityType);
             }
         });

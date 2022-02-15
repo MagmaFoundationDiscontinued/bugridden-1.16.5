@@ -35,7 +35,7 @@
  import net.minecraft.fluid.Fluid;
  import net.minecraft.fluid.FluidState;
  import net.minecraft.fluid.Fluids;
-@@ -53,746 +_,860 @@
+@@ -53,746 +_,866 @@
  import net.minecraft.world.lighting.WorldLightManager;
  import net.minecraft.world.server.ChunkHolder;
  import net.minecraft.world.server.ServerWorld;
@@ -981,6 +981,12 @@
 +	public BlockState func_177436_a(BlockPos p_177436_1_, BlockState p_177436_2_, boolean p_177436_3_) {
 +		return this.setBlockState(p_177436_1_, p_177436_2_, p_177436_3_, true);
 +	}
++
++	// Magma start - WorldEdit
++	public BlockState setType(BlockPos pos, BlockState state, boolean isMoving, boolean doPlace) {
++		return this.setBlockState(pos, state, isMoving, doPlace);
++	}
++	// Magma end
 +
 +	public BlockState setBlockState(BlockPos pos, BlockState state, boolean isMoving, boolean doPlace) {
 +		// CraftBukkit end
