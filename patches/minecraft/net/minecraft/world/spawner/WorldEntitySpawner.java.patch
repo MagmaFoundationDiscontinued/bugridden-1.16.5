@@ -82,7 +82,7 @@
        p_234979_0_.func_217381_Z().func_76319_b();
     }
  
-@@ -169,13 +_,18 @@
+@@ -169,13 +_,19 @@
                          }
  
                          mobentity.func_70012_b(d0, (double)i, d1, p_234966_1_.field_73012_v.nextFloat() * 360.0F, 0.0F);
@@ -97,7 +97,8 @@
 -                           p_234966_5_.run(mobentity, p_234966_2_);
 -                           if (j >= mobentity.func_70641_bl()) {
 +                           // CraftBukkit start
-+                           if (p_234966_1_.addAllEntities(mobentity, CreatureSpawnEvent.SpawnReason.NATURAL)) {
++                           p_234966_1_.addAllEntities(mobentity, CreatureSpawnEvent.SpawnReason.NATURAL);
++                           if (!mobentity.field_70128_L) {
 +                              ++j;
 +                              ++l1;
 +                              p_234966_5_.run(mobentity, p_234966_2_);
@@ -157,12 +158,17 @@
                             flag = true;
                          }
                       }
-@@ -459,8 +_,11 @@
+@@ -459,8 +_,18 @@
           return this.field_234984_d_;
        }
  
--      private boolean func_234991_a_(EntityClassification p_234991_1_) {
--         int i = p_234991_1_.func_75601_b() * this.field_234981_a_ / WorldEntitySpawner.field_234960_b_;
++      // Magma start - WhyYouMakeLag
+       private boolean func_234991_a_(EntityClassification p_234991_1_) {
+          int i = p_234991_1_.func_75601_b() * this.field_234981_a_ / WorldEntitySpawner.field_234960_b_;
++         return this.field_234982_b_.getInt(p_234991_1_) < i;
++      }
++      // Magma end
++
 +      // CraftBukkit start
 +      private boolean canSpawnForCategory(EntityClassification p_234991_1_, int limit) {
 +         int i = limit * this.field_234981_a_ / WorldEntitySpawner.field_234960_b_;
