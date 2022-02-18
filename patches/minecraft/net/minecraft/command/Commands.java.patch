@@ -7,22 +7,25 @@
  import com.google.common.collect.Maps;
  import com.mojang.brigadier.CommandDispatcher;
  import com.mojang.brigadier.ParseResults;
-@@ -11,6 +_,8 @@
+@@ -11,6 +_,10 @@
  import com.mojang.brigadier.exceptions.CommandSyntaxException;
  import com.mojang.brigadier.tree.CommandNode;
  import com.mojang.brigadier.tree.RootCommandNode;
++
++import java.lang.reflect.Field;
 +import java.util.Collection;
 +import java.util.LinkedHashSet;
  import java.util.Map;
  import java.util.Set;
  import java.util.function.Predicate;
-@@ -102,12 +_,16 @@
+@@ -102,12 +_,17 @@
  import net.minecraft.util.text.event.HoverEvent;
  import org.apache.logging.log4j.LogManager;
  import org.apache.logging.log4j.Logger;
 +import org.bukkit.Bukkit;
 +import org.bukkit.event.player.PlayerCommandSendEvent;
 +import org.bukkit.event.server.ServerCommandEvent;
++import org.magmafoundation.magma.craftbukkit.commnd.CraftBukkitCommandHelper;
  
  public class Commands {
     private static final Logger field_197061_a = LogManager.getLogger();
@@ -157,7 +160,7 @@
 +      // Remove labels that were removed during the event
 +      for (String orig : bukkit) {
 +         if (!event.getCommands().contains(orig)) {
-+            try { CommandNode.class.getMethod("removeCommand", String.class).invoke(rootcommandnode, orig); } catch (Exception e) { throw new RuntimeException("The exception shouldn't happen!", e); } // Fix compile error
++            CraftBukkitCommandHelper.removeCommand(rootcommandnode, orig);
 +         }
 +      }
 +      // CraftBukkit end
