@@ -3,7 +3,6 @@ buildscript {
         mavenLocal()
         mavenCentral()
         maven { url = 'https://maven.minecraftforge.net/' }
-        maven { url "https://repo.hexeption.dev/repository/magma/" }
         maven {
             url "https://plugins.gradle.org/m2/"
         }
