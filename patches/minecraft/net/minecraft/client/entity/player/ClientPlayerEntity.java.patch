@@ -38,7 +38,7 @@
           }
        }
 @@ -777,6 +_,7 @@
-
+ 
     public void func_70098_U() {
        super.func_70098_U();
 +      if (this.func_226564_dU_() && this.func_184218_aH()) this.field_71158_b.field_228350_h_ = false;
