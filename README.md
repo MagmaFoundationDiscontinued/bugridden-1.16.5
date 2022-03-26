@@ -6,7 +6,7 @@
 [![](https://img.shields.io/badge/CraftBukkit-Build%2029dd68e-orange?style=flat)](https://hub.spigotmc.org/stash/projects/SPIGOT/repos/craftbukkit/browse?at=refs%2Fheads%2Fversion%2F1.16.5)
 [![](https://img.shields.io/badge/Spigot-Build%20988b411-yellow?style=flat)](https://hub.spigotmc.org/stash/projects/SPIGOT/repos/spigot/browse) 
 [![](https://img.shields.io/github/workflow/status/magmafoundation/Magma-1.16.x/Dev-Builds?style=flat)](https://github.com/magmafoundation/Magma-1.16.x/actions/workflows/dev-builds.yaml)
-[![Discord](https://img.shields.io/discord/612695539729039411.svg?logo=discord&logoWidth=18&colorB=7289DA)](https://discord.gg/magma)
+[![](https://img.shields.io/discord/612695539729039411.svg?logo=discord&logoWidth=18&colorB=7289DA)](https://discord.gg/magma)
 </div>
 
 ## ❓ About
