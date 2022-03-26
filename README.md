@@ -1,7 +1,7 @@
 <div align="center">
 <img src="https://i.imgur.com/zTCTCWG.png" alt="Magma logo" align="middle"></img>
 
-[![](https://img.shields.io/badge/Minecraft%20Forge-1.16.5%20--%2036.2.31%20--%203b54aea2-orange.svg?style=flat)](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.16.5.html)
+[![](https://img.shields.io/badge/Minecraft%20Forge-1.16.5%20--%2036.2.33%20--%2018ca2e9b7-orange.svg?style=flat)](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.16.5.html)
 [![](https://img.shields.io/badge/Bukkit-1.16%20R5-blue?style=flat)](https://hub.spigotmc.org/stash/projects/SPIGOT/repos/bukkit/browse)
 [![](https://img.shields.io/badge/CraftBukkit-Build%2029dd68e-orange?style=flat)](https://hub.spigotmc.org/stash/projects/SPIGOT/repos/craftbukkit/browse?at=refs%2Fheads%2Fversion%2F1.16.5)
 [![](https://img.shields.io/badge/Spigot-Build%20988b411-yellow?style=flat)](https://hub.spigotmc.org/stash/projects/SPIGOT/repos/spigot/browse) 
@@ -16,6 +16,12 @@ Magma is the next generation of hybrid minecraft server softwares.
 Magma is based on **Forge and Paper**, meaning it can run both **Craftbukkit/Spigot/Paper plugins and Forge mods**.
 
 We hope to eliminate all issues with craftbukkit forge servers. In the end, we envision a seamless, low lag Magma experience with support for newer 1.12+ versions of Minecraft.
+
+<details>
+   <summary><b>Click here to see a screenshot!</b></summary>
+   <img src="https://i.imgur.com/Rr4t7XQ.png" alt="EssentialsX with Chisel and Biomes O' Plenty" width="640">
+   </br><a href="https://essentialsx.net/">EssentialsX</a> with <a href="https://www.curseforge.com/minecraft/mc-mods/chisel">Chisel</a> and <a href="https://www.curseforge.com/minecraft/mc-mods/biomes-o-plenty">Biomes O' Plenty</a>
+</details>
 
 ## ☕ Java 16
 Magma for 1.16 works best with **Java 8**. Java Versions up to Java 15 should work fine withour any problems.</br>
