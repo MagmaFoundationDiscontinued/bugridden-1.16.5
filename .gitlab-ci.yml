@@ -42,7 +42,7 @@ publish:
   script:
     - chmod +x gradlew && ./gradlew publish
   only:
-    - master
+    - "1.16.x"
   except:
     - tags
 
@@ -52,7 +52,7 @@ release:
   script:
     - release-cli --server-url https://git.magmafoundation.org --job-token=$CI_JOB_TOKEN create --name "Release $VERSION" --description "Magma Release" --tag-name "$CI_COMMIT_SHORT_SHA" --ref "$CI_COMMIT_SHORT_SHA" --assets-link "{\"url\":\"https://git.magmafoundation.org/api/v4/projects/7/packages/maven/magmafoundation/Magma/$VERSION/Magma-$VERSION.jar\",\"name\":\"Magma-$VERSION.jar\"}"
   only:
-    - master
+    - "1.16.x"
   except:
     - tags
 
