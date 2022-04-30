@@ -1,11 +1,11 @@
 <div align="center">
 <img src="https://i.imgur.com/zTCTCWG.png" alt="Magma logo" align="middle"></img>
 
-[![](https://img.shields.io/badge/Minecraft%20Forge-1.16.5%20--%2036.2.33%20--%2018ca2e9b7-orange.svg?style=flat)](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.16.5.html)
-[![](https://img.shields.io/badge/Bukkit-1.16%20R5-blue?style=flat)](https://hub.spigotmc.org/stash/projects/SPIGOT/repos/bukkit/browse)
-[![](https://img.shields.io/badge/CraftBukkit-Build%2029dd68e-orange?style=flat)](https://hub.spigotmc.org/stash/projects/SPIGOT/repos/craftbukkit/browse?at=refs%2Fheads%2Fversion%2F1.16.5)
-[![](https://img.shields.io/badge/Spigot-Build%20988b411-yellow?style=flat)](https://hub.spigotmc.org/stash/projects/SPIGOT/repos/spigot/browse) 
-[![](https://img.shields.io/github/workflow/status/magmafoundation/Magma-1.16.x/Dev-Builds?style=flat)](https://github.com/magmafoundation/Magma-1.16.x/actions/workflows/dev-builds.yaml)
+[![Forge Version](https://img.shields.io/badge/Minecraft%20Forge-1.16.5%20--%2036.2.33%20--%2018ca2e9b7-orange.svg?style=flat)](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.16.5.html)
+[![Bukkit Version](https://img.shields.io/badge/Bukkit-1.16%20R5-blue?style=flat)](https://hub.spigotmc.org/stash/projects/SPIGOT/repos/bukkit/browse)
+[![CraftBukkit Version](https://img.shields.io/badge/CraftBukkit-Build%2029dd68e-orange?style=flat)](https://hub.spigotmc.org/stash/projects/SPIGOT/repos/craftbukkit/browse?at=refs%2Fheads%2Fversion%2F1.16.5)
+[![Spigot Build](https://img.shields.io/badge/Spigot-Build%20988b411-yellow?style=flat)](https://hub.spigotmc.org/stash/projects/SPIGOT/repos/spigot/browse) 
+[![Build Status](https://git.magmafoundation.org/magmafoundation/Magma-1-16-x/badges/master/pipeline.svg)](https://github.com/magmafoundation/Magma-1.16.x/actions/workflows/dev-builds.yaml)
 [![](https://img.shields.io/discord/612695539729039411.svg?logo=discord&logoWidth=18&colorB=7289DA)](https://discord.gg/magma)
 </div>
 
@@ -43,14 +43,14 @@ You might be able to use the Waterfall fork called [Lightfall](https://github.co
 
 Magma for Minecraft 1.12 and above can be found in their own repositories.
 
-- Click [here](https://github.com/magmafoundation/Magma) to visit the 1.12 repository.
-- Click [here](https://github.com/magmafoundation/Magma-1.18.x) to visit the 1.18 repository.
+- Click [here](https://git.magmafoundation.org/magmafoundation/Magma) to visit the 1.12 repository.
+- Click [here](https://git.magmafoundation.org/magmafoundation/Magma-1.18.x) to visit the 1.18 repository.
 
 ## 🪣 Deployment
 
 ### Installation
 
-1. Download the latest builds from the [**Releases** section](https://github.com/magmafoundation/Magma-1.16.x/releases/) (**Download** the one that ends in **installer**) 
+1. Download the latest builds from the [**Releases** section](https://git.magmafoundation.org/magmafoundation/Magma-1-16-x/-/releases/) (**Download** the one that ends in **installer**) 
    1. Or Download the latest jar from [Magma Site](https://magmafoundation.org/)
 2. Make a new directory (folder) for the server
 3. Move the jar that you downloaded into the new directory
@@ -62,7 +62,7 @@ Magma for Minecraft 1.12 and above can be found in their own repositories.
 
 - Clone the Project
     - You can use Git GUI (like GitHub Desktop/GitKraken) or clone using the terminal using:
-        - `git clone https://github.com/magmafoundation/Magma-1.16.x/`
+        - `git clone https://git.magmafoundation.org/magmafoundation/Magma-1-16-x`
 - Building
     - First you want to run the build command
         - `./gradlew setup installerJar`
@@ -74,7 +74,7 @@ Magma for Minecraft 1.12 and above can be found in their own repositories.
 
 If you wish to inspect Magma, submit PRs, or otherwise work with Magma itself, you're in the right place!.
 
-Please read the [CONTRIBUTING.md](https://github.com/magmafoundation/Magma-1.16.x/blob/master/CONTRIBUTING.md) to see how to contribute, setup, and run.
+Please read the [CONTRIBUTING.md](https://git.magmafoundation.org/magmafoundation/Magma-1-16-x/CONTRIBUTING.md) to see how to contribute, setup, and run.
 
 ## 💬 Chat
 
