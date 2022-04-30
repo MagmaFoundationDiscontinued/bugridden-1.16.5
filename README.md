@@ -5,7 +5,7 @@
 [![Bukkit Version](https://img.shields.io/badge/Bukkit-1.16%20R5-blue?style=flat)](https://hub.spigotmc.org/stash/projects/SPIGOT/repos/bukkit/browse)
 [![CraftBukkit Version](https://img.shields.io/badge/CraftBukkit-Build%2029dd68e-orange?style=flat)](https://hub.spigotmc.org/stash/projects/SPIGOT/repos/craftbukkit/browse?at=refs%2Fheads%2Fversion%2F1.16.5)
 [![Spigot Build](https://img.shields.io/badge/Spigot-Build%20988b411-yellow?style=flat)](https://hub.spigotmc.org/stash/projects/SPIGOT/repos/spigot/browse) 
-[![Build Status](https://git.magmafoundation.org/magmafoundation/Magma-1-16-x/badges/master/pipeline.svg)](https://github.com/magmafoundation/Magma-1.16.x/actions/workflows/dev-builds.yaml)
+[![Build Status](https://git.magmafoundation.org/magmafoundation/Magma-1-16-x/badges/1.16.x/pipeline.svg)](https://git.magmafoundation.org/magmafoundation/Magma-1-16-x/-/pipelines)
 [![](https://img.shields.io/discord/612695539729039411.svg?logo=discord&logoWidth=18&colorB=7289DA)](https://discord.gg/magma)
 </div>
 
