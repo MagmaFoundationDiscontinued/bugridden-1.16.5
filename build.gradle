@@ -44,11 +44,11 @@ ext {
     if (project.hasProperty('keystore')) {
         JAR_SIGNER = [
                 storepass: project.properties.keystoreStorePass,
-                keypass: project.properties.keystoreKeyPass,
-                keystore: project.properties.keystore
+                keypass  : project.properties.keystoreKeyPass,
+                keystore : project.properties.keystore
         ]
     }
-    
+
     MAPPING_CHANNEL = 'official'
     MAPPING_VERSION = '1.16.5'
     MC_VERSION = '1.16.5'
@@ -116,6 +116,7 @@ project(':clean') {
 project(':forge') {
     evaluationDependsOn(':clean')
     apply plugin: 'java-library'
+    apply plugin: 'maven-publish'
     apply plugin: 'eclipse'
     apply plugin: 'net.minecraftforge.gradle.patcher'
     apply plugin: 'org.cadixdev.licenser'
@@ -179,15 +180,7 @@ project(':forge') {
         FORGE_VERSION = '36.2.33'
     }
 
-    if (System.getenv("STABLE_BUILD") != null) {
-        if (System.getenv("STABLE_BUILD") == '1') {
-            version "1.16.5-$FORGE_VERSION-$versioning.info.build" + "-STABLE"
-        } else {
-            version "1.16.5-$FORGE_VERSION-$versioning.info.build" + "-DEV"
-        }
-    } else {
-        version "1.16.5-$FORGE_VERSION-$versioning.info.build" + "-CUSTOM"
-    }
+    version "1.16.5-$FORGE_VERSION-" + versioning.info.commit.substring(0, 8) // Use 8 characters for the commit hash
 
     println('Forge Version: ' + version)
 
@@ -282,58 +275,58 @@ project(':forge') {
 
     ext {
         MANIFESTS = [
-                '/': [
-                        'Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ"),
-                        'GitCommit': grgit.head().abbreviatedId,
+                '/'                                         : [
+                        'Timestamp' : new Date().format("yyyy-MM-dd'T'HH:mm:ssZ"),
+                        'GitCommit' : grgit.head().abbreviatedId,
                         'Git-Branch': grgit.branch.current().getName()
                 ] as LinkedHashMap,
-                'net/minecraftforge/versions/forge/': [
-                        'Specification-Title':      'Forge',
-                        'Specification-Vendor':     'Forge Development LLC',
-                        'Specification-Version':    SPEC_VERSION,
-                        'Implementation-Title':     project.group,
-                        'Implementation-Version':   project.version.substring(MC_VERSION.length() + 1),
-                        'Implementation-Vendor':    'Forge Development LLC'
+                'net/minecraftforge/versions/forge/'        : [
+                        'Specification-Title'   : 'Forge',
+                        'Specification-Vendor'  : 'Forge Development LLC',
+                        'Specification-Version' : SPEC_VERSION,
+                        'Implementation-Title'  : project.group,
+                        'Implementation-Version': project.version.substring(MC_VERSION.length() + 1),
+                        'Implementation-Vendor' : 'Forge Development LLC'
                 ] as LinkedHashMap,
-                'net/minecraftforge/versions/mcp/': [
-                        'Specification-Title':      'Minecraft',
-                        'Specification-Vendor':     'Mojang',
-                        'Specification-Version':    MC_VERSION,
-                        'Implementation-Title':     'MCP',
-                        'Implementation-Version':   MCP_VERSION,
-                        'Implementation-Vendor':    'Forge'
+                'net/minecraftforge/versions/mcp/'          : [
+                        'Specification-Title'   : 'Minecraft',
+                        'Specification-Vendor'  : 'Mojang',
+                        'Specification-Version' : MC_VERSION,
+                        'Implementation-Title'  : 'MCP',
+                        'Implementation-Version': MCP_VERSION,
+                        'Implementation-Vendor' : 'Forge'
                 ] as LinkedHashMap,
-                'net/minecraftforge/fml/javafmlmod/': [
-                        'Specification-Title':      'Mod Language Provider',
-                        'Specification-Vendor':     'Forge Development LLC',
-                        'Specification-Version':    '1',
-                        'Implementation-Title':     'FML Java Mod',
-                        'Implementation-Version':   SPEC_VERSION,
-                        'Implementation-Vendor':    'Forge'
+                'net/minecraftforge/fml/javafmlmod/'        : [
+                        'Specification-Title'   : 'Mod Language Provider',
+                        'Specification-Vendor'  : 'Forge Development LLC',
+                        'Specification-Version' : '1',
+                        'Implementation-Title'  : 'FML Java Mod',
+                        'Implementation-Version': SPEC_VERSION,
+                        'Implementation-Vendor' : 'Forge'
                 ] as LinkedHashMap,
                 'net/minecraftforge/fml/mclanguageprovider/': [
-                        'Specification-Title':      'Mod Language Provider',
-                        'Specification-Vendor':     'Forge Development LLC',
-                        'Specification-Version':    '1',
-                        'Implementation-Title':     'Minecraft Language Mod Provider',
-                        'Implementation-Version':   '1',
-                        'Implementation-Vendor':    'Forge'
+                        'Specification-Title'   : 'Mod Language Provider',
+                        'Specification-Vendor'  : 'Forge Development LLC',
+                        'Specification-Version' : '1',
+                        'Implementation-Title'  : 'Minecraft Language Mod Provider',
+                        'Implementation-Version': '1',
+                        'Implementation-Vendor' : 'Forge'
                 ] as LinkedHashMap,
-                'net/minecraftforge/fml/loading/': [
-                        'Specification-Title':      'Launcher',
-                        'Specification-Vendor':     'Forge Development LLC',
-                        'Specification-Version':    '1',
-                        'Implementation-Title':     'FML Launcher',
-                        'Implementation-Version':   SPEC_VERSION,
-                        'Implementation-Vendor':    'Forge'
+                'net/minecraftforge/fml/loading/'           : [
+                        'Specification-Title'   : 'Launcher',
+                        'Specification-Vendor'  : 'Forge Development LLC',
+                        'Specification-Version' : '1',
+                        'Implementation-Title'  : 'FML Launcher',
+                        'Implementation-Version': SPEC_VERSION,
+                        'Implementation-Vendor' : 'Forge'
                 ] as LinkedHashMap,
-                'net/minecraftforge/fml/userdev/': [
-                        'Specification-Title':      'Forge User Development',
-                        'Specification-Vendor':     'Forge Development LLC',
-                        'Specification-Version':    SPEC_VERSION,
-                        'Implementation-Title':     project.group,
-                        'Implementation-Version':   project.version.substring(MC_VERSION.length() + 1),
-                        'Implementation-Vendor':    'Forge Development LLC'
+                'net/minecraftforge/fml/userdev/'           : [
+                        'Specification-Title'   : 'Forge User Development',
+                        'Specification-Vendor'  : 'Forge Development LLC',
+                        'Specification-Version' : SPEC_VERSION,
+                        'Implementation-Title'  : project.group,
+                        'Implementation-Version': project.version.substring(MC_VERSION.length() + 1),
+                        'Implementation-Vendor' : 'Forge Development LLC'
                 ] as LinkedHashMap,
                 'org/magmafoundation/magma/'                : [
                         'Specification-Title'   : 'Magma Development Limited',
@@ -347,7 +340,8 @@ project(':forge') {
 
     configurations {
         installer {
-            transitive = false //Don't pull all libraries, if we're missing something, add it to the installer list so the installer knows to download it.
+            transitive = false
+            //Don't pull all libraries, if we're missing something, add it to the installer list so the installer knows to download it.
         }
         api.extendsFrom(installer)
         fmllauncherImplementation.extendsFrom(installer, implementation)
@@ -529,18 +523,18 @@ project(':forge') {
         doLast {
             def json_vanilla = vanilla.json()
             def json = [
-                    _comment_: comment,
-                    id: id,
-                    time: timestamp,
-                    releaseTime: timestamp,
-                    type: 'release',
-                    mainClass: 'cpw.mods.modlauncher.Launcher',
+                    _comment_   : comment,
+                    id          : id,
+                    time        : timestamp,
+                    releaseTime : timestamp,
+                    type        : 'release',
+                    mainClass   : 'cpw.mods.modlauncher.Launcher',
                     inheritsFrom: MC_VERSION,
-                    logging: {},
-                    arguments: [
-                            game: ['--launchTarget', 'fmlclient', '--fml.forgeVersion',  "${project.version.substring(MC_VERSION.length() + 1)}", '--fml.mcVersion', "${MC_VERSION}", '--fml.forgeGroup', "${project.group}", '--fml.mcpVersion', "${MCP_VERSION}"],
+                    logging     : {},
+                    arguments   : [
+                            game: ['--launchTarget', 'fmlclient', '--fml.forgeVersion', "${project.version.substring(MC_VERSION.length() + 1)}", '--fml.mcVersion', "${MC_VERSION}", '--fml.forgeGroup', "${project.group}", '--fml.mcpVersion', "${MCP_VERSION}"],
                             // Support running with Java 8 and up, including 16
-                            jvm: [
+                            jvm : [
                                     // Allow these JVM args to not crash Java 8
                                     '-XX:+IgnoreUnrecognizedVMOptions',
                                     // ModLauncher uses sun.security.util.ManifestEntryVerifier and needs access to it
@@ -551,14 +545,14 @@ project(':forge') {
                                     '--add-opens=java.base/java.util.jar=ALL-UNNAMED'
                             ]
                     ],
-                    libraries: [
+                    libraries   : [
                             [
                                     //Package our launcher jar as the 'main' jar Mojang's launcher loads. It will in turn load Forge's regular jars itself.
-                                    name: "${project.group}:${project.name}:${project.version}",
+                                    name     : "${project.group}:${project.name}:${project.version}",
                                     downloads: [
                                             artifact: [
                                                     path: "${project.group.replace('.', '/')}/${project.name}/${project.version}/${project.name}-${project.version}.jar",
-                                                    url: "", //Do not include the URL so that the installer/launcher won't grab it. This is also why we don't have the universal classifier
+                                                    url : "", //Do not include the URL so that the installer/launcher won't grab it. This is also why we don't have the universal classifier
                                                     sha1: launcherJar.archiveFile.get().asFile.sha1(),
                                                     size: launcherJar.archiveFile.get().asFile.length()
                                             ]
@@ -596,11 +590,11 @@ project(':forge') {
         doLast {
             def libs = [
                     "${project.group}:${project.name}:${project.version}:universal": [
-                            name: "${project.group}:${project.name}:${project.version}:universal",
+                            name     : "${project.group}:${project.name}:${project.version}:universal",
                             downloads: [
                                     artifact: [
                                             path: "${project.group.replace('.', '/')}/${project.name}/${project.version}/${project.name}-${project.version}-universal.jar",
-                                            url: "", //Do not include the URL so that the installer/launcher won't grab it. This is also why we don't have the universal classifier
+                                            url : "", //Do not include the URL so that the installer/launcher won't grab it. This is also why we don't have the universal classifier
                                             sha1: universalJar.archiveFile.get().asFile.sha1(),
                                             size: universalJar.archiveFile.get().asFile.length()
                                     ]
@@ -608,35 +602,35 @@ project(':forge') {
                     ]
             ]
             def json = [
-                    _comment_: launcherJson.comment,
-                    spec: 0,
-                    profile: 'magma',
-                    version: launcherJson.id,
-                    icon: "data:image/png;base64," + new String(Base64.getEncoder().encode(Files.readAllBytes(rootProject.file("icon.ico").toPath()))),
-                    json: '/version.json',
-                    path: "${project.group}:${project.name}:${project.version}",
-                    logo: '/big_logo.png',
-                    minecraft: MC_VERSION,
-                    welcome: "Welcome to the simple magma installer.",
+                    _comment_ : launcherJson.comment,
+                    spec      : 0,
+                    profile   : 'magma',
+                    version   : launcherJson.id,
+                    icon      : "data:image/png;base64," + new String(Base64.getEncoder().encode(Files.readAllBytes(rootProject.file("icon.ico").toPath()))),
+                    json      : '/version.json',
+                    path      : "${project.group}:${project.name}:${project.version}",
+                    logo      : '/big_logo.png',
+                    minecraft : MC_VERSION,
+                    welcome   : "Welcome to the simple magma installer.",
                     mirrorList: "https://files.minecraftforge.net/mirrors-2.0.json",
-                    data: [
-                            MAPPINGS: [
+                    data      : [
+                            MAPPINGS    : [
                                     client: "[${MCP_ARTIFACT.group}:${MCP_ARTIFACT.name}:${MCP_ARTIFACT.version}:mappings@txt]",
                                     server: "[${MCP_ARTIFACT.group}:${MCP_ARTIFACT.name}:${MCP_ARTIFACT.version}:mappings@txt]"
                             ],
-                            BINPATCH: [
+                            BINPATCH    : [
                                     client: '/data/client.lzma',
                                     server: '/data/server.lzma'
                             ],
-                            MC_SLIM: [
+                            MC_SLIM     : [
                                     client: "[net.minecraft:client:${MC_VERSION}-${MCP_VERSION}:slim]",
                                     server: "[net.minecraft:server:${MC_VERSION}-${MCP_VERSION}:slim]"
                             ],
-                            MC_SLIM_SHA: [
+                            MC_SLIM_SHA : [
                                     client: "'${tasks.getByName('downloadClientSlim').output.get().asFile.sha1()}'",
                                     server: "'${tasks.getByName('downloadServerSlim').output.get().asFile.sha1()}'"
                             ],
-                            MC_EXTRA: [
+                            MC_EXTRA    : [
                                     client: "[net.minecraft:client:${MC_VERSION}-${MCP_VERSION}:extra]",
                                     server: "[net.minecraft:server:${MC_VERSION}-${MCP_VERSION}:extra]"
                             ],
@@ -644,71 +638,71 @@ project(':forge') {
                                     client: "'${tasks.getByName('downloadClientExtra').output.get().asFile.sha1()}'",
                                     server: "'${tasks.getByName('downloadServerExtra').output.get().asFile.sha1()}'"
                             ],
-                            MC_SRG: [
+                            MC_SRG      : [
                                     client: "[net.minecraft:client:${MC_VERSION}-${MCP_VERSION}:srg]",
                                     server: "[net.minecraft:server:${MC_VERSION}-${MCP_VERSION}:srg]"
                             ],
-                            PATCHED: [
+                            PATCHED     : [
                                     client: "[${project.group}:${project.name}:${project.version}:client]",
                                     server: "[${project.group}:${project.name}:${project.version}:server]"
                             ],
-                            PATCHED_SHA: [
+                            PATCHED_SHA : [
                                     client: "'${applyClientBinPatches.output.get().asFile.sha1()}'",
                                     server: "'${applyServerBinPatches.output.get().asFile.sha1()}'"
                             ],
-                            MCP_VERSION: [
+                            MCP_VERSION : [
                                     client: "'${MCP_VERSION}'",
                                     server: "'${MCP_VERSION}'"
                             ]
                     ],
                     processors: [
                             [
-                                    jar: INSTALLER_TOOLS,
+                                    jar      : INSTALLER_TOOLS,
                                     classpath: getClasspath(project, libs, INSTALLER_TOOLS),
-                                    args: [
+                                    args     : [
                                             '--task', 'MCP_DATA',
                                             '--input', "[${MCP_ARTIFACT.descriptor}]",
                                             '--output', '{MAPPINGS}',
                                             '--key', 'mappings'
                                     ]
                             ], [
-                                    jar: JAR_SPLITTER,
+                                    jar      : JAR_SPLITTER,
                                     classpath: getClasspath(project, libs, JAR_SPLITTER),
-                                    args: [
+                                    args     : [
                                             '--input', '{MINECRAFT_JAR}',
-                                            '--slim',  '{MC_SLIM}',
+                                            '--slim', '{MC_SLIM}',
                                             '--extra', '{MC_EXTRA}',
                                             '--srg', '{MAPPINGS}'
                                     ],
-                                    outputs: [
-                                            '{MC_SLIM}': '{MC_SLIM_SHA}',
+                                    outputs  : [
+                                            '{MC_SLIM}' : '{MC_SLIM_SHA}',
                                             '{MC_EXTRA}': '{MC_EXTRA_SHA}'
                                     ]
                             ], [
-                                    jar: SPECIAL_SOURCE_MCP,
+                                    jar      : SPECIAL_SOURCE_MCP,
                                     classpath: getClasspath(project, libs, SPECIAL_SOURCE_MCP),
-                                    args: [
+                                    args     : [
                                             //'--stable', Java 9 Is borked, https://bugs.openjdk.java.net/browse/JDK-8184940 TODO: find a fix.
                                             '--in-jar', '{MC_SLIM}',
                                             '--out-jar', '{MC_SRG}',
                                             '--srg-in', '{MAPPINGS}'
                                     ]
                             ], [
-                                    jar: BIN_PATCHER,
+                                    jar      : BIN_PATCHER,
                                     classpath: getClasspath(project, libs, BIN_PATCHER),
-                                    args: [
+                                    args     : [
                                             '--clean', '{MC_SRG}',
                                             '--output', '{PATCHED}',
                                             '--apply', '{BINPATCH}'
                                     ],
-                                    outputs: [
+                                    outputs  : [
                                             '{PATCHED}': '{PATCHED_SHA}'
                                     ]
                             ]
                     ]
             ]
             getClasspath(project, libs, MCP_ARTIFACT.descriptor) //Tell it to download mcp_config
-            json.libraries = libs.values().sort{a,b -> a.name.compareTo(b.name)}
+            json.libraries = libs.values().sort { a, b -> a.name.compareTo(b.name) }
 
             output.text = new JsonBuilder(json).toPrettyString()
         }
@@ -730,7 +724,7 @@ project(':forge') {
         duplicatesStrategy = 'exclude'
 
         doFirst {
-            MANIFESTS.each{ pkg, values ->
+            MANIFESTS.each { pkg, values ->
                 if (pkg == '/') {
                     manifest.attributes(values += [
                             'Manifest-Version': '2.0'
@@ -754,14 +748,14 @@ project(':forge') {
             }
             classpath += "libraries/net/minecraft/server/${MC_VERSION}-${MCP_VERSION}/server-${MC_VERSION}-${MCP_VERSION}-extra.jar"
 
-            MANIFESTS.each{ pkg, values ->
+            MANIFESTS.each { pkg, values ->
                 if (pkg == '/') {
                     manifest.attributes(values += [
-                            'Premain-Class': 'org.magmafoundation.magma.utils.JarLoader',
+                            'Premain-Class'       : 'org.magmafoundation.magma.utils.JarLoader',
                             'Launcher-Agent-Class': 'org.magmafoundation.magma.utils.JarLoader',
-                            'Main-Class'      : 'net.minecraftforge.server.ServerMain',
-                            'Class-Path'      : classpath.toString(),
-                            'ServerLaunchArgs': [
+                            'Main-Class'          : 'net.minecraftforge.server.ServerMain',
+                            'Class-Path'          : classpath.toString(),
+                            'ServerLaunchArgs'    : [
                                     '--gameDir', '.',
                                     '--launchTarget', 'fmlserver',
                                     '--fml.forgeVersion', "${project.version.substring(MC_VERSION.length() + 1)}".toString(),
@@ -788,14 +782,14 @@ project(':forge') {
         archiveExtension = 'jar' //Needs to be Zip task to not override Manifest, so set extension
         destinationDirectory = file('build/libs')
         from(rootProject.file('/magma-logo.png')) {
-            rename{'big_logo.png'}
+            rename { 'big_logo.png' }
         }
         from(rootProject.file('/src/main/resources/url.png'))
         from(genClientBinPatches.output) {
-            rename{'data/client.lzma'}
+            rename { 'data/client.lzma' }
         }
         from(genServerBinPatches.output) {
-            rename{'data/server.lzma'}
+            rename { 'data/server.lzma' }
         }
         from(universalJar) {
             into "/maven/${project.group.replace('.', '/')}/${project.name}/${project.version}/"
@@ -826,14 +820,14 @@ project(':forge') {
                 classpath += "libraries/${lib.downloads.artifact.path} "
             }
 
-            MANIFESTS.each{ pkg, values ->
+            MANIFESTS.each { pkg, values ->
                 if (pkg == '/') {
                     manifest.attributes(values += [
-                            'Premain-Class': 'org.magmafoundation.magma.utils.JarLoader',
+                            'Premain-Class'       : 'org.magmafoundation.magma.utils.JarLoader',
                             'Launcher-Agent-Class': 'org.magmafoundation.magma.utils.JarLoader',
-                            'Main-Class'      : 'net.minecraftforge.server.ServerMain',
-                            'Class-Path'      : classpath.toString(),
-                            'ServerLaunchArgs': [
+                            'Main-Class'          : 'net.minecraftforge.server.ServerMain',
+                            'Class-Path'          : classpath.toString(),
+                            'ServerLaunchArgs'    : [
                                     '--gameDir', '.',
                                     '--launchTarget', 'fmlserver',
                                     '--fml.forgeVersion', "${project.version.substring(MC_VERSION.length() + 1)}".toString(),
@@ -849,7 +843,7 @@ project(':forge') {
         }
 
         from(genServerBinPatches.output) {
-            rename{'data/server.lzma'}
+            rename { 'data/server.lzma' }
         }
         from(universalJar) {
             into "/data/"
@@ -971,7 +965,7 @@ project(':forge') {
         }
     }
 
-    task userdevExtras(type:Jar) {
+    task userdevExtras(type: Jar) {
         dependsOn classes
         from sourceSets.userdev.output
         classifier 'userdev-temp'
@@ -991,10 +985,10 @@ project(':forge') {
 
     userdevJar {
         dependsOn tasks.userdevExtrasReobf
-        from (zipTree(tasks.userdevExtrasReobf.output)) {
+        from(zipTree(tasks.userdevExtrasReobf.output)) {
             into '/inject/'
         }
-        from (sourceSets.userdev.output.resourcesDir) {
+        from(sourceSets.userdev.output.resourcesDir) {
             into '/inject/'
         }
     }
@@ -1019,38 +1013,74 @@ project(':forge') {
         }
         sourceSets.test.java.srcDirs.each { extractMappedNew.addTarget it }
     }
+
+    publishing {
+        publications {
+            mavenJava(MavenPublication) {
+                artifact installerJar
+
+                pom {
+                    name = 'Magma'
+                    groupId = 'org.magmafoundation'
+                    artifactId = 'Magma'
+                    description = 'Minecraft Forge Hybrid server implementing the Spigot/Bukkit API (Cauldron for 1.12)'
+                    url = 'https://git.magmafoundation.org/magmafoundation/Magma-1-16-x'
+
+                    scm {
+                        url = 'https://git.magmafoundation.org/magmafoundation/Magma-1-16-x'
+                        connection = 'scm:git:git://git.magmafoundation.org/magmafoundation/Magma-1-16-x.git'
+                        developerConnection = 'scm:git:git@git.magmafoundation.org:2224/magmafoundation/Magma-1-16-x.git'
+                    }
+
+                    issueManagement {
+                        system = 'gitlab'
+                        url = 'https://git.magmafoundation.org/magmafoundation/Magma-1-16-x/issues'
+                    }
+
+                    licenses {
+                        license {
+                            name = 'LGPL 3.0'
+                            url = 'https://git.magmafoundation.org/magmafoundation/Magma-1-16-x/-/raw/1.16.x/LICENSE'
+                            distribution = 'repo'
+                        }
+                    }
+                    developers {
+                        developer {
+                            id = 'Hexeption'
+                            name = 'Hexeption'
+                            email = 'admin@hexeption.co.uk'
+                        }
+                    }
+                }
+            }
+        }
+        repositories {
+            if (System.getenv("CI_JOB_TOKEN") != null) {
+                maven {
+                    // gitlab repo
+                    name = 'MagmaFoundation'
+                    url = 'https://git.magmafoundation.org/api/v4/projects/8/packages/maven/'
+                    credentials(HttpHeaderCredentials) {
+                        name = "Job-Token"
+                        value = System.getenv("CI_JOB_TOKEN")
+                    }
+                    authentication {
+                        header(HttpHeaderAuthentication)
+                    }
+                }
+            } else {
+                maven {
+                    name = 'myRepo'
+                    url = "file://${buildDir}/repo"
+                }
+            }
+        }
+    }
+
 }
 
 task setup() {
     dependsOn ':clean:extractMapped'
     dependsOn ':forge:extractMapped'
     //These must be strings so that we can do lazy resolution. Else we need evaluationDependsOnChildren above
-}
-
-githubRelease {
-    apply plugin: 'net.nemerosa.versioning'
-    if (System.getenv("GITHUB_TOKEN") != null) {
-        token System.getenv("GITHUB_TOKEN")
-    } else {
-        token ""
-    }
-    owner "MagmaFoundation"
-    repo "Magma-1.16.x"
-    targetCommitish "1.16.x"
-    tagName "v" +  versioning.info.build
-    releaseName "Magma Dev " + versioning.info.branch + "-" + versioning.info.build
-    if (System.getenv("STABLE_BUILD") != null) {
-        if (System.getenv("STABLE_BUILD") == '1') {
-            prerelease false
-        } else {
-            prerelease true
-        }
-    } else {
-        prerelease true
-    }
-    body "Magma-1.16.x"
-    draft false
-    releaseAssets = [
-            fileTree("projects/magma/build/libs/").filter { it.name.endsWith("jar") || it.name.endsWith("zip") },
-    ]
 }
