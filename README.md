@@ -24,7 +24,7 @@ We hope to eliminate all issues with craftbukkit forge servers. In the end, we e
 </details>
 
 ## ☕ Java 16
-Magma for 1.16 works best with **Java 8**. Java Versions up to Java 15 should work fine withour any problems.</br>
+Magma for 1.16 works best with **Java 8**. Java Versions up to Java 15 should work fine without any problems.</br>
 If you want to use Java 16, please add the following arguments to your start script before the server-jar.
 
 `--add-exports=java.base/sun.security.util=ALL-UNNAMED --add-exports=jdk.naming.dns/com.sun.jndi.dns=java.naming --add-opens=java.base/java.util.jar=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED`
