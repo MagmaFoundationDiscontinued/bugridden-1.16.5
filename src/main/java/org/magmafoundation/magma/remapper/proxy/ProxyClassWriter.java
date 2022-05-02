@@ -1,6 +1,6 @@
 /*
  * Magma Server
- * Copyright (C) 2019-2021.
+ * Copyright (C) 2019-2020.
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -16,33 +16,24 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-package org.magmafoundation.magma.remapper.v2;
+package org.magmafoundation.magma.remapper.proxy;
 
-import net.md_5.specialsource.JarMapping;
-import net.md_5.specialsource.JarRemapper;
+import java.io.IOException;
+import org.magmafoundation.magma.remapper.utils.RemappingUtils;
 
 /**
- * MagmaRemapper
+ * ProxyClassWriter
  *
  * @author Hexeption admin@hexeption.co.uk
- * @since 13/07/2021 - 08:00 pm
+ * @since 11/11/2019 - 08:50 am
  */
-public class MagmaRemapper extends JarRemapper {
+public class ProxyClassWriter {
 
-	public MagmaRemapper(JarMapping jarMapping) {
-		super(jarMapping);
-	}
-
-	public String mapSignature(String signature, boolean typeSignature) {
-		try {
-			return super.mapSignature(signature, typeSignature);
-		} catch (Exception e) {
-			return signature;
-		}
-	}
-
-	@Override
-	public String mapFieldName(String owner, String name, String desc, int access) {
-		return super.mapFieldName(owner, name, desc, -1);
-	}
+    public static byte[] remapClass(byte[] code) {
+        try {
+            return RemappingUtils.remapFindClass(null, null, code);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
 }

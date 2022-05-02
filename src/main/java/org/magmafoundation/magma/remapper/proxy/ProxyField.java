@@ -1,6 +1,6 @@
 /*
  * Magma Server
- * Copyright (C) 2019-2021.
+ * Copyright (C) 2019-2020.
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -16,30 +16,20 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-package org.magmafoundation.magma.remapper.v2;
+package org.magmafoundation.magma.remapper.proxy;
+
+import java.lang.reflect.Field;
+import org.magmafoundation.magma.remapper.utils.RemappingUtils;
 
 /**
- * ReflectionUtils
+ * ProxyField
  *
  * @author Hexeption admin@hexeption.co.uk
- * @since 26/10/2020 - 08:44 am
+ * @since 11/11/2019 - 08:48 am
  */
-public class ClassLoaderUtil {
+public class ProxyField {
 
-    private static final SecurityManager securityManager = new SecurityManager();
-
-    public static Class<?> getCallerClass(int skip) {
-        return securityManager.getCallerClass(skip);
-    }
-
-    public static ClassLoader getCallerClassLoader() {
-        return ClassLoaderUtil.getCallerClass(3).getClassLoader();
-    }
-
-    static class SecurityManager extends java.lang.SecurityManager {
-
-        public Class<?> getCallerClass(int skip) {
-            return getClassContext()[skip + 1];
-        }
+    public static String getName(Field field) {
+        return RemappingUtils.inverseMapFieldName(field.getDeclaringClass(), field.getName());
     }
 }

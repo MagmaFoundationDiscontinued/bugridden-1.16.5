@@ -19,10 +19,7 @@ import java.util.jar.Manifest;
 import java.util.logging.Level;
 
 import cpw.mods.modlauncher.TransformingClassLoader;
-import net.md_5.specialsource.JarMapping;
-import net.md_5.specialsource.provider.ClassLoaderProvider;
-import net.md_5.specialsource.provider.JointProvider;
-import net.md_5.specialsource.repo.RuntimeRepo;
+import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang.Validate;
 import org.bukkit.plugin.InvalidPluginException;
 import org.bukkit.plugin.PluginDescriptionFile;
@@ -31,13 +28,10 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.magmafoundation.magma.Magma;
 import org.magmafoundation.magma.patcher.Patcher;
-import org.magmafoundation.magma.remapper.v2.ClassInheritanceProvider;
-import org.magmafoundation.magma.remapper.v2.MagmaRemapper;
-import org.magmafoundation.magma.remapper.v2.MappingLoader;
-import org.magmafoundation.magma.remapper.v2.ReflectionMapping;
-import org.magmafoundation.magma.remapper.v2.ReflectionTransformer;
 
 import net.minecraft.server.MinecraftServer;
+import org.magmafoundation.magma.remapper.mappingsModel.ClassMappings;
+import org.magmafoundation.magma.remapper.utils.RemappingUtils;
 
 /**
  * A ClassLoader for plugins, to allow shared classes across multiple plugins
@@ -59,9 +53,6 @@ public final class PluginClassLoader extends URLClassLoader {
 
     private Patcher patcher; // Magma - Plugin Patcher
 
-    // Magma Remapper v2
-    private JarMapping jarMapping;
-    private MagmaRemapper remapper;
     private TransformingClassLoader launchClassLoader;
 
 
@@ -83,12 +74,6 @@ public final class PluginClassLoader extends URLClassLoader {
         this.patcher = Magma.getInstance().getPatcherManager().getPatchByName(description.getName());
 
         this.launchClassLoader = parent instanceof TransformingClassLoader ? (TransformingClassLoader) parent : (TransformingClassLoader) MinecraftServer.getServer().getClass().getClassLoader();
-        this.jarMapping = MappingLoader.loadMapping();
-        JointProvider provider = new JointProvider();
-        provider.add(new ClassInheritanceProvider());
-        provider.add(new ClassLoaderProvider(this));
-        this.jarMapping.setFallbackInheritanceProvider(provider);
-        this.remapper = new MagmaRemapper(jarMapping);
 
         try {
             Class<?> jarClass;
@@ -129,9 +114,13 @@ public final class PluginClassLoader extends URLClassLoader {
     }
 
     Class<?> findClass(String name, boolean checkGlobal) throws ClassNotFoundException {
-        if (ReflectionMapping.isNMSPackage(name)) {
-            String remappedClass = jarMapping.classes.getOrDefault(name.replace(".", "/"), name).replace("/", ".");
-            return launchClassLoader.loadClass(remappedClass);
+
+        if (name.startsWith("net.minecraft.server." + Magma.getBukkitVersion())) {
+            ClassMappings remappedClass = RemappingUtils.jarMapping.byNMSName.get(name);
+            if (remappedClass == null) {
+                throw new ClassNotFoundException(name);
+            }
+            return Class.forName(remappedClass.getMcpName());
         }
 
         if (name.startsWith("org.bukkit.")) {
@@ -219,14 +208,15 @@ public final class PluginClassLoader extends URLClassLoader {
             if (url != null) {
                 InputStream stream = url.openStream();
                 if (stream != null) {
-                    byte[] bytecode = remapper.remapClassFile(stream, RuntimeRepo.getInstance());
+                    byte[] bytecode = IOUtils.toByteArray(stream);
 
                     // Magma start - Plugin Patcher
                     if (this.patcher != null) {
                         bytecode = this.patcher.transform(name.replace("/", "."), bytecode);
                     }
                     // Magma end
-                    bytecode = ReflectionTransformer.transform(bytecode);
+
+                    bytecode = RemappingUtils.remapFindClass(description, name, bytecode);
 
                     int dot = name.lastIndexOf('.');
                     if (dot != -1) {
