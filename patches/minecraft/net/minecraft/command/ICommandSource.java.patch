@@ -1,14 +1,16 @@
 --- a/net/minecraft/command/ICommandSource.java
 +++ b/net/minecraft/command/ICommandSource.java
-@@ -2,6 +_,7 @@
+@@ -2,6 +_,9 @@
  
  import java.util.UUID;
  import net.minecraft.util.text.ITextComponent;
++import org.apache.logging.log4j.LogManager;
 +import org.bukkit.command.CommandSender;
++import org.magmafoundation.magma.Magma;
  
  public interface ICommandSource {
     ICommandSource field_213139_a_ = new ICommandSource() {
-@@ -19,6 +_,13 @@
+@@ -19,6 +_,14 @@
        public boolean func_195041_r_() {
           return false;
        }
@@ -16,7 +18,8 @@
 +      // CraftBukkit start
 +      @Override
 +      public CommandSender getBukkitSender(final CommandSource wrapper) {
-+         throw new UnsupportedOperationException("Not supported yet.");
++         LogManager.getLogger("Magma").debug("getBukkitSender is not supported yet");
++         return null; //Magma - Don't throw new UnsupportedOperationException("getBukkitSender is not supported yet"); Exception. Let's just return null :)
 +      }
 +      // CraftBukkit end
     };
