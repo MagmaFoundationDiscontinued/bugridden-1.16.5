@@ -851,7 +851,7 @@
  
 +   @Override
 +   public CommandSender getBukkitSender(CommandSource p0) {
-+      return null;
++      return console;
 +   }
 +
     public RecipeManager func_199529_aN() {

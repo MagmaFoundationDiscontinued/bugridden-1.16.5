@@ -160,6 +160,15 @@
     }
  
     public boolean func_201670_d() {
+@@ -124,7 +_,7 @@
+ 
+    @Nullable
+    public MinecraftServer func_73046_m() {
+-      return null;
++      return MinecraftServer.getServer();
+    }
+ 
+    public static boolean func_175701_a(BlockPos p_175701_0_) {
 @@ -155,6 +_,11 @@
        return this.func_212866_a_(p_175726_1_.func_177958_n() >> 4, p_175726_1_.func_177952_p() >> 4);
     }
