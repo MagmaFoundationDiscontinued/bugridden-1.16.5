@@ -49,9 +49,9 @@ import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.plugin.java.PluginClassLoader;
 import org.magmafoundation.magma.remapper.utils.RemappingUtils;
 
-public class DelegateURLClassLoder extends URLClassLoader {
+public class DelegateURLClassLoader extends URLClassLoader {
 
-    public static final String desc = DelegateURLClassLoder.class.getName().replace('.', '/');
+    public static final String desc = DelegateURLClassLoader.class.getName().replace('.', '/');
     private final PluginDescriptionFile description;
     private final Map<String, Class<?>> classeCache = new HashMap<>();
     private final List<Package> packageCache = new ArrayList<>();
@@ -74,15 +74,15 @@ public class DelegateURLClassLoder extends URLClassLoader {
         this.description = description;
     }
 
-    public DelegateURLClassLoder(final URL[] urls, final ClassLoader parent) {
+    public DelegateURLClassLoader(final URL[] urls, final ClassLoader parent) {
         super(urls, parent);
     }
 
-    public DelegateURLClassLoder(final URL[] urls) {
+    public DelegateURLClassLoader(final URL[] urls) {
         super(urls);
     }
 
-    public DelegateURLClassLoder(final URL[] urls, final ClassLoader parent, final URLStreamHandlerFactory factory) {
+    public DelegateURLClassLoader(final URL[] urls, final ClassLoader parent, final URLStreamHandlerFactory factory) {
         super(urls, parent, factory);
     }
 

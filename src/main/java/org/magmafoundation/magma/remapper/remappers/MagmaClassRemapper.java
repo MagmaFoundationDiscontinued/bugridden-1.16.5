@@ -18,7 +18,7 @@
 
 package org.magmafoundation.magma.remapper.remappers;
 
-import org.magmafoundation.magma.remapper.proxy.DelegateURLClassLoder;
+import org.magmafoundation.magma.remapper.proxy.DelegateURLClassLoader;
 import org.objectweb.asm.ClassVisitor;
 import org.objectweb.asm.FieldVisitor;
 import org.objectweb.asm.MethodVisitor;
@@ -49,7 +49,7 @@ public class MagmaClassRemapper extends ClassRemapper {
     @Override
     public void visit(int version, int access, String name, String signature, String superName, String[] interfaces) {
         if ("java/net/URLClassLoader".equals(superName)) {
-            superName = DelegateURLClassLoder.desc;
+            superName = DelegateURLClassLoader.desc;
         }
         super.visit(version, access, name, signature, superName, interfaces);
     }
