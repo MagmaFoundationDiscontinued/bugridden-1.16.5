@@ -1239,6 +1239,11 @@ public class CraftEventFactory {
             hitEntity = ((EntityRayTraceResult) position).getEntity().getBukkitEntity();
         }
 
+        //Magma start - Fix ClassCastException on some projectiles [Fix for ExoticBirds pigeon egg]
+        if (!(entity.getBukkitEntity() instanceof Projectile))
+            return;
+        //Magma end
+
         ProjectileHitEvent event = new ProjectileHitEvent((Projectile) entity.getBukkitEntity(), hitEntity, hitBlock, hitFace);
         entity.level.getServerCB().getPluginManager().callEvent(event);
     }

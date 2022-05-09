@@ -24,7 +24,7 @@ import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
 import com.google.common.collect.Maps;
 import org.magmafoundation.magma.remapper.proxy.DelegateClassLoader;
-import org.magmafoundation.magma.remapper.proxy.DelegateURLClassLoder;
+import org.magmafoundation.magma.remapper.proxy.DelegateURLClassLoader;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.Type;
 import org.objectweb.asm.tree.ClassNode;
@@ -45,7 +45,7 @@ public class MagmaSuperClassRemapper {
 
     public static void initialize(ClassNode classNode) {
 
-        superClassMap.put("java/net/URLClassLoader", DelegateURLClassLoder.class);
+        superClassMap.put("java/net/URLClassLoader", DelegateURLClassLoader.class);
         superClassMap.put("java/lang/ClassLoader", DelegateClassLoader.class);
 
         AtomicBoolean definedClass = new AtomicBoolean(false);
