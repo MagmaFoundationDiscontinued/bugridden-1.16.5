@@ -273,7 +273,7 @@
        if (this.func_230269_aK_()) {
           this.func_233569_aL_();
        }
-@@ -449,13 +_,42 @@
+@@ -449,12 +_,51 @@
  
     protected void func_70044_A() {
        if (!this.func_230279_az_()) {
@@ -287,37 +287,45 @@
 +            EntityCombustEvent combustEvent = new org.bukkit.event.entity.EntityCombustByBlockEvent(damager, damagee, 15);
 +            this.field_70170_p.getServerCB().getPluginManager().callEvent(combustEvent);
 +            if (!combustEvent.isCancelled()) {
-+               this.setFire(combustEvent.getDuration(), false);
++               // Magma - disable the fire event when the EntityCombustByBlockEvent isn't cancelled
++               bukkitCombustEvent = false;
++               this.func_70015_d(combustEvent.getDuration());
++               bukkitCombustEvent = true; // Magma restore the fire event.
++               // Magma end
 +            }
 +         } else {
 +            // This will be called every single tick the entity is in lava, so don't throw an event
-+            this.setFire(15, false);
++            this.func_70015_d(15);
 +         }
 +         // CraftBukkit end - we also don't throw an event unless the object in lava is living, to save on some event calls
           this.func_70097_a(DamageSource.field_76371_c, 4.0F);
        }
     }
  
-    public void func_70015_d(int p_70015_1_) {
--      int i = p_70015_1_ * 20;
-+      // CraftBukkit start
-+      this.setFire(p_70015_1_, true);
-+   }
-+
++   // Magma start - added call event separate to fix a mixin issue with infernal-expansion
++   // Link - https://github.com/infernalexp/Infernal-Expansion/blob/8d518702601726506b01dd7624c28cd1725f6736/src/main/java/org/infernalstudios/infernalexp/mixin/common/MixinEntity.java#L63
++   boolean bukkitCombustEvent = true;
 +   public void setFire(int duration, boolean callEvent) {
-+      if (callEvent) {
-+         EntityCombustEvent event = new EntityCombustEvent(this.getBukkitEntity(), duration);
++      bukkitCombustEvent = callEvent;
++      func_70015_d(duration);
++      bukkitCombustEvent = true;
++   }
++   // Magma end
++
+    public void func_70015_d(int p_70015_1_) {
++      // Bukkit start - fire event
++      if (bukkitCombustEvent) {
++         EntityCombustEvent event = new EntityCombustEvent(this.getBukkitEntity(), p_70015_1_);
 +         this.field_70170_p.getServerCB().getPluginManager().callEvent(event);
 +         if (event.isCancelled()) {
 +            return;
 +         }
-+         duration = event.getDuration();
++         p_70015_1_ = event.getDuration();
 +      }
-+      // CraftBukkit end
-+      int i = duration * 20;
++      // Bukkit end
+       int i = p_70015_1_ * 20;
        if (this instanceof LivingEntity) {
           i = ProtectionEnchantment.func_92093_a((LivingEntity)this, i);
-       }
 @@ -499,6 +_,7 @@
     }
  
