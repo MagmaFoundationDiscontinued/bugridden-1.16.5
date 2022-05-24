@@ -55,7 +55,7 @@ public class EnumHelper {
 		}
 	}
 
-	private static class Java8 {
+	public static class Java8 {
 		private static Object reflectionFactory = null;
 		private static Method newConstructorAccessor = null;
 		private static Method newInstance = null;
@@ -183,9 +183,10 @@ public class EnumHelper {
 		}
 	}
 
-	private static class Java9 {
+	public static class Java9 {
 		private static MethodHandles.Lookup impl_lookup = null;
 		private static boolean isSetup = false;
+		public static sun.misc.Unsafe unsafe;
 
 		private static void setup() {
 			if (isSetup) {
@@ -196,7 +197,7 @@ public class EnumHelper {
 				Class<?> unsafeClass = Class.forName("sun.misc.Unsafe");
 				Field theUnsafe = unsafeClass.getDeclaredField("theUnsafe");
 				theUnsafe.setAccessible(true);
-				Unsafe unsafe = (Unsafe) theUnsafe.get(null);
+				unsafe = (Unsafe) theUnsafe.get(null);
 				Field impl_lookupField = MethodHandles.Lookup.class.getDeclaredField("IMPL_LOOKUP");
 				impl_lookup = (MethodHandles.Lookup) unsafe.getObject(unsafe.staticFieldBase(impl_lookupField), unsafe.staticFieldOffset(impl_lookupField));
 			} catch (Exception e) {
@@ -303,6 +304,49 @@ public class EnumHelper {
 		static {
 			if (!isSetup) {
 				setup();
+			}
+		}
+
+
+		public static void setField(Object obj, Object value, Field field) throws ReflectiveOperationException {
+			if (obj == null) {
+				setStaticField(field, value);
+			} else {
+				try {
+					unsafe.putObject(obj, unsafe.objectFieldOffset(field), value);
+				} catch (Exception e) {
+					throw new ReflectiveOperationException(e);
+				}
+			}
+		}
+
+		public static void setStaticField(Field field, Object value) throws ReflectiveOperationException {
+			try {
+				unsafe.ensureClassInitialized(field.getDeclaringClass());
+				unsafe.putObject(unsafe.staticFieldBase(field), unsafe.staticFieldOffset(field), value);
+			} catch (Exception e) {
+				throw new ReflectiveOperationException(e);
+			}
+		}
+
+		public static <T> T getField(Object obj, Field field) throws ReflectiveOperationException {
+			if (obj == null) {
+				return getStaticField(field);
+			} else {
+				try {
+					return (T)unsafe.getObject(obj, unsafe.objectFieldOffset(field));
+				} catch (Exception e) {
+					throw new ReflectiveOperationException(e);
+				}
+			}
+		}
+
+		public static <T> T getStaticField(Field field) throws ReflectiveOperationException {
+			try {
+				unsafe.ensureClassInitialized(field.getDeclaringClass());
+				return (T)unsafe.getObject(unsafe.staticFieldBase(field), unsafe.staticFieldOffset(field));
+			} catch (Exception e) {
+				throw new ReflectiveOperationException(e);
 			}
 		}
 	}

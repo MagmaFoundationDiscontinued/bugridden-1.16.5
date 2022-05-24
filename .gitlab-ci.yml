@@ -34,6 +34,7 @@ build:
       dotenv: variables.env
     paths:
       - projects/magma/build/libs/*installer*.jar
+      - projects/magma/build/libs/*server*.jar
   except:
     - tags
 

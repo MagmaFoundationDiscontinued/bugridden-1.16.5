@@ -22,28 +22,45 @@ package net.minecraftforge.server;
 import cpw.mods.modlauncher.InvalidLauncherSetupException;
 import cpw.mods.modlauncher.Launcher;
 import org.magmafoundation.magma.MagmaStart;
+import org.magmafoundation.magma.updater.MagmaUpdater;
 
 import java.io.File;
 import java.io.IOException;
+import java.lang.reflect.Field;
+import java.lang.reflect.InvocationTargetException;
+import java.net.MalformedURLException;
 import java.net.URISyntaxException;
 import java.net.URL;
+import java.net.URLClassLoader;
 import java.security.CodeSource;
 import java.security.ProtectionDomain;
 import java.util.Optional;
 import java.util.jar.JarFile;
 import java.util.jar.Manifest;
 
+import static org.magmafoundation.magma.installer.Installer.universalJar;
+
 public class ServerMain {
-    public static void main(String[] args) {
+
+    public static String[] oldArgs = new String[0];
+
+    public static void main(String[] args) throws MalformedURLException, ClassNotFoundException, NoSuchMethodException, InvocationTargetException, InstantiationException, IllegalAccessException {
+        oldArgs = args;
         System.setProperty("log4j2.formatMsgNoLookups", "true");
+
+
+        float jVersion = Float.parseFloat(System.getProperty("java.class.version"));
+        //59.0 -> Java 15
+        System.setProperty((jVersion >= 59.0 ? "-D" : "")+"nashorn.args", "--no-deprecation-warning");
+
         try {
-            //MagmaStart.main();
+            MagmaStart.main(args);
             Class.forName("cpw.mods.modlauncher.Launcher", false, ClassLoader.getSystemClassLoader());
             Class.forName("net.minecraftforge.forgespi.Environment", false, ClassLoader.getSystemClassLoader());
         } catch (Exception cnfe) {
-            System.err.println("FATAL ERROR, You need to run the installer. The libraries required to launch a server are missing");
+            System.err.println("There was an error loading the forge launcher. This is not a valid forge installation.");
             cnfe.printStackTrace();
-            System.exit(1);
+            System.exit(-1);
         }
 
         final String launchArgs = Optional.ofNullable(ServerMain.class.getProtectionDomain()).
@@ -58,6 +75,7 @@ public class ServerMain {
         System.arraycopy(defaultargs, 0, result, 0, defaultargs.length);
         System.arraycopy(args, 0, result, defaultargs.length, args.length);
         // separate class, so the exception can resolve
+
         new Runner().runLauncher(result);
     }
 
