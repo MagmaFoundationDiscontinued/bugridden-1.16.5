@@ -19,33 +19,27 @@
 package org.magmafoundation.magma.downloads;
 
 import java.io.File;
-import java.io.FileOutputStream;
-import java.io.IOException;
+import java.io.FileWriter;
 import java.io.InputStreamReader;
 import java.io.Reader;
-import java.net.URL;
-import java.nio.channels.Channels;
-import java.nio.channels.ReadableByteChannel;
-import java.text.DecimalFormat;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
 import java.time.temporal.ChronoUnit;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.function.Consumer;
+import java.util.Date;
+import java.util.GregorianCalendar;
+import java.util.TimeZone;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
-import me.tongfei.progressbar.ConsoleProgressBarConsumer;
 import me.tongfei.progressbar.ProgressBar;
 import me.tongfei.progressbar.ProgressBarBuilder;
 import me.tongfei.progressbar.ProgressBarStyle;
-import org.magmafoundation.magma.downloads.FileDownloader;
 import org.magmafoundation.magma.utils.JarLoader;
 import org.magmafoundation.magma.utils.MD5Checksum;
+
+import static org.magmafoundation.magma.installer.Installer.*;
 
 /**
  * LibraryDownloader
@@ -56,8 +50,8 @@ import org.magmafoundation.magma.utils.MD5Checksum;
 public class LibraryDownloader {
     public static void run() {
         System.out.println( "[Magma] Starting Library Downloader" );
-        JsonArray libs = parseLibraryJson( new InputStreamReader( LibraryDownloader.class.getResourceAsStream( "/magma_libs.json" ) ) );
 
+        JsonArray libs = parseLibraryJson( new InputStreamReader( LibraryDownloader.class.getResourceAsStream( "/magma_libs.json" ) ) );
 
         try (ProgressBar progressBar = new ProgressBarBuilder()
                 .setInitialMax( libs.size() )
@@ -175,6 +169,10 @@ public class LibraryDownloader {
                 return new File( fullPath );
             } else {
                 new File( folderName ).mkdirs();
+
+                FileWriter writer = new FileWriter( "./logs/installer.log", true );
+                writer.write( String.format( "[%s] [LibraryDownloader] %s \n", new SimpleDateFormat( "dd-MM-yyyy HH:mm:ss.SSSZ" ).format( new Date( ) ),  "MD5 is Different Re Downloading Jar: " + fullPath ) );
+                writer.close();
                 //System.out.println( "[Magma] MD5 is Different Re Downloading Jar: " + fullPath );
 
                 File file = new File( fullPath );
@@ -184,6 +182,9 @@ public class LibraryDownloader {
         } else {
             new File( folderName ).mkdirs();
 
+            FileWriter writer = new FileWriter( "./logs/installer.log", true );
+            writer.write( String.format( "[%s] [LibraryDownloader] %s \n", new SimpleDateFormat( "dd-MM-yyyy HH:mm:ss.SSSZ" ).format( new Date( ) ), "Downloading Jar: " + fullPath ) );
+            writer.close();
             //System.out.println( "[Magma] Downloading Jar: " + fullPath );
 
             File file = new File( fullPath );

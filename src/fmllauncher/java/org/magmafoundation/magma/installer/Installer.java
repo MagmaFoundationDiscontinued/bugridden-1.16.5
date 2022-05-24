@@ -21,13 +21,19 @@ package org.magmafoundation.magma.installer;
 import me.tongfei.progressbar.ProgressBar;
 import me.tongfei.progressbar.ProgressBarBuilder;
 import me.tongfei.progressbar.ProgressBarStyle;
+import org.apache.logging.log4j.LogManager;
+import org.lwjgl.system.CallbackI;
 import org.magmafoundation.magma.MagmaStart;
 import org.magmafoundation.magma.utils.JarUtils;
 
 import java.io.*;
+import java.lang.reflect.Field;
+import java.net.URLClassLoader;
+import java.net.URLDecoder;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
 import java.text.DateFormat;
+import java.text.SimpleDateFormat;
 import java.util.*;
 
 /**
@@ -46,6 +52,7 @@ public class Installer {
     public static String libPath = JarUtils.getJarDir() + "/libraries/";
 
     public static String forgeStart = libPath + "net/minecraftforge/forge/" + forgeVersion + "/forge-" + forgeVersion;
+    public static String forge = libPath + "net/minecraftforge/forge/";
     public static File universalJar = new File( forgeStart + "-universal.jar" );
     public static File serverJar = new File( forgeStart + "-server.jar" );
 
@@ -67,6 +74,7 @@ public class Installer {
 
     public static void start() throws Exception {
         ProgressBar progressBar = null;
+
         if (!universalJar.exists()) {
             System.out.println( "Starting Magma Installer..." );
             progressBar = new ProgressBarBuilder()
@@ -75,24 +83,26 @@ public class Installer {
                     .setTaskName( "Installing Magma" )
                     .setStyle( ProgressBarStyle.ASCII )
                     .build();
+
+            if (new File( forge ).exists())
+                new File( forge ).delete();
+
         }
-        new File( "./logs/installer.log" ).delete();
-        new File( "./logs/installer.log" ).getParentFile().mkdirs();
-        new File( "./logs/installer.log" ).createNewFile();
+
         //progressBar.setExtraMessage("Unzipping server.lzma");
         extractFile( "data/server.lzma", lzma );
-        if(progressBar != null) progressBar.step();
+        if (progressBar != null) progressBar.step();
 
         //progressBar.setExtraMessage("Unzipping Forge");
         extractFile( "data/forge-" + forgeVersion + "-universal.jar", universalJar );
 
-        if(progressBar != null) progressBar.step();
+        if (progressBar != null) progressBar.step();
 
         if (mcpZip.exists()) {
             if (!mcpTxt.exists()) {
                 //progressBar.setExtraMessage( "Extracting MCP" );
                 run( installerTools, Arrays.asList( "--task", "MCP_DATA", "--input", mcpZip.getAbsolutePath(), "--output", mcpTxt.getAbsolutePath(), "--key", "mappings" ), false );
-                if(progressBar != null) progressBar.step();
+                if (progressBar != null) progressBar.step();
             }
         } else {
             System.exit( 0 );
@@ -102,19 +112,19 @@ public class Installer {
             //progressBar.setExtraMessage( "Splitting Jars (This may take a while)" );
             run( jarSpliter, Arrays.asList( "--input", libPath + "minecraft_server.1.16.5.jar", "--slim", slim.getAbsolutePath(), "--extra", extra.getAbsolutePath(), "--srg", mcpTxt.getAbsolutePath() ), false );
         }
-        if(progressBar != null) progressBar.step();
+        if (progressBar != null) progressBar.step();
 
         if (!srg.exists()) {
             //progressBar.setExtraMessage( "Applying SRG" );
             run( specialSource, Arrays.asList( "--in-jar", slim.getAbsolutePath(), "--out-jar", srg.getAbsolutePath(), "--srg-in", mcpTxt.getAbsolutePath() ), false );
         }
-        if(progressBar != null) progressBar.step();
+        if (progressBar != null) progressBar.step();
 
         if (!serverJar.exists()) {
             //progressBar.setExtraMessage( "Patching Server" );
             run( binaryPatches, Arrays.asList( "--clean", srg.getAbsolutePath(), "--output", serverJar.getAbsolutePath(), "--apply", lzma.getAbsolutePath() ), false );
         }
-        if(progressBar != null) progressBar.step();
+        if (progressBar != null) progressBar.step();
     }
 
 
@@ -134,7 +144,7 @@ public class Installer {
             }
 
             FileWriter writer = new FileWriter( "./logs/installer.log", true );
-            writer.write( String.format( "[%s] %s \n", DateFormat.getDateInstance().format( new Date( GregorianCalendar.getInstance( TimeZone.getTimeZone( "Europe/Berlin" ) ).getTimeInMillis() ) ), line ) );
+            writer.write( String.format( "[%s] [Installer] %s \n", new SimpleDateFormat( "dd-MM-yyyy HH:mm:ss.SSSZ" ).format( new Date( ) ), line ) );
             writer.close();
         }
 
@@ -152,7 +162,8 @@ public class Installer {
         if (inputstream != null) {
             Files.copy( inputstream, file.toPath(), StandardCopyOption.REPLACE_EXISTING );
         } else {
-            throw new FileNotFoundException( "File " + fileName + " not found in jar" );
+            LogManager.getLogger( "Magma Installer" ).error( "File " + fileName + " does not exists. Do you use the wrong File? Download the latest version from the MagmaFoundation.org Website." );
+            System.exit( -1 );
         }
     }
 

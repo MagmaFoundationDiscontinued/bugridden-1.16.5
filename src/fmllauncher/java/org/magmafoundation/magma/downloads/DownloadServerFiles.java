@@ -14,6 +14,11 @@ public class DownloadServerFiles {
      * Downloads required Minecraft server jar from the Minecraft cdn.
      */
     public static void downloadMinecraftServer() throws IOException {
+
+        new File( "./logs/installer.log" ).delete();
+        new File( "./logs/installer.log" ).getParentFile().mkdirs();
+        new File( "./logs/installer.log" ).createNewFile();
+
         String fileName = "libraries/minecraft_server.1.16.5.jar";
         String downloadLink = "https://launcher.mojang.com/v1/objects/1b557e7b033b583cd9f66746b7a9ab1ec1673ced/server.jar";
         String expectedMD5Hash = "c10b74188efc4ed6960db49c9ade50ce";
@@ -21,6 +26,7 @@ public class DownloadServerFiles {
         File minecraftServerJar = new File( fileName );
 
         File[] librariesForServerJar = new File[]{
+                FileDownloader.downloadFile( "https://repo1.maven.org/maven2/org/jline/jline/3.21.0/jline-3.21.0.jar", "libraries/org/jline/jline/3.21.0/jline-3.21.0.jar" ),
                 FileDownloader.downloadFile( "https://repo1.maven.org/maven2/org/jline/jline/3.21.0/jline-3.21.0.jar", "libraries/org/jline/jline/3.21.0/jline-3.21.0.jar" ),
                 FileDownloader.downloadFile( "https://repo1.maven.org/maven2/me/tongfei/progressbar/0.9.2/progressbar-0.9.2.jar", "libraries/me/tongfei/progressbar/0.9.2/progressbar-0.9.2.jar" ),
                 FileDownloader.downloadFile( "https://repo1.maven.org/maven2/com/google/code/gson/gson/2.8.7/gson-2.8.7.jar", "libraries/com/google/code/gson/gson/2.8.7/gson-2.8.7.jar" )
@@ -37,6 +43,10 @@ public class DownloadServerFiles {
                 }
             }
         } );
+
+        if(new File("./minecraft_server.1.16.5.jar").exists()){
+            new File("./minecraft_server.1.16.5.jar").delete();
+        }
 
         if (minecraftServerJar.exists()) {
             try {
