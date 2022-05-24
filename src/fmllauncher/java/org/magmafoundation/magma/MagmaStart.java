@@ -27,6 +27,8 @@ import java.util.Arrays;
 import java.util.Date;
 import java.util.Map;
 
+import jline.internal.Log;
+import org.apache.logging.log4j.LogManager;
 import org.magmafoundation.magma.downloads.DownloadServerFiles;
 import org.magmafoundation.magma.installer.Installer;
 import org.magmafoundation.magma.downloads.LibraryDownloader;
@@ -39,32 +41,31 @@ import static org.magmafoundation.magma.installer.Installer.universalJar;
 /**
  * MagmaStart
  *
- * @author Hexeption admin@hexeption.co.uk
- * @since 20/11/2021 - 01:15 pm
+ * @author Hexeption admin@hexeption.co.uk / Malcolm
+ * @since 24/05/2022 - 7:21 pm
  */
 public class MagmaStart {
 
     public static void main(String[] args) throws Exception {
+
+        System.out.printf( "[Magma] Current Java Version: %s%n", System.getProperty("java.version") + " (" + System.getProperty("java.vendor") + ")");
+        System.out.printf( "[Magma] Current Magma Version: %s%n", MagmaStart.class.getPackage().getImplementationVersion() );
 
         DownloadServerFiles.downloadMinecraftServer();
         LibraryDownloader.run();
         Installer.start();
         JarLoader.loadJar( Installer.extra );
 
-
         //The server can be run with Java 16+
         if(Float.parseFloat(System.getProperty("java.class.version")) >= 60.0) {
             Class.forName("org.magmafoundation.magma.util.MagmaModuleManager", false, URLClassLoader.newInstance(new java.net.URL[]{universalJar.toURI().toURL()})).getDeclaredConstructor().newInstance();
         }
-
-
         eulaAction();
 
         if (Files.exists( Paths.get( "./magma.yml" ) )) {
             InputStream inputStream = Files.newInputStream( new File( "./magma.yml" ).toPath() );
             Yaml yaml = new Yaml();
             Map<String, Object> data = yaml.load( inputStream );
-            System.out.println( data );
             Map<String, Object> forge = (Map<String, Object>) data.get( "magma" );
             MagmaUpdater updater = new MagmaUpdater();
             if (Arrays.stream( args ).noneMatch( s -> s.equalsIgnoreCase( "-dau" ) )) {
