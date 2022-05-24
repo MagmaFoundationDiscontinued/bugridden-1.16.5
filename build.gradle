@@ -784,7 +784,7 @@ project(':forge') {
         changing = true
     }
 
-    task installerJar(type: Zip, dependsOn: [downloadInstaller, installerJson, launcherJson, genClientBinPatches, genServerBinPatches, 'signUniversalJar', 'signLauncherJar']) {
+    task installerJar(type: Zip, dependsOn: [downloadInstaller, installerJson, launcherJson, genClientBinPatches, genServerBinPatches, 'signUniversalJar', 'signLauncherJar', 'MagmaJar']) {
         baseName 'Magma'
         archiveClassifier = 'installer'
         archiveExtension = 'jar' //Needs to be Zip task to not override Manifest, so set extension
@@ -1036,6 +1036,7 @@ project(':forge') {
         publications {
             mavenJava(MavenPublication) {
                 artifact installerJar
+                artifact MagmaJar
 
                 pom {
                     name = 'Magma'
