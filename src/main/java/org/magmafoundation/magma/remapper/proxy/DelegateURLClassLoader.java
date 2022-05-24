@@ -120,31 +120,34 @@ public class DelegateURLClassLoader extends URLClassLoader {
 
     protected Class<?> remappedFindClass(String name) throws ClassNotFoundException {
         Class<?> result = null;
+
         try {
-            final String path = name.replace('.', '/').concat(".class");
-            final URL url = this.findResource(path);
-            if (url == null) {
-                return null;
-            }
-            final InputStream stream = url.openStream();
-            if (stream == null) {
-                return null;
-            }
-            byte[] bytecode = IOUtils.toByteArray(stream);
-            bytecode = RemappingUtils.remapFindClass(description, name, bytecode);
-            final JarURLConnection jarURLConnection = (JarURLConnection) url.openConnection();
-            final URL jarURL = jarURLConnection.getJarFileURL();
-            final CodeSource codeSource = new CodeSource(jarURL, new CodeSigner[0]);
+            String path = name.replace('.', '/').concat(".class");
+            URL url = this.findResource(path);
+            if (url != null) {
+                InputStream stream = url.openStream();
+                if (stream != null) {
+                    byte[] bytecode = IOUtils.toByteArray(stream);
+                    bytecode = RemappingUtils.remapFindClass(description, name, bytecode);
 
-            fixPackage(name, jarURLConnection.getManifest(), url);
+                    JarURLConnection jarURLConnection = (JarURLConnection) url.openConnection();
+                    URL jarURL = jarURLConnection.getJarFileURL();
 
-            result = this.defineClass(name, bytecode, 0, bytecode.length, codeSource);
-            if (result != null) {
-                this.resolveClass(result);
+                    final Manifest manifest = jarURLConnection.getManifest();
+                    fixPackage(name, manifest, url); //Magma - fix packages
+
+                    CodeSource codeSource = new CodeSource(jarURL, new CodeSigner[0]);
+                    result = this.defineClass(name, bytecode, 0, bytecode.length, codeSource);
+                    if (result != null) {
+                        // Resolve it - sets the class loader of the class
+                        this.resolveClass(result);
+                    }
+                }
             }
         } catch (Throwable t) {
             throw new ClassNotFoundException("Failed to remap class " + name, t);
         }
+
         return result;
     }
 

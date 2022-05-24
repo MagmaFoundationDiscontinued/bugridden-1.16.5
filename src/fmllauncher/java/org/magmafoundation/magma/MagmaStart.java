@@ -18,23 +18,23 @@
 
 package org.magmafoundation.magma;
 
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.io.OutputStream;
-import java.net.URL;
-import java.nio.channels.Channels;
-import java.nio.channels.ReadableByteChannel;
+import java.io.*;
+import java.net.URLClassLoader;
 import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.text.SimpleDateFormat;
+import java.util.Arrays;
 import java.util.Date;
+import java.util.Map;
 
-import org.jetbrains.annotations.NotNull;
+import org.magmafoundation.magma.downloads.DownloadServerFiles;
 import org.magmafoundation.magma.installer.Installer;
-import org.magmafoundation.magma.installer.LibraryDownloader;
+import org.magmafoundation.magma.downloads.LibraryDownloader;
+import org.magmafoundation.magma.updater.MagmaUpdater;
 import org.magmafoundation.magma.utils.JarLoader;
+import org.yaml.snakeyaml.Yaml;
+
+import static org.magmafoundation.magma.installer.Installer.universalJar;
 
 /**
  * MagmaStart
@@ -44,104 +44,92 @@ import org.magmafoundation.magma.utils.JarLoader;
  */
 public class MagmaStart {
 
-	public static void main() throws Exception {
-		System.out.println("Downloading Minecraft Server Jar");
-		downloadNeededLibrary();
-		LibraryDownloader.run();
-		System.out.println("Starting Magma Installer...");
-		Installer.start();
-		new JarLoader().loadJar(Installer.extra);
+    public static void main(String[] args) throws Exception {
 
-		eulaAction();
+        DownloadServerFiles.downloadMinecraftServer();
+        LibraryDownloader.run();
+        Installer.start();
+        JarLoader.loadJar( Installer.extra );
 
-	}
 
-	// TODO: Shade theses libraries
-	private static void downloadNeededLibrary() throws Exception {
-		File jline = downloadFile("libraries/org/jline/jline/3.21.0/jline-3.21.0.jar", "https://repo1.maven.org/maven2/org/jline/jline/3.21.0/jline-3.21.0.jar");
-		File progressBar = downloadFile("libraries/me/tongfei/progressbar/0.9.2/progressbar-0.9.2.jar", "https://repo1.maven.org/maven2/me/tongfei/progressbar/0.9.2/progressbar-0.9.2.jar");
-		File gson = downloadFile("libraries/com/google/code/gson/gson/2.8.7/gson-2.8.7.jar", "https://repo1.maven.org/maven2/com/google/code/gson/gson/2.8.7/gson-2.8.7.jar");
+        //The server can be run with Java 16+
+        if(Float.parseFloat(System.getProperty("java.class.version")) >= 60.0) {
+            Class.forName("org.magmafoundation.magma.util.MagmaModuleManager", false, URLClassLoader.newInstance(new java.net.URL[]{universalJar.toURI().toURL()})).getDeclaredConstructor().newInstance();
+        }
 
-		if (jline.exists() && gson.exists() && progressBar.exists()) {
-			if (gson.getName().endsWith(".jar")) {
-				new JarLoader().loadJar(jline);
-				new JarLoader().loadJar(progressBar);
-				new JarLoader().loadJar(gson);
-			}
-		}
 
-		File minecraftServerJar = downloadFile("libraries/minecraft_server.1.16.5.jar", "https://launcher.mojang.com/v1/objects/1b557e7b033b583cd9f66746b7a9ab1ec1673ced/server.jar");
-	}
+        eulaAction();
 
-	@NotNull
-	private static File downloadFile(String fileName, String downloadLink) throws IOException {
-		File file = new File(fileName);
-		if (!file.exists() && !file.isDirectory()) {
-			file.getParentFile().mkdirs();
-			file.createNewFile();
-			try {
-				URL website = new URL(downloadLink);
-				ReadableByteChannel rbc = Channels.newChannel(website.openStream());
-				FileOutputStream fos = new FileOutputStream(fileName);
-				fos.getChannel().transferFrom(rbc, 0, Long.MAX_VALUE);
-			} catch (IOException e) {
-				e.printStackTrace();
-			}
-		}
-		return file;
-	}
+        if (Files.exists( Paths.get( "./magma.yml" ) )) {
+            InputStream inputStream = Files.newInputStream( new File( "./magma.yml" ).toPath() );
+            Yaml yaml = new Yaml();
+            Map<String, Object> data = yaml.load( inputStream );
+            System.out.println( data );
+            Map<String, Object> forge = (Map<String, Object>) data.get( "magma" );
+            MagmaUpdater updater = new MagmaUpdater();
+            if (Arrays.stream( args ).noneMatch( s -> s.equalsIgnoreCase( "-dau" ) )) {
+                System.out.println( "Checking for new version..." );
+                if (updater.versionChecker() && (boolean) forge.get( "auto-update" )) {
+                    updater.downloadJar();
+                }
+            }
+        }
 
-	private static void eulaAction() throws IOException {
-		File eula = new File("eula.txt");
-		eula.createNewFile();
+    }
 
-		StringBuilder builder = new StringBuilder();
-		builder.append("#By changing the setting below to TRUE you are indicating your agreement to our EULA (https://account.mojang.com/documents/minecraft_eula).\n");
-		builder.append(new SimpleDateFormat("yyyy-MM-dd").format(new Date()) + "\n");
-		builder.append("eula=false");
+    private static void eulaAction() throws IOException {
+        File eula = new File( "eula.txt" );
+        if (!eula.exists()) {
+            eula.createNewFile();
 
-		OutputStream outputStream = new FileOutputStream(eula);
-		outputStream.write(builder.toString().getBytes());
-		outputStream.close();
+            StringBuilder builder = new StringBuilder();
+            builder.append( "#By changing the setting below to TRUE you are indicating your agreement to our EULA (https://account.mojang.com/documents/minecraft_eula).\n" );
+            builder.append( new SimpleDateFormat( "yyyy-MM-dd" ).format( new Date() ) + "\n" );
+            builder.append( "eula=false" );
 
-		if (!Files.readAllLines(eula.toPath()).contains("eula=true")) {
-			try {
-				System.out.println("You need to agree to the EULA in order to run the server.");
-				System.out.println("By Typing yes you are indicating your agreement to mojangs EULA (https://account.mojang.com/documents/minecraft_eula).");
-				System.out.println("Would you like to accept the EULA? (Type `yes` or `no`):");
-				boolean startServer = false;
-				int wrongCounter = 0;
-				while (!startServer) {
-					BufferedReader input = new BufferedReader(new InputStreamReader(System.in));
-					String answer = input.readLine();
-					switch (answer.toLowerCase()) {
-					case "yes":
-						new File("eula.txt").delete();
-						new File("eula.txt").createNewFile();
-						OutputStream os = new FileOutputStream(new File("eula.txt"));
-						os.write("eula=true".getBytes(), 0, "eula=true".length());
-						System.out.println("Accepted the EULA! starting Magma....");
-						startServer = true;
-						continue;
-					case "no":
-						System.out.println("EULA NOT ACCEPTED!\nStoping Server...");
-						return;
-					default:
-						if (wrongCounter >= 2) {
-							System.out.println("You need to agree to the EULA. Go to eula.txt and accept it.");
-							return;
-						}
-						wrongCounter++;
-						System.out.println("Invalid response! (" + wrongCounter + "/3) Input 'yes' or 'no'");
-						System.out.println("Would you like to accept the EULA? (Type `yes` or `no`):");
-						break;
-					}
-				}
-			} catch (Exception exception) {
-				exception.printStackTrace();
-			}
-		}
-	}
+            OutputStream outputStream = new FileOutputStream( eula );
+            outputStream.write( builder.toString().getBytes() );
+            outputStream.close();
+        }
+
+        if (!Files.readAllLines( eula.toPath() ).contains( "eula=true" )) {
+            try {
+                System.out.println( "You need to agree to the EULA in order to run the server." );
+                System.out.println( "By Typing yes you are indicating your agreement to mojangs EULA (https://account.mojang.com/documents/minecraft_eula)." );
+                System.out.println( "Would you like to accept the EULA? (Type `yes` or `no`):" );
+                boolean startServer = false;
+                int wrongCounter = 0;
+                while (!startServer) {
+                    BufferedReader input = new BufferedReader( new InputStreamReader( System.in ) );
+                    String answer = input.readLine();
+                    switch (answer.toLowerCase()) {
+                        case "yes":
+                            new File( "eula.txt" ).delete();
+                            new File( "eula.txt" ).createNewFile();
+                            OutputStream os = new FileOutputStream( new File( "eula.txt" ) );
+                            os.write( "eula=true".getBytes(), 0, "eula=true".length() );
+                            System.out.println( "Accepted the EULA! starting Magma...." );
+                            startServer = true;
+                            continue;
+                        case "no":
+                            System.out.println( "EULA NOT ACCEPTED!\nStoping Server..." );
+                            return;
+                        default:
+                            if (wrongCounter >= 2) {
+                                System.out.println( "You need to agree to the EULA. Go to eula.txt and accept it." );
+                                return;
+                            }
+                            wrongCounter++;
+                            System.out.println( "Invalid response! (" + wrongCounter + "/3) Input 'yes' or 'no'" );
+                            System.out.println( "Would you like to accept the EULA? (Type `yes` or `no`):" );
+                            break;
+                    }
+                }
+            } catch (Exception exception) {
+                exception.printStackTrace();
+            }
+        }
+    }
 
 
 }

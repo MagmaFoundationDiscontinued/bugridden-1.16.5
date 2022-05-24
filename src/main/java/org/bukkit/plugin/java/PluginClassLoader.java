@@ -14,11 +14,13 @@ import java.util.Enumeration;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.jar.Attributes;
 import java.util.jar.JarFile;
 import java.util.jar.Manifest;
 import java.util.logging.Level;
 
 import cpw.mods.modlauncher.TransformingClassLoader;
+import net.minecraftforge.fml.common.ObfuscationReflectionHelper;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang.Validate;
 import org.bukkit.plugin.InvalidPluginException;
@@ -32,6 +34,7 @@ import org.magmafoundation.magma.patcher.Patcher;
 import net.minecraft.server.MinecraftServer;
 import org.magmafoundation.magma.remapper.mappingsModel.ClassMappings;
 import org.magmafoundation.magma.remapper.utils.RemappingUtils;
+import org.magmafoundation.magma.util.EnumHelper;
 
 /**
  * A ClassLoader for plugins, to allow shared classes across multiple plugins
@@ -50,6 +53,8 @@ public final class PluginClassLoader extends URLClassLoader {
     private JavaPlugin pluginInit;
     private IllegalStateException pluginState;
     private final Set<String> seenIllegalAccess = Collections.newSetFromMap(new ConcurrentHashMap<>());
+
+    private final Set<Package> packageCache = Collections.newSetFromMap(new ConcurrentHashMap<>());
 
     private Patcher patcher; // Magma - Plugin Patcher
 
@@ -218,28 +223,16 @@ public final class PluginClassLoader extends URLClassLoader {
 
                     bytecode = RemappingUtils.remapFindClass(description, name, bytecode);
 
-                    int dot = name.lastIndexOf('.');
-                    if (dot != -1) {
-                        String pkgName = name.substring(0, dot);
-                        if (getPackage(pkgName) == null) {
-                            try {
-                                if (manifest != null) {
-                                    definePackage(pkgName, manifest, url);
-                                } else {
-                                    definePackage(pkgName, null, null, null, null, null, null, null);
-                                }
-                            } catch (IllegalArgumentException ignored) {
-                            }
-                        }
-                    }
-
-
                     JarURLConnection jarURLConnection = (JarURLConnection) url.openConnection();
                     URL jarURL = jarURLConnection.getJarFileURL();
-                    CodeSource codeSource = new CodeSource(jarURL, new CodeSigner[0]);
 
+                    final Manifest manifest = jarURLConnection.getManifest();
+                    fixPackage(manifest, url, name); //Magma - fix packages
+
+                    CodeSource codeSource = new CodeSource(jarURL, new CodeSigner[0]);
                     result = this.defineClass(name, bytecode, 0, bytecode.length, codeSource);
                     if (result != null) {
+                        // Resolve it - sets the class loader of the class
                         this.resolveClass(result);
                     }
                 }
@@ -249,6 +242,48 @@ public final class PluginClassLoader extends URLClassLoader {
         }
 
         return result;
+    }
+
+    private void fixPackage(Manifest manifest, URL url, String name) {
+        int dot = name.lastIndexOf('.');
+        if (dot != -1) {
+            String pkgName = name.substring(0, dot);
+            Package pkg = getPackage(pkgName);
+            if (pkg == null) {
+                try {
+                    if (manifest != null) {
+                        pkg = definePackage(pkgName, manifest, url);
+                    } else {
+                        pkg = definePackage(pkgName, null, null, null, null, null, null, null);
+                    }
+                } catch (IllegalArgumentException ignored) {
+                }
+            }
+            if (pkg != null && manifest != null) {
+                if (!packageCache.contains(pkg)) {
+                    Attributes attributes = manifest.getMainAttributes();
+                    if (attributes != null) {
+                        try {
+                            try {
+                                Object versionInfo = EnumHelper.Java9.getField(pkg, Package.class.getDeclaredField("versionInfo"));
+                                if (versionInfo != null) {
+                                    Class<?> Package$VersionInfo = Class.forName("java.lang.Package$VersionInfo");
+                                    EnumHelper.Java9.setField(versionInfo, attributes.getValue(Attributes.Name.IMPLEMENTATION_TITLE), Package$VersionInfo.getDeclaredField("implTitle"));
+                                    EnumHelper.Java9.setField(versionInfo, attributes.getValue(Attributes.Name.IMPLEMENTATION_VERSION), Package$VersionInfo.getDeclaredField("implVersion"));
+                                    EnumHelper.Java9.setField(versionInfo, attributes.getValue(Attributes.Name.IMPLEMENTATION_VENDOR), Package$VersionInfo.getDeclaredField("implVendor"));
+                                    EnumHelper.Java9.setField(versionInfo, attributes.getValue(Attributes.Name.SPECIFICATION_TITLE), Package$VersionInfo.getDeclaredField("specTitle"));
+                                    EnumHelper.Java9.setField(versionInfo, attributes.getValue(Attributes.Name.SPECIFICATION_VERSION), Package$VersionInfo.getDeclaredField("specVersion"));
+                                    EnumHelper.Java9.setField(versionInfo, attributes.getValue(Attributes.Name.SPECIFICATION_VENDOR), Package$VersionInfo.getDeclaredField("specVendor"));
+                                }
+                            } catch (Exception ignored) {
+                            }
+                        } finally {
+                            packageCache.add(pkg);
+                        }
+                    }
+                }
+            }
+        }
     }
 
     public PluginDescriptionFile getDescription() {

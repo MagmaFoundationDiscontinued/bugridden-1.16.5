@@ -18,7 +18,12 @@
 
 package org.magmafoundation.magma;
 
+import net.minecraftforge.eventbus.EventBus;
+import net.minecraftforge.fml.common.ObfuscationReflectionHelper;
+import org.apache.logging.log4j.LogManager;
 import org.magmafoundation.magma.patcher.PatcherManager;
+
+import java.lang.reflect.Field;
 
 /**
  * Magma
@@ -38,9 +43,10 @@ public class Magma {
     public Magma() {
         INSTANCE = this;
 
-        if (System.getProperty("log4j.configurationFile") == null) {
-            System.setProperty("log4j.configurationFile", "log4j2_magma.xml");
+        if (System.getProperty( "log4j.configurationFile" ) == null) {
+            System.setProperty( "log4j.configurationFile", "log4j2_magma.xml" );
         }
+
     }
 
     public static Magma getInstance() {

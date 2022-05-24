@@ -34,6 +34,9 @@ import org.magmafoundation.magma.remapper.utils.RemappingUtils;
  */
 public class ProxyClass {
 
+    public ProxyClass() {
+    }
+
     public static Class<?> forName(String className) throws ClassNotFoundException {
         return forName(className, true, ReflectionUtils.getCallerClassLoader());
     }
