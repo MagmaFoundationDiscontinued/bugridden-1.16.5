@@ -1,7 +1,7 @@
 <div align="center">
 <img src="https://i.imgur.com/zTCTCWG.png" alt="Magma logo" align="middle"></img>
 
-[![Forge Version](https://img.shields.io/badge/Minecraft%20Forge-1.16.5%20--%2036.2.33%20--%2018ca2e9b7-orange.svg?style=flat)](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.16.5.html)
+[![Forge Version](https://img.shields.io/badge/Minecraft%20Forge-1.16.5%20--%2036.2.35%20--%204e47eab4-orange.svg?style=flat)](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.16.5.html)
 [![Bukkit Version](https://img.shields.io/badge/Bukkit-1.16%20R5-blue?style=flat)](https://hub.spigotmc.org/stash/projects/SPIGOT/repos/bukkit/browse)
 [![CraftBukkit Version](https://img.shields.io/badge/CraftBukkit-Build%2029dd68e-orange?style=flat)](https://hub.spigotmc.org/stash/projects/SPIGOT/repos/craftbukkit/browse?at=refs%2Fheads%2Fversion%2F1.16.5)
 [![Spigot Build](https://img.shields.io/badge/Spigot-Build%20988b411-yellow?style=flat)](https://hub.spigotmc.org/stash/projects/SPIGOT/repos/spigot/browse) 
