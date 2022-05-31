@@ -13,10 +13,12 @@
           }
        }
  
-@@ -51,4 +_,6 @@
+@@ -51,4 +_,8 @@
     IRecipeSerializer<?> func_199559_b();
  
     IRecipeType<?> func_222127_g();
 +
-+   org.bukkit.inventory.Recipe toBukkitRecipe(); // CraftBukkit
++   default org.bukkit.inventory.Recipe toBukkitRecipe() {
++      return null; //Magma - Add a default value to prevent AbstractMethodError of mods implementing this
++   } // CraftBukkit
  }
