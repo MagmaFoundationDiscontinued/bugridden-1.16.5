@@ -108,8 +108,7 @@ public class DelegateURLClassLoader extends URLClassLoader {
                 try {
                     result = super.findClass(name);
                 } catch (ClassNotFoundException e) {
-                    TransformingClassLoader classLoader = (TransformingClassLoader) MinecraftServer.getServer().getClass().getClassLoader();
-                    result = classLoader.getClass().getClassLoader().loadClass(name);
+                    result = Class.forName(name);
                 }
             }
             if (result == null) {
