@@ -54,10 +54,9 @@ public class MagmaUpdater {
                 return true;
             }
         } catch (IOException e) {
-            e.printStackTrace();
+            System.out.println( "[Magma] Failed to check for updates." );
+            return false;
         }
-
-        return false;
     }
 
     public void downloadJar() {

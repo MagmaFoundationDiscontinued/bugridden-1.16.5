@@ -35,7 +35,6 @@ plugins {
     id 'eclipse'
 }
 
-
 Util.init() //Init all our extension methods
 
 println('Java: ' + System.getProperty('java.version') + ' JVM: ' + System.getProperty('java.vm.version') + '(' + System.getProperty('java.vendor') + ') Arch: ' + System.getProperty('os.arch'))
@@ -72,7 +71,6 @@ project(':clean') {
     evaluationDependsOn(':mcp')
     apply plugin: 'eclipse'
     apply plugin: 'net.minecraftforge.gradle.patcher'
-    java.toolchain.languageVersion = JavaLanguageVersion.of(11)
 
     repositories {
         mavenLocal()
@@ -123,7 +121,6 @@ project(':forge') {
     apply plugin: 'org.cadixdev.licenser'
     apply plugin: 'net.nemerosa.versioning'
 
-    java.toolchain.languageVersion = JavaLanguageVersion.of(11)
     group = 'net.minecraftforge'
 
     sourceSets {
@@ -437,8 +434,9 @@ project(':forge') {
     }
 
     tasks.named('compileFmllauncherJava') {
-        javaCompiler = javaToolchains.compilerFor {
-            languageVersion = JavaLanguageVersion.of(8)
+        java {
+            sourceCompatibility = JavaVersion.VERSION_1_8
+            targetCompatibility = JavaVersion.VERSION_1_8
         }
     }
 
