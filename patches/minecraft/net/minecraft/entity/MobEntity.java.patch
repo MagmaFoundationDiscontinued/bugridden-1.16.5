@@ -96,7 +96,7 @@
     }
  
     protected void func_184651_r() {
-@@ -197,7 +_,41 @@
+@@ -197,7 +_,38 @@
     }
  
     public void func_70624_b(@Nullable LivingEntity p_70624_1_) {
@@ -112,9 +112,6 @@
 +      if (fireEvent) {
 +         if (reason == EntityTargetEvent.TargetReason.UNKNOWN && this.func_70638_az() != null && entitylivingbaseIn == null) {
 +            reason = (this.func_70638_az().func_70089_S() ? EntityTargetEvent.TargetReason.FORGOT_TARGET : EntityTargetEvent.TargetReason.TARGET_DIED);
-+         }
-+         if (reason == EntityTargetEvent.TargetReason.UNKNOWN) {
-+            this.field_70170_p.getServerCB().getLogger().log(Level.WARNING, "Unknown target reason, please report on the issue tracker", new Exception());
 +         }
 +         CraftLivingEntity ctarget = null;
 +         if (entitylivingbaseIn != null) {
