@@ -174,10 +174,7 @@ import org.bukkit.plugin.Plugin;
 import org.bukkit.util.BoundingBox;
 import org.bukkit.util.NumberConversions;
 import org.bukkit.util.Vector;
-import org.magmafoundation.magma.craftbukkit.entity.CraftCustomEntity;
-import org.magmafoundation.magma.craftbukkit.entity.CraftCustomMinecart;
-import org.magmafoundation.magma.craftbukkit.entity.CraftCustomMinecartConatiner;
-import org.magmafoundation.magma.craftbukkit.entity.CraftFakePlayer;
+import org.magmafoundation.magma.craftbukkit.entity.*;
 
 public abstract class CraftEntity implements org.bukkit.entity.Entity {
     private static PermissibleBase perm;
@@ -251,6 +248,9 @@ public abstract class CraftEntity implements org.bukkit.entity.Entity {
                         } else if (entity instanceof HorseEntity) { return new CraftHorse(server, (HorseEntity) entity); }
                         else if (entity instanceof SkeletonHorseEntity) { return new CraftSkeletonHorse(server, (SkeletonHorseEntity) entity); }
                         else if (entity instanceof ZombieHorseEntity) { return new CraftZombieHorse(server, (ZombieHorseEntity) entity); }
+                        else {
+                            return new CraftCustomAbstractHorse(server, (AbstractHorseEntity) entity);
+                        }
                     }
                     else if (entity instanceof RabbitEntity) { return new CraftRabbit(server, (RabbitEntity) entity); }
                     else if (entity instanceof PolarBearEntity) { return new CraftPolarBear(server, (PolarBearEntity) entity); }
