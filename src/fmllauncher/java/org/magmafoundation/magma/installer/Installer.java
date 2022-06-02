@@ -75,7 +75,7 @@ public class Installer {
     public static void start() throws Exception {
         ProgressBar progressBar = null;
 
-        if (!universalJar.exists()) {
+        if (!universalJar.exists() && progressBar == null) {
             System.out.println( "Starting Magma Installer..." );
             progressBar = new ProgressBarBuilder()
                     .setInitialMax( 6 )
@@ -83,9 +83,6 @@ public class Installer {
                     .setTaskName( "Installing Magma" )
                     .setStyle( ProgressBarStyle.ASCII )
                     .build();
-
-            if (new File( forge ).exists())
-                new File( forge ).delete();
 
         }
 
@@ -95,18 +92,17 @@ public class Installer {
 
         //progressBar.setExtraMessage("Unzipping Forge");
         extractFile( "data/forge-" + forgeVersion + "-universal.jar", universalJar );
-
         if (progressBar != null) progressBar.step();
 
         if (mcpZip.exists()) {
             if (!mcpTxt.exists()) {
                 //progressBar.setExtraMessage( "Extracting MCP" );
                 run( installerTools, Arrays.asList( "--task", "MCP_DATA", "--input", mcpZip.getAbsolutePath(), "--output", mcpTxt.getAbsolutePath(), "--key", "mappings" ), false );
-                if (progressBar != null) progressBar.step();
             }
         } else {
             System.exit( 0 );
         }
+        if (progressBar != null) progressBar.step();
 
         if (!slim.exists() || !extra.exists()) {
             //progressBar.setExtraMessage( "Splitting Jars (This may take a while)" );
@@ -125,6 +121,8 @@ public class Installer {
             run( binaryPatches, Arrays.asList( "--clean", srg.getAbsolutePath(), "--output", serverJar.getAbsolutePath(), "--apply", lzma.getAbsolutePath() ), false );
         }
         if (progressBar != null) progressBar.step();
+
+        Thread.sleep( 1000 );
     }
 
 

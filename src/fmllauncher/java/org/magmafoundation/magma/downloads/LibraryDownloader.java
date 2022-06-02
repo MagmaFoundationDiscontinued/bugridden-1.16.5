@@ -61,7 +61,8 @@ public class LibraryDownloader {
                 .showSpeed( )
                 .setSpeedUnit( ChronoUnit.SECONDS )
                 .build()) {
-            libs.forEach( jsonElement -> {
+
+            StreamSupport.stream(libs.spliterator(), true).parallel().forEach(jsonElement -> {
                 String name = jsonElement.getAsJsonObject().get( "name" ).getAsString();
                 String repo = jsonElement.getAsJsonObject().get( "repo" ).getAsString();
                 String md5 = jsonElement.getAsJsonObject().get( "md5" ).getAsString();
@@ -88,7 +89,7 @@ public class LibraryDownloader {
                     e.printStackTrace();
                 }
 
-            } );
+            });
         }
     }
 

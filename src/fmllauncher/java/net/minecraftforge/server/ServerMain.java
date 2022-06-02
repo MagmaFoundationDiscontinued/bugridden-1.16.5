@@ -9,17 +9,21 @@ import cpw.mods.modlauncher.InvalidLauncherSetupException;
 import cpw.mods.modlauncher.Launcher;
 import org.magmafoundation.magma.MagmaStart;
 import org.magmafoundation.magma.updater.MagmaUpdater;
+import org.yaml.snakeyaml.Yaml;
 
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.net.MalformedURLException;
 import java.net.URISyntaxException;
 import java.net.URL;
 import java.net.URLClassLoader;
+import java.nio.file.Files;
 import java.security.CodeSource;
 import java.security.ProtectionDomain;
+import java.util.Map;
 import java.util.Optional;
 import java.util.jar.JarFile;
 import java.util.jar.Manifest;
@@ -30,15 +34,11 @@ public class ServerMain {
 
     public static String[] oldArgs = new String[0];
 
+
     public static void main(String[] args) throws MalformedURLException, ClassNotFoundException, NoSuchMethodException, InvocationTargetException, InstantiationException, IllegalAccessException {
         oldArgs = args;
         System.setProperty("log4j2.formatMsgNoLookups", "true");
-
-
-        float jVersion = Float.parseFloat(System.getProperty("java.class.version"));
-        //59.0 -> Java 15
-        System.setProperty((jVersion >= 59.0 ? "-D" : "")+"nashorn.args", "--no-deprecation-warning");
-
+        
         try {
             MagmaStart.main(args);
             Class.forName("cpw.mods.modlauncher.Launcher", false, ClassLoader.getSystemClassLoader());
