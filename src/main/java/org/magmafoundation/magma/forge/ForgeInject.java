@@ -96,7 +96,7 @@ public class ForgeInject {
                 Material material = Material.addMaterial(materialName, Item.getId(item), false, resourceLocation.getNamespace(), CraftNamespacedKey.fromMinecraft(resourceLocation));
                 CraftMagicNumbers.ITEM_MATERIAL.put(item, material);
                 CraftMagicNumbers.MATERIAL_ITEM.put(material, item);
-                if (MagmaConfig.instance.debugPrintBukkitMatterials.getValues()) {
+                if (MagmaConfig.instance.debugPrintBukkitMaterials.getValues()) {
                     if (material != null) {
                         LOGGER.info(String.format("Injected new Forge item material %s.", material.name()));
                     } else {
@@ -117,7 +117,7 @@ public class ForgeInject {
                 Material material = Material.addMaterial(materialName, Item.getId(block.asItem()), true, resourceLocation.getNamespace(), CraftNamespacedKey.fromMinecraft(resourceLocation));
                 CraftMagicNumbers.BLOCK_MATERIAL.put(block, material);
                 CraftMagicNumbers.MATERIAL_BLOCK.put(material, block);
-                if (MagmaConfig.instance.debugPrintBukkitMatterials.getValues()) {
+                if (MagmaConfig.instance.debugPrintBukkitMaterials.getValues()) {
                     if (material != null) {
                         LOGGER.info(String.format("Injected new Forge block material %s.", material.name()));
                     } else {

@@ -122,6 +122,7 @@ public class Installer {
         }
         if (progressBar != null) progressBar.step();
 
+        if (progressBar != null) progressBar.close();
         Thread.sleep( 1000 );
     }
 

@@ -19,6 +19,7 @@
 package org.magmafoundation.magma;
 
 import java.io.*;
+import java.lang.reflect.Array;
 import java.net.URLClassLoader;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -29,14 +30,17 @@ import java.util.Map;
 
 import jline.internal.Log;
 import org.apache.logging.log4j.LogManager;
+import org.magmafoundation.magma.betterui.BetterUI;
 import org.magmafoundation.magma.downloads.DownloadServerFiles;
 import org.magmafoundation.magma.installer.Installer;
 import org.magmafoundation.magma.downloads.LibraryDownloader;
+import org.magmafoundation.magma.libs.Dependencies;
 import org.magmafoundation.magma.updater.MagmaUpdater;
 import org.magmafoundation.magma.utils.JarLoader;
 import org.yaml.snakeyaml.Yaml;
 
 import static org.magmafoundation.magma.installer.Installer.universalJar;
+import static org.magmafoundation.magma.MagmaConstants.*;
 
 /**
  * MagmaStart
@@ -47,20 +51,19 @@ import static org.magmafoundation.magma.installer.Installer.universalJar;
 public class MagmaStart {
 
     public static void main(String[] args) throws Exception {
+        BetterUI.printTitle(NAME, BRAND, System.getProperty("java.version") + " (" + System.getProperty("java.vendor") + ")", VERSION, BUKKIT_VERSION, FORGE_VERSION);
 
-        System.out.printf( "[Magma] Current Java Version: %s%n", System.getProperty("java.version") + " (" + System.getProperty("java.vendor") + ")");
-        System.out.printf( "[Magma] Current Magma Version: %s%n", MagmaStart.class.getPackage().getImplementationVersion() );
+        if (!BetterUI.checkEula(Paths.get("eula.txt")))
+            System.exit(0);
 
-        DownloadServerFiles.downloadMinecraftServer();
-        LibraryDownloader.run();
+        Dependencies.start();
         Installer.start();
-        JarLoader.loadJar( Installer.extra );
+        JarLoader.loadJar(Installer.extra);
 
         //The server can be run with Java 16+
         if(Float.parseFloat(System.getProperty("java.class.version")) >= 60.0) {
             Class.forName("org.magmafoundation.magma.util.MagmaModuleManager", false, URLClassLoader.newInstance(new java.net.URL[]{universalJar.toURI().toURL()})).getDeclaredConstructor().newInstance();
         }
-        eulaAction();
 
         if (Files.exists( Paths.get( "./magma.yml" ) )) {
             InputStream inputStream = Files.newInputStream( new File( "./magma.yml" ).toPath() );
@@ -75,62 +78,27 @@ public class MagmaStart {
                 }
             }
         }
-
     }
 
-    private static void eulaAction() throws IOException {
-        File eula = new File( "eula.txt" );
-        if (!eula.exists()) {
-            eula.createNewFile();
-
-            StringBuilder builder = new StringBuilder();
-            builder.append( "#By changing the setting below to TRUE you are indicating your agreement to our EULA (https://account.mojang.com/documents/minecraft_eula).\n" );
-            builder.append( new SimpleDateFormat( "yyyy-MM-dd" ).format( new Date() ) + "\n" );
-            builder.append( "eula=false" );
-
-            OutputStream outputStream = new FileOutputStream( eula );
-            outputStream.write( builder.toString().getBytes() );
-            outputStream.close();
-        }
-
-        if (!Files.readAllLines( eula.toPath() ).contains( "eula=true" )) {
-            try {
-                System.out.println( "You need to agree to the EULA in order to run the server." );
-                System.out.println( "By Typing yes you are indicating your agreement to mojangs EULA (https://account.mojang.com/documents/minecraft_eula)." );
-                System.out.println( "Would you like to accept the EULA? (Type `yes` or `no`):" );
-                boolean startServer = false;
-                int wrongCounter = 0;
-                while (!startServer) {
-                    BufferedReader input = new BufferedReader( new InputStreamReader( System.in ) );
-                    String answer = input.readLine();
-                    switch (answer.toLowerCase()) {
-                        case "yes":
-                            new File( "eula.txt" ).delete();
-                            new File( "eula.txt" ).createNewFile();
-                            OutputStream os = new FileOutputStream( new File( "eula.txt" ) );
-                            os.write( "eula=true".getBytes(), 0, "eula=true".length() );
-                            System.out.println( "Accepted the EULA! starting Magma...." );
-                            startServer = true;
-                            continue;
-                        case "no":
-                            System.out.println( "EULA NOT ACCEPTED!\nStoping Server..." );
-                            return;
-                        default:
-                            if (wrongCounter >= 2) {
-                                System.out.println( "You need to agree to the EULA. Go to eula.txt and accept it." );
-                                return;
-                            }
-                            wrongCounter++;
-                            System.out.println( "Invalid response! (" + wrongCounter + "/3) Input 'yes' or 'no'" );
-                            System.out.println( "Would you like to accept the EULA? (Type `yes` or `no`):" );
-                            break;
-                    }
+    public static String[] remove(String[] array, String element) {
+        if (array.length > 0) {
+            int index = -1;
+            for (int i = 0; i < array.length; i++) {
+                if (array[i].equals(element)) {
+                    index = i;
+                    break;
                 }
-            } catch (Exception exception) {
-                exception.printStackTrace();
+            }
+            if (index >= 0) {
+                String[] copy = (String[]) Array.newInstance(array.getClass()
+                        .getComponentType(), array.length - 1);
+                if (copy.length > 0) {
+                    System.arraycopy(array, 0, copy, 0, index);
+                    System.arraycopy(array, index + 1, copy, index, copy.length - index);
+                }
+                return copy;
             }
         }
+        return array;
     }
-
-
 }

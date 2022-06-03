@@ -8,6 +8,7 @@ package net.minecraftforge.server;
 import cpw.mods.modlauncher.InvalidLauncherSetupException;
 import cpw.mods.modlauncher.Launcher;
 import org.magmafoundation.magma.MagmaStart;
+import org.magmafoundation.magma.betterui.BetterUI;
 import org.magmafoundation.magma.updater.MagmaUpdater;
 import org.yaml.snakeyaml.Yaml;
 
@@ -23,6 +24,7 @@ import java.net.URLClassLoader;
 import java.nio.file.Files;
 import java.security.CodeSource;
 import java.security.ProtectionDomain;
+import java.util.Arrays;
 import java.util.Map;
 import java.util.Optional;
 import java.util.jar.JarFile;
@@ -38,8 +40,16 @@ public class ServerMain {
     public static void main(String[] args) throws MalformedURLException, ClassNotFoundException, NoSuchMethodException, InvocationTargetException, InstantiationException, IllegalAccessException {
         oldArgs = args;
         System.setProperty("log4j2.formatMsgNoLookups", "true");
-        
+
         try {
+            if (Arrays.stream(args).anyMatch(s -> s.equalsIgnoreCase("-noui"))) {
+                BetterUI.setEnabled(false);
+                args = MagmaStart.remove(args, "-noui");
+            }
+            if (Arrays.stream(args).anyMatch(s -> s.equalsIgnoreCase("-nologo"))) {
+                BetterUI.setEnableBigLogo(false);
+                args = MagmaStart.remove(args, "-nologo");
+            }
             MagmaStart.main(args);
             Class.forName("cpw.mods.modlauncher.Launcher", false, ClassLoader.getSystemClassLoader());
             Class.forName("net.minecraftforge.forgespi.Environment", false, ClassLoader.getSystemClassLoader());
