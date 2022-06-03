@@ -47,7 +47,7 @@ public class MagmaConfig extends ConfigBase {
     public static MagmaConfig instance = new MagmaConfig();
 
     //============================Debug======================================
-    public final BooleanValue debugPrintBukkitMatterials = new BooleanValue(this, "debug.debugPrintBukkitMatterials", false, "Prints the Forge Bukkit Materials");
+    public final BooleanValue debugPrintBukkitMaterials = new BooleanValue(this, "debug.debugPrintBukkitMatterials", false, "Prints the Forge Bukkit Materials");
 
     //============================Black List Mods=============================
     public final BooleanValue blacklistedModsEnable = new BooleanValue(this, "forge.blacklistedmods.enabled", false, "Enable blacklisting of mods");
@@ -71,7 +71,7 @@ public class MagmaConfig extends ConfigBase {
     private final String HEADER = "This is the main configuration file for Magma.\n" +
         "\n" +
         "Site: https://magmafoundation.org\n" +
-        "Discord: https://discord.gg/6rkqngA\n";
+        "Discord: https://discord.gg/magma\n";
 
 
     public MagmaConfig() {
