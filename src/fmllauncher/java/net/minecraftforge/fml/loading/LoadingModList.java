@@ -10,6 +10,7 @@ import net.minecraftforge.fml.loading.moddiscovery.BackgroundScanHandler;
 import net.minecraftforge.fml.loading.moddiscovery.ModFile;
 import net.minecraftforge.fml.loading.moddiscovery.ModFileInfo;
 import net.minecraftforge.fml.loading.moddiscovery.ModInfo;
+import org.magmafoundation.magma.MagmaModLoader;
 
 import java.net.URL;
 import java.nio.file.Files;
@@ -133,6 +134,10 @@ public class LoadingModList
             private URL findNextURL() {
                 while (modFileIterator.hasNext()) {
                     final ModFileInfo next = modFileIterator.next();
+                    //Magma start - check if the resource in the mod jar is excluded
+                    if (MagmaModLoader.isPackageExcluded(next.getFile().getFileName(), resourceName))
+                        continue;
+                    //Magma end
                     final Path resource = next.getFile().findResource(resourceName);
                     if (Files.exists(resource)) {
                         return LamdbaExceptionUtils.uncheck(()->new URL("modjar://" + next.getMods().get(0).getModId() + "/" + resourceName));
