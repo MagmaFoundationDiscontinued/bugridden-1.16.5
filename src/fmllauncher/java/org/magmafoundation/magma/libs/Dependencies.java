@@ -27,6 +27,8 @@ public class Dependencies {
     private static FileWriter logWriter;
     private static File serverJar = new File("libraries/minecraft_server.1.16.5.jar");
 
+    private static JsonArray libraries;
+
     public static void start() throws IOException {
         if (log.exists())
             log.delete();
@@ -38,7 +40,7 @@ public class Dependencies {
 
         checkServerJar();
 
-        JsonArray libraries = parseLibraryJson(new InputStreamReader(Dependencies.class.getResourceAsStream("/magma_libs.json")));
+        libraries = parseLibraryJson(new InputStreamReader(Dependencies.class.getResourceAsStream("/magma_libs.json")));
 
         ProgressBarBuilder builder = new ProgressBarBuilder()
                 .setTaskName("Checking libraries...")
@@ -186,6 +188,10 @@ public class Dependencies {
         String version = libraries.getAsJsonObject().get("version").getAsString();
         System.out.println("Library Version: " + version);
         return libraries.getAsJsonObject().get("libraries").getAsJsonArray();
+    }
+
+    public static JsonArray getLibraries() {
+        return libraries;
     }
 
     private static Library craftLibrary(String fullName, String repo, String md5, String extension, boolean md5_skip) {
