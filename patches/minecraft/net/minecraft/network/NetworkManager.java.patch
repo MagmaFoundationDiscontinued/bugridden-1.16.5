@@ -95,15 +95,6 @@
        (new Bootstrap()).group(field_179296_e.func_179281_c()).handler(new ChannelInitializer<Channel>() {
           protected void initChannel(Channel p_initChannel_1_) throws Exception {
              p_initChannel_1_.pipeline().addLast("packet_handler", networkmanager);
-@@ -331,7 +_,7 @@
-          if (this.field_150746_k.pipeline().get("decompress") instanceof NettyCompressionDecoder) {
-             ((NettyCompressionDecoder)this.field_150746_k.pipeline().get("decompress")).func_179303_a(p_179289_1_);
-          } else {
--            this.field_150746_k.pipeline().addBefore("decoder", "decompress", new NettyCompressionDecoder(p_179289_1_));
-+            this.field_150746_k.pipeline().addAfter("splitter", "decompress", new NettyCompressionDecoder(p_179289_1_));
-          }
- 
-          if (this.field_150746_k.pipeline().get("compress") instanceof NettyCompressionEncoder) {
 @@ -362,6 +_,7 @@
              } else if (this.func_150729_e() != null) {
                 this.func_150729_e().func_147231_a(new TranslationTextComponent("multiplayer.disconnect.generic"));
