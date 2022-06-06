@@ -73,7 +73,7 @@ public class Dependencies {
     }
 
     private static File downloadCraftLibrary(Library lib) throws Exception {
-        String folderName = String.format("%s/%s", libraries_folder, lib.folderName);
+        String folderName = String.format("%s/%s/", libraries_folder, lib.folderName);
         String fullPath = folderName + lib.jarName;
 
         File folder = new File(folderName);
@@ -195,10 +195,10 @@ public class Dependencies {
     }
 
     private static Library craftLibrary(String fullName, String repo, String md5, String extension, boolean md5_skip) {
-        //replace all dots with slashes and then split by ':'
-        String[] name = fullName.replace("\\.", "/").split(":");
+        //split the full artifact name by ':'
+        String[] name = fullName.split(":");
 
-        String libraryName = name[0];
+        String libraryName = name[0].replace(".", "/");
         String artifactId = name[1];
         String version = name[2];
         String ext = extension == null ? "jar" : extension;
