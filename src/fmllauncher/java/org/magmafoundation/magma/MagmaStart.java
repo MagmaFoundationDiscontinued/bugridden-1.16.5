@@ -23,17 +23,11 @@ import java.lang.reflect.Array;
 import java.net.URLClassLoader;
 import java.nio.file.Files;
 import java.nio.file.Paths;
-import java.text.SimpleDateFormat;
 import java.util.Arrays;
-import java.util.Date;
 import java.util.Map;
 
-import jline.internal.Log;
-import org.apache.logging.log4j.LogManager;
 import org.magmafoundation.magma.betterui.BetterUI;
-import org.magmafoundation.magma.downloads.DownloadServerFiles;
 import org.magmafoundation.magma.installer.Installer;
-import org.magmafoundation.magma.downloads.LibraryDownloader;
 import org.magmafoundation.magma.libs.Dependencies;
 import org.magmafoundation.magma.updater.MagmaUpdater;
 import org.magmafoundation.magma.utils.JarLoader;
