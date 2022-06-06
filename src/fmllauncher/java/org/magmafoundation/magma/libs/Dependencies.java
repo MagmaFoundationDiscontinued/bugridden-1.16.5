@@ -16,16 +16,16 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.channels.Channels;
 import java.nio.channels.ReadableByteChannel;
-import java.text.SimpleDateFormat;
 import java.util.Arrays;
-import java.util.Date;
 import java.util.stream.StreamSupport;
 
 public class Dependencies {
 
     private static final File log = new File("logs/installer.log");
     private static FileWriter logWriter;
-    private static File serverJar = new File("libraries/minecraft_server.1.16.5.jar");
+
+    private static final File libraries_folder = new File(MagmaConstants.INSTALLER_LIBRARIES_FOLDER);
+    private static File serverJar = new File(libraries_folder, "minecraft_server.1.16.5.jar");
 
     private static JsonArray libraries;
 
@@ -73,7 +73,7 @@ public class Dependencies {
     }
 
     private static File downloadCraftLibrary(Library lib) throws Exception {
-        String folderName = "./libraries/" + lib.folderName + "/";
+        String folderName = libraries_folder + lib.folderName + "/";
         String fullPath = folderName + lib.jarName;
 
         File folder = new File(folderName);
