@@ -9,5 +9,5 @@ public class MagmaConstants {
     public static final String FORGE_VERSION = "1.16.5-36.2.35";
     public static final String NMS_PREFIX = "net/minecraft/server/";
 
-    public static final String INSTALLER_LIBRARIES_FOLDER = "libraries/";
+    public static final String INSTALLER_LIBRARIES_FOLDER = "libraries";
 }
