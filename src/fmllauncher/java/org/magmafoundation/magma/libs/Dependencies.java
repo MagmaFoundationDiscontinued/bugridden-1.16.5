@@ -195,28 +195,25 @@ public class Dependencies {
     }
 
     private static Library craftLibrary(String fullName, String repo, String md5, String extension, boolean md5_skip) {
-        String groupId = fullName.split( ":" )[0];
-        groupId = groupId.replaceAll( "\\.", "/" ); // Replaces all '.' with '/'
-        String artifactId = fullName.split( ":" )[1];
-        String version = fullName.split( ":" )[2];
+        //replace all dots with slashes and then split by ':'
+        String[] name = fullName.replace("\\.", "/").split(":");
 
+        String libraryName = name[0];
+        String artifactId = name[1];
+        String version = name[2];
         String ext = extension == null ? "jar" : extension;
-        try {
-            String time = fullName.split( ":" )[3]; // Support for Timed versions
-            if (time != null) {
-                String jarName = artifactId + "-" + version.replace( "SNAPSHOT", "" ) + time + "." + ext;
-                String folderName = groupId + "/" + artifactId + "/" + version;
-                String url = repo + "/" + folderName + "/" + jarName;
-                return new Library( jarName, folderName, url, md5, md5_skip );
-            }
-        } catch (Exception e) {
-        }
 
-        String jarName = artifactId + "-" + version + "." + ext;
-        String folderName = groupId + "/" + artifactId + "/" + version;
-        String url = repo + "/" + folderName + "/" + jarName;
+        String jarName;
 
-        return new Library(jarName, folderName, url, md5, md5_skip);
+        if (name.length == 4)
+            jarName = artifactId + "-" + version.replace("SNAPSHOT", "") + name[3] + "." + ext;
+        else
+            jarName = artifactId + "-" + version + "." + ext;
+
+        String folder = String.format("%s/%s/%s", libraryName, artifactId, version);
+        String url = String.format("%s/%s/%s", repo, folder, jarName);
+
+        return new Library(jarName, folder, url, md5, md5_skip);
     }
 
     private static class Library {
