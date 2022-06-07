@@ -29,6 +29,7 @@ import java.util.Map;
 import org.magmafoundation.magma.betterui.BetterUI;
 import org.magmafoundation.magma.installer.Installer;
 import org.magmafoundation.magma.libs.Dependencies;
+import org.magmafoundation.magma.libs.MagmaInstaller;
 import org.magmafoundation.magma.updater.MagmaUpdater;
 import org.magmafoundation.magma.utils.JarLoader;
 import org.yaml.snakeyaml.Yaml;
@@ -51,8 +52,8 @@ public class MagmaStart {
             System.exit(0);
 
         Dependencies.start();
-        Installer.start();
-        JarLoader.loadJar(Installer.extra);
+        MagmaInstaller.install();
+        JarLoader.loadJar(MagmaInstaller.getExtras());
 
         //The server can be run with Java 16+
         if(Float.parseFloat(System.getProperty("java.class.version")) >= 60.0) {
