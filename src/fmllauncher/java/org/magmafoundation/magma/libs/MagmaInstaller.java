@@ -4,11 +4,19 @@ import me.tongfei.progressbar.ProgressBar;
 import me.tongfei.progressbar.ProgressBarBuilder;
 import me.tongfei.progressbar.ProgressBarStyle;
 import org.magmafoundation.magma.MagmaConstants;
+import org.magmafoundation.magma.utils.JarUtils;
 
 import java.io.*;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.net.URL;
+import java.net.URLClassLoader;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
+import java.util.*;
 import java.util.concurrent.TimeUnit;
+import java.util.jar.Attributes;
+import java.util.jar.JarFile;
 
 public class MagmaInstaller {
 
@@ -16,7 +24,7 @@ public class MagmaInstaller {
             forgeVersion = MagmaConstants.FORGE_VERSION_FULL,
             mcpVersion = "20210115.111550";
 
-    private static final String libPath = MagmaConstants.INSTALLER_LIBRARIES_FOLDER + "/";
+    private static final String libPath = String.format("%s/%s/", JarUtils.getJarDir(), MagmaConstants.INSTALLER_LIBRARIES_FOLDER);
 
     private static final String forge = libPath + "net/minecraftforge/forge/";
     private static final String forgeBase = String.format("%s%s/forge-%s", forge, forgeVersion, forgeVersion);
@@ -37,10 +45,15 @@ public class MagmaInstaller {
     private static final File mcpZip = new File(mcpStart + ".zip");
     private static final File mcpTxt = new File(mcpStart + "-mappings.txt");
 
-    private static FileWriter fileWriter;
-
     private static final PrintStream out = System.out;
     private static final PrintStream log;
+
+    private static final File installerTools = new File(libPath + "net/minecraftforge/installertools/1.1.11/installertools-1.1.11-fatjar.jar");
+    private static final File jarSpliter = new File(libPath + "net/minecraftforge/jarsplitter/1.1.2/jarsplitter-1.1.2-fatjar.jar");
+    private static final File specialSource = new File(libPath + "net/md-5/SpecialSource/1.8.5/SpecialSource-1.8.5-shaded.jar");
+    private static final File binaryPatches = new File(libPath + "net/minecraftforge/binarypatcher/1.0.12/binarypatcher-1.0.12-fatjar.jar");
+
+    private static ClassLoader parentClassLoader;
 
     static {
         try {
@@ -84,7 +97,6 @@ public class MagmaInstaller {
             if (!serverJar.exists())
                 runBinaryPatcher();
             pb.step();
-
         } catch (Exception e) {
             System.err.println("An error occurred while patching the server!");
             e.printStackTrace();
@@ -95,45 +107,57 @@ public class MagmaInstaller {
         TimeUnit.SECONDS.sleep(1);
     }
 
-    private static void runInstallerTools() throws IOException {
+    private static void runInstallerTools() throws Exception {
         System.setOut(log);
         System.out.println("Running installertools...");
-        net.minecraftforge.installertools.ConsoleTool.main(new String[]{
+        boolean success = launchService(installerTools, new String[]{
                 "--task", "MCP_DATA",
                 "--input", mcpZip.getAbsolutePath(),
                 "--output", mcpTxt.getAbsolutePath(),
                 "--key", "mappings"
         });
         System.setOut(out);
+        if (!success) {
+            System.err.println("InstallerTools failed!");
+            System.exit(-1);
+        }
     }
 
-    private static void runJarSplitter() throws IOException {
+    private static void runJarSplitter() throws Exception {
         System.setOut(log);
         System.out.println("Running jarsplitter...");
-        net.minecraftforge.jarsplitter.ConsoleTool.main(new String[]{
+        boolean success = launchService(jarSpliter, new String[]{
                 "--input", libPath + "minecraft_server.1.16.5.jar",
                 "--slim", slim.getAbsolutePath(),
                 "--extra", extra.getAbsolutePath(),
                 "--srg", mcpTxt.getAbsolutePath()
         });
         System.setOut(out);
+        if (!success) {
+            System.err.println("JarSplitter failed!");
+            System.exit(-1);
+        }
     }
 
     private static void runSpecialSource() throws Exception {
         System.setOut(log);
         System.out.println("Running specialsource...");
-        net.md_5.specialsource.SpecialSource.main(new String[]{
+        boolean success = launchService(specialSource, new String[]{
                 "--in-jar", slim.getAbsolutePath(),
                 "--out-jar", srg.getAbsolutePath(),
                 "--srg-in", mcpTxt.getAbsolutePath()
         });
         System.setOut(out);
+        if (!success) {
+            System.err.println("SpecialSource failed!");
+            System.exit(-1);
+        }
     }
 
-    private static void runBinaryPatcher() throws IOException {
+    private static void runBinaryPatcher() throws Exception {
         System.setOut(log);
         System.out.println("Running binarypatcher...");
-        net.minecraftforge.binarypatcher.ConsoleTool.main(new String[]{
+        boolean success = launchService(binaryPatches, new String[]{
                 "--clean",
                 srg.getAbsolutePath(),
                 "--output",
@@ -142,12 +166,56 @@ public class MagmaInstaller {
                 lzma.getAbsolutePath()
         });
         System.setOut(out);
+        if (!success) {
+            System.err.println("BinaryPatcher failed!");
+            System.exit(-1);
+        }
+    }
+
+    private static boolean launchService(File jar, String[] args) throws Exception {
+        JarFile jarFile = new JarFile(jar);
+        String mainClass = jarFile.getManifest().getMainAttributes().getValue(Attributes.Name.MAIN_CLASS);
+        if (mainClass == null || mainClass.isEmpty())
+            throw new RuntimeException("No main class found in " + jar.getAbsolutePath());
+
+        List<URL> classpath = new ArrayList<>();
+        classpath.add(jar.toURI().toURL());
+        jarFile.close();
+
+        ClassLoader loader = new URLClassLoader(classpath.toArray(new URL[classpath.size()]), getParentClassLoader());
+        Thread currentThread = Thread.currentThread();
+        ClassLoader threadClassLoader = currentThread.getContextClassLoader();
+        currentThread.setContextClassLoader(loader);
+
+        try {
+            final Class<?> aClass = Class.forName(mainClass, true, loader);
+            final Method method = aClass.getMethod("main", String[].class);
+            method.invoke(null, (Object) args);
+            return true;
+        } catch (InvocationTargetException e) {
+            final Throwable cause = e.getCause();
+            cause.printStackTrace();
+        } finally {
+            currentThread.setContextClassLoader(threadClassLoader);
+        }
+        return false;
+    }
+
+    private static synchronized ClassLoader getParentClassLoader() {
+        if (parentClassLoader == null) {
+            if (!System.getProperty("java.version").startsWith("1.")) {
+                try {
+                    final Method getPlatform = ClassLoader.class.getDeclaredMethod("getPlatformClassLoader", new Class[0]);
+                    MagmaInstaller.parentClassLoader = (ClassLoader)getPlatform.invoke(null, new Object[0]);
+                } catch (NoSuchMethodException | IllegalAccessException | IllegalArgumentException | InvocationTargetException ex) {
+                    System.err.println("No platform classloader: " + System.getProperty("java.version"));
+                }
+            }
+        }
+        return parentClassLoader;
     }
 
     private static void extractFromMagmaJar(String fileName, File destination) throws IOException {
-        if (destination.exists())
-            destination.delete();
-
         destination.getParentFile().mkdirs();
         destination.createNewFile();
 
