@@ -29,7 +29,7 @@ public class MagmaInstaller {
     private static final String forge = libPath + "net/minecraftforge/forge/";
     private static final String forgeBase = String.format("%s%s/forge-%s", forge, forgeVersion, forgeVersion);
 
-    private static final File
+    public static final File
             universalJar = new File(forgeBase + "-universal.jar"),
             serverJar = new File(forgeBase + "-server.jar");
 
