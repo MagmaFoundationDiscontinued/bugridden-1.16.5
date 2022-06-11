@@ -20,26 +20,21 @@ package org.magmafoundation.magma;
 
 import java.io.*;
 import java.lang.reflect.Array;
+import java.net.URL;
 import java.net.URLClassLoader;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.text.SimpleDateFormat;
 import java.util.Arrays;
-import java.util.Date;
 import java.util.Map;
 
-import jline.internal.Log;
-import org.apache.logging.log4j.LogManager;
 import org.magmafoundation.magma.betterui.BetterUI;
-import org.magmafoundation.magma.downloads.DownloadServerFiles;
-import org.magmafoundation.magma.installer.Installer;
-import org.magmafoundation.magma.downloads.LibraryDownloader;
 import org.magmafoundation.magma.libs.Dependencies;
+import org.magmafoundation.magma.libs.MagmaInstaller;
 import org.magmafoundation.magma.updater.MagmaUpdater;
 import org.magmafoundation.magma.utils.JarLoader;
 import org.yaml.snakeyaml.Yaml;
 
-import static org.magmafoundation.magma.installer.Installer.universalJar;
 import static org.magmafoundation.magma.MagmaConstants.*;
 
 /**
@@ -57,24 +52,25 @@ public class MagmaStart {
             System.exit(0);
 
         Dependencies.start();
-        Installer.start();
-        JarLoader.loadJar(Installer.extra);
+        MagmaInstaller.install();
+        JarLoader.loadJar(MagmaInstaller.getExtras());
 
         //The server can be run with Java 16+
         if(Float.parseFloat(System.getProperty("java.class.version")) >= 60.0) {
-            Class.forName("org.magmafoundation.magma.util.MagmaModuleManager", false, URLClassLoader.newInstance(new java.net.URL[]{universalJar.toURI().toURL()})).getDeclaredConstructor().newInstance();
+            Class.forName("org.magmafoundation.magma.util.MagmaModuleManager", false, URLClassLoader.newInstance(new URL[]{MagmaInstaller.universalJar.toURI().toURL()})).getDeclaredConstructor().newInstance();
         }
 
-        if (Files.exists( Paths.get( "./magma.yml" ) )) {
-            InputStream inputStream = Files.newInputStream( new File( "./magma.yml" ).toPath() );
-            Yaml yaml = new Yaml();
-            Map<String, Object> data = yaml.load( inputStream );
-            Map<String, Object> forge = (Map<String, Object>) data.get( "magma" );
-            MagmaUpdater updater = new MagmaUpdater();
-            if (Arrays.stream( args ).noneMatch( s -> s.equalsIgnoreCase( "-dau" ) )) {
-                System.out.println( "Checking for new version..." );
-                if (updater.versionChecker() && (boolean) forge.get( "auto-update" )) {
-                    updater.downloadJar();
+        Path path = Paths.get("magma.yml");
+        if (Files.exists(path)) {
+            try (InputStream stream = Files.newInputStream(path)) {
+                Yaml yaml = new Yaml();
+                Map<String, Object> data = yaml.load(stream);
+                Map<String, Object> forge = (Map<String, Object>) data.get("magma");
+                MagmaUpdater updater = new MagmaUpdater();
+                if (Arrays.stream(args).noneMatch(s -> s.equalsIgnoreCase("-dau"))) {
+                    System.out.println("Checking for updates...");
+                    if (updater.versionChecker() && forge.get("auto-update").equals(true))
+                        updater.downloadJar();
                 }
             }
         }

@@ -16,16 +16,16 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.channels.Channels;
 import java.nio.channels.ReadableByteChannel;
-import java.text.SimpleDateFormat;
 import java.util.Arrays;
-import java.util.Date;
 import java.util.stream.StreamSupport;
 
 public class Dependencies {
 
     private static final File log = new File("logs/installer.log");
     private static FileWriter logWriter;
-    private static File serverJar = new File("libraries/minecraft_server.1.16.5.jar");
+
+    private static final File libraries_folder = new File(MagmaConstants.INSTALLER_LIBRARIES_FOLDER);
+    private static File serverJar = new File(libraries_folder, "minecraft_server.1.16.5.jar");
 
     private static JsonArray libraries;
 
@@ -73,7 +73,7 @@ public class Dependencies {
     }
 
     private static File downloadCraftLibrary(Library lib) throws Exception {
-        String folderName = "./libraries/" + lib.folderName + "/";
+        String folderName = String.format("%s/%s/", libraries_folder, lib.folderName);
         String fullPath = folderName + lib.jarName;
 
         File folder = new File(folderName);
@@ -83,7 +83,7 @@ public class Dependencies {
             if (lib.md5_skip) {
                 return file;
             }
-            if (MD5Checksum.getMD5Checksum(fullPath).equals( lib.md5sum )) {
+            if (MD5Checksum.getMD5Checksum(fullPath).equals(lib.md5sum)) {
                 return file;
             } else {
                 folder.mkdirs();
@@ -146,9 +146,9 @@ public class Dependencies {
         String expectedMD5Hash = "c10b74188efc4ed6960db49c9ade50ce";
 
         File[] serverLibs = new File[] {
-                downloadDependency("https://repo1.maven.org/maven2/org/jline/jline/3.21.0/jline-3.21.0.jar", "libraries/org/jline/jline/3.21.0/jline-3.21.0.jar", "859778f9cdd3bd42bbaaf0f6f7fe5e6a"),
-                downloadDependency("https://repo1.maven.org/maven2/me/tongfei/progressbar/0.9.2/progressbar-0.9.2.jar", "libraries/me/tongfei/progressbar/0.9.2/progressbar-0.9.2.jar", "5563c8a0525c5a40f340d23ea63be2b5"),
-                downloadDependency("https://repo1.maven.org/maven2/com/google/code/gson/gson/2.8.7/gson-2.8.7.jar", "libraries/com/google/code/gson/gson/2.8.7/gson-2.8.7.jar", "87b5c368aecef232d401f4a159e7b9af")
+                downloadDependency("https://repo1.maven.org/maven2/org/jline/jline/3.21.0/jline-3.21.0.jar", libraries_folder + "/org/jline/jline/3.21.0/jline-3.21.0.jar", "859778f9cdd3bd42bbaaf0f6f7fe5e6a"),
+                downloadDependency("https://repo1.maven.org/maven2/me/tongfei/progressbar/0.9.2/progressbar-0.9.2.jar", libraries_folder + "/me/tongfei/progressbar/0.9.2/progressbar-0.9.2.jar", "5563c8a0525c5a40f340d23ea63be2b5"),
+                downloadDependency("https://repo1.maven.org/maven2/com/google/code/gson/gson/2.8.7/gson-2.8.7.jar", libraries_folder + "/com/google/code/gson/gson/2.8.7/gson-2.8.7.jar", "87b5c368aecef232d401f4a159e7b9af")
         };
 
         Arrays.stream(serverLibs).parallel().forEach(file -> {
@@ -195,28 +195,25 @@ public class Dependencies {
     }
 
     private static Library craftLibrary(String fullName, String repo, String md5, String extension, boolean md5_skip) {
-        String groupId = fullName.split( ":" )[0];
-        groupId = groupId.replaceAll( "\\.", "/" ); // Replaces all '.' with '/'
-        String artifactId = fullName.split( ":" )[1];
-        String version = fullName.split( ":" )[2];
+        //split the full artifact name by ':'
+        String[] name = fullName.split(":");
 
+        String libraryName = name[0].replace(".", "/");
+        String artifactId = name[1];
+        String version = name[2];
         String ext = extension == null ? "jar" : extension;
-        try {
-            String time = fullName.split( ":" )[3]; // Support for Timed versions
-            if (time != null) {
-                String jarName = artifactId + "-" + version.replace( "SNAPSHOT", "" ) + time + "." + ext;
-                String folderName = groupId + "/" + artifactId + "/" + version;
-                String url = repo + "/" + folderName + "/" + jarName;
-                return new Library( jarName, folderName, url, md5, md5_skip );
-            }
-        } catch (Exception e) {
-        }
 
-        String jarName = artifactId + "-" + version + "." + ext;
-        String folderName = groupId + "/" + artifactId + "/" + version;
-        String url = repo + "/" + folderName + "/" + jarName;
+        String jarName;
 
-        return new Library(jarName, folderName, url, md5, md5_skip);
+        if (name.length == 4)
+            jarName = artifactId + "-" + version.replace("SNAPSHOT", "") + name[3] + "." + ext;
+        else
+            jarName = artifactId + "-" + version + "." + ext;
+
+        String folder = String.format("%s/%s/%s", libraryName, artifactId, version);
+        String url = String.format("%s/%s/%s", repo, folder, jarName);
+
+        return new Library(jarName, folder, url, md5, md5_skip);
     }
 
     private static class Library {

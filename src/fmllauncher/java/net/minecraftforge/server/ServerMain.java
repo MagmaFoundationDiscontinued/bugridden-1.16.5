@@ -30,8 +30,6 @@ import java.util.Optional;
 import java.util.jar.JarFile;
 import java.util.jar.Manifest;
 
-import static org.magmafoundation.magma.installer.Installer.universalJar;
-
 public class ServerMain {
 
     public static String[] oldArgs = new String[0];
