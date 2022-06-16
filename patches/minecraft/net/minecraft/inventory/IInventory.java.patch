@@ -1,6 +1,10 @@
 --- a/net/minecraft/inventory/IInventory.java
 +++ b/net/minecraft/inventory/IInventory.java
-@@ -4,6 +_,8 @@
+@@ -1,9 +_,12 @@
+ package net.minecraft.inventory;
+ 
++import java.util.Collections;
+ import java.util.Set;
  import net.minecraft.entity.player.PlayerEntity;
  import net.minecraft.item.Item;
  import net.minecraft.item.ItemStack;
@@ -9,19 +13,25 @@
  
  public interface IInventory extends IClearable {
     int func_70302_i_();
-@@ -59,4 +_,29 @@
+@@ -59,4 +_,35 @@
  
        return false;
     }
 +
 +   // CraftBukkit start
-+   java.util.List<ItemStack> getContents();
++   //Magma start - add a default method for mods that don't override these methods
++   default java.util.List<ItemStack> getContents() {
++      return Collections.emptyList();
++   }
 +
 +   void onOpen(CraftHumanEntity who);
 +
 +   void onClose(CraftHumanEntity who);
 +
-+   java.util.List<org.bukkit.entity.HumanEntity> getViewers();
++   default java.util.List<org.bukkit.entity.HumanEntity> getViewers() {
++        return Collections.emptyList();
++   }
++   //Magma end
 +
 +   org.bukkit.inventory.InventoryHolder getOwner();
 +
