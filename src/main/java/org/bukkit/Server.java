@@ -81,6 +81,11 @@ public interface Server extends PluginMessageRecipient, net.kyori.adventure.audi
      */
     @NotNull
     public String getName();
+    //Magma start - fix an error for old plugins calling getServerName()
+    default String getServerName() {
+        return getName();
+    }
+    //Magma end
 
     /**
      * Gets the version string of this server implementation.
