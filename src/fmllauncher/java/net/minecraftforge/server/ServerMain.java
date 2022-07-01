@@ -14,18 +14,14 @@ import org.yaml.snakeyaml.Yaml;
 
 import java.io.File;
 import java.io.IOException;
-import java.io.InputStream;
-import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.net.MalformedURLException;
 import java.net.URISyntaxException;
 import java.net.URL;
-import java.net.URLClassLoader;
-import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.security.CodeSource;
 import java.security.ProtectionDomain;
 import java.util.Arrays;
-import java.util.Map;
 import java.util.Optional;
 import java.util.jar.JarFile;
 import java.util.jar.Manifest;
@@ -47,6 +43,10 @@ public class ServerMain {
             if (Arrays.stream(args).anyMatch(s -> s.equalsIgnoreCase("-nologo"))) {
                 BetterUI.setEnableBigLogo(false);
                 args = MagmaStart.remove(args, "-nologo");
+            }
+            if (Arrays.stream(args).anyMatch(s -> s.equalsIgnoreCase("-accepteula"))) {
+                BetterUI.forceAcceptEULA(Paths.get("eula.txt"));
+                args = MagmaStart.remove(args, "-accepteula");
             }
             MagmaStart.main(args);
             Class.forName("cpw.mods.modlauncher.Launcher", false, ClassLoader.getSystemClassLoader());

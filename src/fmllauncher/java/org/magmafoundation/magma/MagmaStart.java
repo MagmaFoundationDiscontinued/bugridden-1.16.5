@@ -96,7 +96,7 @@ public class MagmaStart {
         if (array.length > 0) {
             int index = -1;
             for (int i = 0; i < array.length; i++) {
-                if (array[i].equals(element)) {
+                if (array[i].equalsIgnoreCase(element)) {
                     index = i;
                     break;
                 }
