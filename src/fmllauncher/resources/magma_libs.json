@@ -256,7 +256,8 @@
       "name": "de.oceanlabs.mcp:mcp_config:1.16.5-20210115.111550",
       "repo": "https://maven.minecraftforge.net",
       "md5": "05a7228e40be7a7daf6abfd19bdb4f1e",
-      "ext": "zip"
+      "ext": "zip",
+      "md5_skip": true
     },
     {
       "name": "net.md-5:SpecialSource:1.10.0:-shaded",

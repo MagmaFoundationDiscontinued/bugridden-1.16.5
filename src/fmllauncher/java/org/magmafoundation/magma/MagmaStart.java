@@ -28,11 +28,13 @@ import java.nio.file.Paths;
 import java.util.Arrays;
 import java.util.Map;
 
+import org.magmafoundation.magma.LibraryDownloader.LibraryDownloader;
+import org.magmafoundation.magma.LibraryDownloader.lib.Library;
 import org.magmafoundation.magma.betterui.BetterUI;
-import org.magmafoundation.magma.libs.Dependencies;
 import org.magmafoundation.magma.libs.MagmaInstaller;
 import org.magmafoundation.magma.updater.MagmaUpdater;
 import org.magmafoundation.magma.utils.JarLoader;
+import org.magmafoundation.magma.utils.JarUtils;
 import org.yaml.snakeyaml.Yaml;
 
 import static org.magmafoundation.magma.MagmaConstants.*;
@@ -51,7 +53,21 @@ public class MagmaStart {
         if (!BetterUI.checkEula(Paths.get("eula.txt")))
             System.exit(0);
 
-        Dependencies.start();
+        File libraries_folder = new File(String.format("%s/%s/", JarUtils.getJarDir(), MagmaConstants.INSTALLER_LIBRARIES_FOLDER));
+        LibraryDownloader libraryDownloader = new LibraryDownloader(libraries_folder, new InputStreamReader(MagmaStart.class.getResourceAsStream("/magma_libs.json")));
+
+        libraryDownloader.getServerJar(
+                "https://launcher.mojang.com/v1/objects/1b557e7b033b583cd9f66746b7a9ab1ec1673ced/server.jar",
+                "minecraft_server.1.16.5",
+                "c10b74188efc4ed6960db49c9ade50ce"
+        );
+
+        libraryDownloader.start();
+
+        for (Library library : libraryDownloader.getLibraries()) {
+            JarLoader.loadJar(new File(libraries_folder, library.getFullPath()));
+        }
+
         MagmaInstaller.install();
         JarLoader.loadJar(MagmaInstaller.getExtras());
 
