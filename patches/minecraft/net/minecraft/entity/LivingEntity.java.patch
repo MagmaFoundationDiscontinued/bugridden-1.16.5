@@ -582,7 +582,7 @@
              this.func_184590_k(p_70097_2_);
              f1 = p_70097_2_;
              p_70097_2_ = 0.0F;
-@@ -955,22 +_,40 @@
+@@ -955,22 +_,42 @@
  
           this.field_70721_aZ = 1.5F;
           boolean flag1 = true;
@@ -593,23 +593,24 @@
                 return false;
              }
  
--            this.func_70665_d(p_70097_1_, p_70097_2_ - this.field_110153_bc);
 +            // CraftBukkit start
-+            if(!this.damageEntityCB(p_70097_1_, p_70097_2_ - this.field_110153_bc)){
+             this.func_70665_d(p_70097_1_, p_70097_2_ - this.field_110153_bc);
++            if (!actuallyHurt_result)
 +               return false;
-+            }
++            actuallyHurt_result = false;
 +            // CraftBukkit end
              this.field_110153_bc = p_70097_2_;
              flag1 = false;
           } else {
-+            // CraftBukkit start
-+            if(!this.damageEntityCB(p_70097_1_, p_70097_2_)){
-+               return false;
-+            }
-+            // CraftBukkit end
-             this.field_110153_bc = p_70097_2_;
+-            this.field_110153_bc = p_70097_2_;
 -            this.field_70172_ad = 20;
--            this.func_70665_d(p_70097_1_, p_70097_2_);
++            // CraftBukkit start
+             this.func_70665_d(p_70097_1_, p_70097_2_);
++            if (!actuallyHurt_result)
++               return false;
++            actuallyHurt_result = false;
++            // CraftBukkit end
++            this.field_110153_bc = p_70097_2_;
 +            this.field_70172_ad = this.field_70771_an; // CraftBukkit - restore use of maxNoDamageTicks
              this.field_70738_aO = 10;
              this.field_70737_aN = this.field_70738_aO;
@@ -892,11 +893,12 @@
              int i = (this.func_70660_b(Effects.field_76429_m).func_76458_c() + 1) * 5;
              int j = 25 - i;
              float f = p_70672_2_ * (float)j;
-@@ -1446,24 +_,152 @@
+@@ -1446,24 +_,153 @@
        }
     }
  
 +   // Magma - keep old damageEntity for forge
++   boolean actuallyHurt_result = false;
     protected void func_70665_d(DamageSource p_70665_1_, float p_70665_2_) {
 -      if (!this.func_180431_b(p_70665_1_)) {
 -         p_70665_2_ = this.func_70655_b(p_70665_1_, p_70665_2_);
@@ -913,7 +915,7 @@
 -            this.func_70606_j(f1 - f2);
 -            this.func_110142_aN().func_94547_a(p_70665_1_, f1, f2);
 -            this.func_110149_m(this.func_110139_bj() - f2);
-+      damageEntityCB(p_70665_1_, p_70665_2_);
++      actuallyHurt_result = damageEntityCB(p_70665_1_, p_70665_2_);
 +   }
 +
 +   // Magma start - Calculate Buffs for Damage
