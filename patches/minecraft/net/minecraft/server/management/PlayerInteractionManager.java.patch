@@ -1,6 +1,6 @@
 --- a/net/minecraft/server/management/PlayerInteractionManager.java
 +++ b/net/minecraft/server/management/PlayerInteractionManager.java
-@@ -1,19 +_,27 @@
+@@ -1,19 +_,28 @@
  package net.minecraft.server.management;
  
 +import java.util.ArrayList;
@@ -19,6 +19,7 @@
  import net.minecraft.inventory.container.INamedContainerProvider;
  import net.minecraft.item.ItemStack;
  import net.minecraft.item.ItemUseContext;
++import net.minecraft.item.TallBlockItem;
  import net.minecraft.network.play.client.CPlayerDiggingPacket;
 +import net.minecraft.network.play.server.SChangeBlockPacket;
  import net.minecraft.network.play.server.SPlayerDiggingPacket;
@@ -42,15 +43,6 @@
  
  public class PlayerInteractionManager {
     private static final Logger field_225418_c = LogManager.getLogger();
-@@ -55,7 +_,7 @@
-       this.field_73091_c = p_241820_1_;
-       p_241820_1_.func_77147_a(this.field_73090_b.field_71075_bZ);
-       this.field_73090_b.func_71016_p();
--      this.field_73090_b.field_71133_b.func_184103_al().func_148540_a(new SPlayerListItemPacket(SPlayerListItemPacket.Action.UPDATE_GAME_MODE, this.field_73090_b));
-+      this.field_73090_b.field_71133_b.func_184103_al().sendAll(new SPlayerListItemPacket(SPlayerListItemPacket.Action.UPDATE_GAME_MODE, this.field_73090_b), this.field_73090_b); // CraftBukkit
-       this.field_73092_a.func_72854_c();
-    }
- 
 @@ -84,10 +_,10 @@
     }
  
@@ -99,7 +91,7 @@
 -               return;
 -            }
 +               // Update any tile entity data for this block
-+               TileEntity tileentity = field_73092_a.func_175625_s(p_225416_1_);
++               TileEntity tileentity = this.field_73092_a.func_175625_s(p_225416_1_);
 +               if (tileentity != null) {
 +                  this.field_73090_b.field_71135_a.func_147359_a(tileentity.func_189518_D_());
 +               }
@@ -138,7 +130,7 @@
 +               } else if (data.func_177230_c() instanceof TrapDoorBlock) {
 +                  this.field_73090_b.field_71135_a.func_147359_a(new SChangeBlockPacket(this.field_73092_a, p_225416_1_));
 +               }
-+            } else if (!blockstate.func_196958_f()) {
++            } else if (!blockstate.isAir(field_73092_a, p_225416_1_)) {
 +               if (event.getUseBlock() != net.minecraftforge.eventbus.api.Event.Result.DENY)
                 blockstate.func_196942_a(this.field_73092_a, p_225416_1_, this.field_73090_b);
                 f = blockstate.func_185903_a(this.field_73090_b, this.field_73090_b.field_70170_p, p_225416_1_);
@@ -176,15 +168,7 @@
                 this.field_73092_a.func_175715_c(this.field_73090_b.func_145782_y(), this.field_180240_f, -1);
                 this.field_73090_b.field_71135_a.func_147359_a(new SPlayerDiggingPacket(this.field_180240_f, this.field_73092_a.func_180495_p(this.field_180240_f), p_225416_2_, true, "aborted mismatched destroying"));
              }
-@@ -211,45 +_,119 @@
-       if (this.func_180237_b(p_229860_1_)) {
-          this.field_73090_b.field_71135_a.func_147359_a(new SPlayerDiggingPacket(p_229860_1_, this.field_73092_a.func_180495_p(p_229860_1_), p_229860_2_, true, p_229860_3_));
-       } else {
--         this.field_73090_b.field_71135_a.func_147359_a(new SPlayerDiggingPacket(p_229860_1_, this.field_73092_a.func_180495_p(p_229860_1_), p_229860_2_, false, p_229860_3_));
-+         this.field_73090_b.field_71135_a.func_147359_a(new SChangeBlockPacket(this.field_73092_a, p_229860_1_));
-       }
- 
-    }
+@@ -218,38 +_,112 @@
  
     public boolean func_180237_b(BlockPos p_180237_1_) {
        BlockState blockstate = this.field_73092_a.func_180495_p(p_180237_1_);
@@ -316,7 +300,7 @@
           int i = p_187250_3_.func_190916_E();
           int j = p_187250_3_.func_77952_i();
           ActionResult<ItemStack> actionresult = p_187250_3_.func_77957_a(p_187250_2_, p_187250_1_, p_187250_4_);
-@@ -288,10 +_,44 @@
+@@ -288,10 +_,49 @@
        }
     }
  
@@ -354,6 +338,11 @@
 +            p_219441_1_.field_71135_a.func_147359_a(new SChangeBlockPacket(field_73092_a, bottom ? blockpos.func_177984_a() : blockpos.func_177977_b()));
 +         } else if (blockstate.func_177230_c() instanceof CakeBlock) {
 +            p_219441_1_.getBukkitEntity().sendHealthUpdate(); // SPIGOT-1341 - reset health for cake
++         } else if (interactItemStack.func_77973_b() instanceof TallBlockItem) {
++            // send a correcting update to the client, as it already placed the upper half of the bisected item
++            p_219441_1_.field_71135_a.func_147359_a(new SChangeBlockPacket(field_73092_a, blockpos.func_177972_a(p_219441_5_.func_216354_b()).func_177984_a()));
++            // send a correcting update to the client for the block above as well, this because of replaceable blocks (such as grass, sea grass etc)
++            p_219441_1_.field_71135_a.func_147359_a(new SChangeBlockPacket(field_73092_a, blockpos.func_177984_a()));
 +         }
 +         p_219441_1_.getBukkitEntity().updateInventory(); // SPIGOT-2867
 +         enuminteractionresult = (eventCB.useItemInHand() != Event.Result.ALLOW) ? ActionResultType.SUCCESS : ActionResultType.PASS;
