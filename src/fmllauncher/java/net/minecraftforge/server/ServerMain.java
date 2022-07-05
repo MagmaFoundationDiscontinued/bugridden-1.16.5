@@ -48,6 +48,10 @@ public class ServerMain {
                 BetterUI.forceAcceptEULA(Paths.get("eula.txt"));
                 args = MagmaStart.remove(args, "-accepteula");
             }
+            if (Arrays.stream(args).anyMatch(s -> s.equalsIgnoreCase("-dau"))) {
+                MagmaStart.enableUpdate = false;
+                args = MagmaStart.remove(args, "-dau");
+            }
             MagmaStart.main(args);
             Class.forName("cpw.mods.modlauncher.Launcher", false, ClassLoader.getSystemClassLoader());
             Class.forName("net.minecraftforge.forgespi.Environment", false, ClassLoader.getSystemClassLoader());

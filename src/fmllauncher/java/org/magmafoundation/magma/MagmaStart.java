@@ -47,6 +47,8 @@ import static org.magmafoundation.magma.MagmaConstants.*;
  */
 public class MagmaStart {
 
+    public static boolean enableUpdate = true;
+
     public static void main(String[] args) throws Exception {
         BetterUI.printTitle(NAME, BRAND, System.getProperty("java.version") + " (" + System.getProperty("java.vendor") + ")", VERSION, BUKKIT_VERSION, FORGE_VERSION);
 
@@ -83,7 +85,7 @@ public class MagmaStart {
                 Map<String, Object> data = yaml.load(stream);
                 Map<String, Object> forge = (Map<String, Object>) data.get("magma");
                 MagmaUpdater updater = new MagmaUpdater();
-                if (Arrays.stream(args).noneMatch(s -> s.equalsIgnoreCase("-dau"))) {
+                if (enableUpdate) {
                     System.out.println("Checking for updates...");
                     if (updater.versionChecker() && forge.get("auto-update").equals(true))
                         updater.downloadJar();
