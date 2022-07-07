@@ -63,7 +63,7 @@
     public NetworkManager func_147298_b() {
        return this.field_147333_a;
     }
-@@ -87,14 +_,44 @@
+@@ -87,15 +_,46 @@
  
     }
  
@@ -111,8 +111,10 @@
 +         // this.disconnect(itextcomponent);
 +         // CraftBukkit end
        } else {
++         s.resetBukkitEntity();
           this.field_147328_g = ServerLoginNetHandler.State.ACCEPTED;
           if (this.field_147327_f.func_175577_aI() >= 0 && !this.field_147333_a.func_150731_c()) {
+             this.field_147333_a.func_201058_a(new SEnableCompressionPacket(this.field_147327_f.func_175577_aI()), (p_210149_1_) -> {
 @@ -107,9 +_,9 @@
           ServerPlayerEntity serverplayerentity = this.field_147327_f.func_184103_al().func_177451_a(this.field_147337_i.getId());
           if (serverplayerentity != null) {

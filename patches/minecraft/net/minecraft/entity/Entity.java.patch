@@ -16,7 +16,7 @@
  import net.minecraft.entity.player.PlayerEntity;
  import net.minecraft.entity.player.ServerPlayerEntity;
  import net.minecraft.fluid.Fluid;
-@@ -108,17 +_,64 @@
+@@ -108,17 +_,72 @@
  import net.minecraftforge.api.distmarker.OnlyIn;
  import org.apache.logging.log4j.LogManager;
  import org.apache.logging.log4j.Logger;
@@ -64,6 +64,14 @@
 +      }
 +      return bukkitEntity;
 +   }
++
++   //Magma start - make it possible to reset the entity
++   public void resetBukkitEntity() {
++      this.bukkitEntity = null;
++      getBukkitEntity();
++   }
++   //Magma end
++
 +   @Override
 +   public CommandSender getBukkitSender(CommandSource wrapper) {
 +      return getBukkitEntity();
