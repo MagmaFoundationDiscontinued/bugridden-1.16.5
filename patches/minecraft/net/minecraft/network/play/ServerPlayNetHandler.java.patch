@@ -9,7 +9,7 @@
  import it.unimi.dsi.fastutil.ints.Int2ShortMap;
  import it.unimi.dsi.fastutil.ints.Int2ShortOpenHashMap;
  import java.util.Collections;
-@@ -14,14 +_,14 @@
+@@ -14,6 +_,8 @@
  import java.util.Optional;
  import java.util.Set;
  import java.util.concurrent.CompletableFuture;
@@ -17,8 +17,8 @@
 +import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
  import java.util.function.BiFunction;
  import java.util.function.Consumer;
--import java.util.stream.Collectors;
- import java.util.stream.Stream;
+ import java.util.stream.Collectors;
+@@ -21,7 +_,6 @@
  import javax.annotation.Nullable;
  import net.minecraft.advancements.Advancement;
  import net.minecraft.advancements.CriteriaTriggers;
@@ -1749,46 +1749,45 @@
        int i = this.field_147369_b.field_71070_bA.field_75152_c;
        if (i == p_147339_1_.func_149532_c() && this.field_147372_n.getOrDefault(i, (short)(p_147339_1_.func_149533_d() + 1)) == p_147339_1_.func_149533_d() && !this.field_147369_b.field_71070_bA.func_75129_b(this.field_147369_b) && !this.field_147369_b.func_175149_v()) {
           this.field_147369_b.field_71070_bA.func_75128_a(this.field_147369_b, true);
-@@ -1347,16 +_,11 @@
+@@ -1346,6 +_,7 @@
+ 
     }
  
++   //Magma start - change method to updateSignText to avoid mixin inject error
     public void func_147343_a(CUpdateSignPacket p_147343_1_) {
--      List<String> list = Stream.of(p_147343_1_.func_187017_b()).map(TextFormatting::func_110646_a).collect(Collectors.toList());
--      this.func_244537_a(list, (p_244547_2_) -> {
--         this.func_244542_a(p_147343_1_, p_244547_2_);
--      });
--   }
--
--   private void func_244542_a(CUpdateSignPacket p_244542_1_, List<String> p_244542_2_) {
-+      PacketThreadUtil.func_218796_a(p_147343_1_, this, this.field_147369_b.func_71121_q());
+       List<String> list = Stream.of(p_147343_1_.func_187017_b()).map(TextFormatting::func_110646_a).collect(Collectors.toList());
+       this.func_244537_a(list, (p_244547_2_) -> {
+@@ -1354,12 +_,15 @@
+    }
+ 
+    private void func_244542_a(CUpdateSignPacket p_244542_1_, List<String> p_244542_2_) {
++      PacketThreadUtil.func_218796_a(p_244542_1_, this, this.field_147369_b.func_71121_q());
 +      if (this.field_147369_b.func_70610_aX()) return; // CraftBukkit
        this.field_147369_b.func_143004_u();
        ServerWorld serverworld = this.field_147369_b.func_71121_q();
--      BlockPos blockpos = p_244542_1_.func_179722_a();
-+      BlockPos blockpos = p_147343_1_.func_179722_a();
+       BlockPos blockpos = p_244542_1_.func_179722_a();
        if (serverworld.func_175667_e(blockpos)) {
           BlockState blockstate = serverworld.func_180495_p(blockpos);
           TileEntity tileentity = serverworld.func_175625_s(blockpos);
-@@ -1366,13 +_,30 @@
- 
++
+          if (!(tileentity instanceof SignTileEntity)) {
+             return;
+          }
+@@ -1367,20 +_,36 @@
           SignTileEntity signtileentity = (SignTileEntity)tileentity;
           if (!signtileentity.func_145914_a() || signtileentity.func_145911_b() != this.field_147369_b) {
--            field_147370_c.warn("Player {} just tried to change non-editable sign", (Object)this.field_147369_b.func_200200_C_().getString());
-+            field_147370_c.warn("Player {} just tried to change non-editable sign", (Object)this.field_147369_b.func_195047_I_());
+             field_147370_c.warn("Player {} just tried to change non-editable sign", (Object)this.field_147369_b.func_200200_C_().getString());
 +            this.func_147359_a(tileentity.func_189518_D_()); // CraftBukkit
              return;
           }
- 
--         for(int i = 0; i < p_244542_2_.size(); ++i) {
--            signtileentity.func_212365_a(i, new StringTextComponent(p_244542_2_.get(i)));
--         }
-+         String[] astring = p_147343_1_.func_187017_b();
 +
 +         // CraftBukkit start // Paper start - Adventure
 +         List<net.kyori.adventure.text.Component> lines = new java.util.ArrayList<>();
-+
-+         for(int i = 0; i < astring.length; ++i) {
-+            lines.add(net.kyori.adventure.text.Component.text(astring[i]));
+ 
+          for(int i = 0; i < p_244542_2_.size(); ++i) {
+-            signtileentity.func_212365_a(i, new StringTextComponent(p_244542_2_.get(i)));
+-         }
++            lines.add(net.kyori.adventure.text.Component.text(p_244542_2_.get(i)));
 +         }
 +
 +         SignChangeEvent event = new SignChangeEvent(org.bukkit.craftbukkit.v1_16_R3.block.CraftBlock.at(serverworld, blockpos), this.getPlayer(), lines);
@@ -1804,8 +1803,10 @@
  
           signtileentity.func_70296_d();
           serverworld.func_184138_a(blockpos, blockstate, blockstate, 3);
-@@ -1381,6 +_,7 @@
+       }
+-
     }
++   //Magma end
  
     public void func_147353_a(CKeepAlivePacket p_147353_1_) {
 +      PacketThreadUtil.func_218796_a(p_147353_1_, this, this.field_147369_b.func_71121_q()); // CraftBukkit
