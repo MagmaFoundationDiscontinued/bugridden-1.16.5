@@ -52,6 +52,9 @@ public class ServerMain {
                 MagmaStart.enableUpdate = false;
                 args = MagmaStart.remove(args, "-dau");
             }
+            if (Arrays.stream(args).anyMatch(s -> s.equalsIgnoreCase("-nojline"))) {
+                args = MagmaStart.remove(args, "-nojline"); //For some reason when passing -nojline to the console the whole thing crashes, remove this
+            }
             MagmaStart.main(args);
             Class.forName("cpw.mods.modlauncher.Launcher", false, ClassLoader.getSystemClassLoader());
             Class.forName("net.minecraftforge.forgespi.Environment", false, ClassLoader.getSystemClassLoader());
