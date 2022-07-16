@@ -281,7 +281,7 @@
        if (this.func_230269_aK_()) {
           this.func_233569_aL_();
        }
-@@ -449,13 +_,57 @@
+@@ -449,13 +_,61 @@
  
     protected void func_70044_A() {
        if (!this.func_230279_az_()) {
@@ -303,7 +303,11 @@
 +            }
 +         } else {
 +            // This will be called every single tick the entity is in lava, so don't throw an event
-+            this.func_70015_d(15);
++            //Magma start - fix mixin inject error correctly
++            this.bukkitFireEvent(false);
++            this.setFire(15);
++            this.bukkitFireEvent(true);
++            //Magma end
 +         }
 +         // CraftBukkit end - we also don't throw an event unless the object in lava is living, to save on some event calls
           this.func_70097_a(DamageSource.field_76371_c, 4.0F);
