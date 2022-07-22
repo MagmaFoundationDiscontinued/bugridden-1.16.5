@@ -450,7 +450,7 @@
              });
              if (this.field_184627_bm.func_190926_b()) {
                 if (hand == Hand.MAIN_HAND) {
-@@ -845,12 +_,19 @@
+@@ -845,12 +_,20 @@
        }
     }
  
@@ -458,6 +458,7 @@
     protected void func_70665_d(DamageSource p_70665_1_, float p_70665_2_) {
 +      if (true) {
 +         this.damageEntityCB(p_70665_1_, p_70665_2_);
++         return;
 +      }
        if (!this.func_180431_b(p_70665_1_)) {
 +         p_70665_2_ = net.minecraftforge.common.ForgeHooks.onLivingHurt(this, p_70665_1_, p_70665_2_);
