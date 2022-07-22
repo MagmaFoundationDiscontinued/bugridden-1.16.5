@@ -1,6 +1,11 @@
 --- a/net/minecraft/item/SignItem.java
 +++ b/net/minecraft/item/SignItem.java
-@@ -9,6 +_,9 @@
+@@ -5,10 +_,14 @@
+ import net.minecraft.block.BlockState;
+ import net.minecraft.entity.player.PlayerEntity;
+ import net.minecraft.tileentity.SignTileEntity;
++import net.minecraft.util.ActionResultType;
+ import net.minecraft.util.math.BlockPos;
  import net.minecraft.world.World;
  
  public class SignItem extends WallOrFloorItem {
@@ -10,7 +15,7 @@
     public SignItem(Item.Properties p_i50038_1_, Block p_i50038_2_, Block p_i50038_3_) {
        super(p_i50038_2_, p_i50038_3_, p_i50038_1_);
     }
-@@ -16,7 +_,10 @@
+@@ -16,9 +_,19 @@
     protected boolean func_195943_a(BlockPos p_195943_1_, World p_195943_2_, @Nullable PlayerEntity p_195943_3_, ItemStack p_195943_4_, BlockState p_195943_5_) {
        boolean flag = super.func_195943_a(p_195943_1_, p_195943_2_, p_195943_3_, p_195943_4_, p_195943_5_);
        if (!p_195943_2_.field_72995_K && !flag && p_195943_3_ != null) {
@@ -22,3 +27,12 @@
        }
  
        return flag;
+    }
++
++   //Magma start - fix signs not opening editor
++   public ActionResultType onItemUseFirst(ItemStack stack, ItemUseContext context) {
++      return stack.func_196084_a(context); //Redirect to ItemStack.useOn
++   }
++   //Magma end
++
+ }

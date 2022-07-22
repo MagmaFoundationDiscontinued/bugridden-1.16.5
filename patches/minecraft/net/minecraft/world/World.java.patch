@@ -199,7 +199,7 @@
        if (func_189509_E(p_241211_1_)) {
           return false;
        } else if (!this.field_72995_K && this.func_234925_Z_()) {
-@@ -180,17 +_,74 @@
+@@ -180,17 +_,73 @@
        } else {
           Chunk chunk = this.func_175726_f(p_241211_1_);
           Block block = p_241211_2_.func_177230_c();
@@ -260,8 +260,7 @@
 +
 +   // CraftBukkit start - Split off from above in order to directly send client and physic updates
 +   public void notifyAndUpdatePhysics(BlockPos blockposition, Chunk chunk, BlockState oldBlock, BlockState newBlock, BlockState actualBlock, int i, int recursionLeft) {
-+      markAndNotifyBlock(blockposition, chunk, oldBlock, newBlock, i, recursionLeft);
-+
++      //markAndNotifyBlock(blockposition, chunk, oldBlock, newBlock, i, recursionLeft); //Magma - removed
 +   }
 +   // CraftBukkit end
 +
