@@ -18,6 +18,8 @@
 
 package org.magmafoundation.magma;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.magmafoundation.magma.patcher.PatcherManager;
 
 import static org.magmafoundation.magma.MagmaConstants.*;
@@ -29,6 +31,8 @@ import static org.magmafoundation.magma.MagmaConstants.*;
  * @since 28/06/2020 - 12:32 am
  */
 public class Magma {
+
+    public static Logger LOGGER = LogManager.getLogger(Magma.class);
     private static Magma INSTANCE = new Magma();
     private PatcherManager patcherManager;
 

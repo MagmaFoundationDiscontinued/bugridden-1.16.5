@@ -8,6 +8,7 @@ package net.minecraftforge.fml.server;
 import static net.minecraftforge.fml.Logging.CORE;
 
 import java.nio.file.Path;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Objects;
@@ -17,6 +18,7 @@ import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 import net.minecraft.resources.IPackNameDecorator;
+import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.storage.FolderName;
 import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.fml.LogicalSidedProvider;
@@ -28,6 +30,7 @@ import net.minecraftforge.fml.network.FMLNetworkConstants;
 import net.minecraftforge.fml.network.FMLStatusPing;
 import net.minecraftforge.fml.network.NetworkHooks;
 import net.minecraftforge.fml.network.NetworkRegistry;
+import net.minecraftforge.server.permission.PermissionAPI;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.Marker;
@@ -55,6 +58,9 @@ import net.minecraftforge.fml.packs.ModFileResourcePack;
 import net.minecraftforge.fml.packs.ResourcePackLoader;
 import net.minecraftforge.forgespi.language.IModInfo;
 import net.minecraftforge.registries.GameData;
+import org.magmafoundation.magma.Magma;
+import org.magmafoundation.magma.configuration.MagmaConfig;
+import org.magmafoundation.magma.permission.MagmaPermissionHandler;
 
 public class ServerLifecycleHooks
 {
@@ -84,6 +90,10 @@ public class ServerLifecycleHooks
     public static boolean handleServerStarting(final MinecraftServer server)
     {
         DistExecutor.runWhenOn(Dist.DEDICATED_SERVER, ()->()->LanguageHook.loadLanguagesOnServer(server));
+        if (MagmaConfig.instance.forgeBukkitPermissionHandlerEnable.getValues()) {
+            PermissionAPI.setPermissionHandler(MagmaPermissionHandler.INSTANCE);
+            Magma.LOGGER.info("Forwarding forge permission[{}] to bukkit", new ResourceLocation(Magma.getName().toLowerCase(Locale.ROOT), "permission"));
+        }
         return !MinecraftForge.EVENT_BUS.post(new FMLServerStartingEvent(server));
     }
 
