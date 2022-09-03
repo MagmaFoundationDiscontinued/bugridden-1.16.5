@@ -7,29 +7,37 @@
  import com.google.common.collect.Maps;
  import com.mojang.brigadier.CommandDispatcher;
  import com.mojang.brigadier.ParseResults;
-@@ -11,6 +_,10 @@
+@@ -9,10 +_,12 @@
+ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+ import com.mojang.brigadier.builder.RequiredArgumentBuilder;
  import com.mojang.brigadier.exceptions.CommandSyntaxException;
++import com.mojang.brigadier.suggestion.SuggestionProvider;
  import com.mojang.brigadier.tree.CommandNode;
  import com.mojang.brigadier.tree.RootCommandNode;
+-import java.util.Map;
+-import java.util.Set;
 +
 +import java.lang.reflect.Field;
-+import java.util.Collection;
-+import java.util.LinkedHashSet;
- import java.util.Map;
- import java.util.Set;
++import java.util.*;
  import java.util.function.Predicate;
-@@ -102,12 +_,17 @@
+ import java.util.stream.Collectors;
+ import javax.annotation.Nullable;
+@@ -100,14 +_,21 @@
+ import net.minecraft.util.text.TranslationTextComponent;
+ import net.minecraft.util.text.event.ClickEvent;
  import net.minecraft.util.text.event.HoverEvent;
++import net.minecraftforge.event.CommandEvent;
++import net.minecraftforge.server.command.CommandHelper;
  import org.apache.logging.log4j.LogManager;
  import org.apache.logging.log4j.Logger;
 +import org.bukkit.Bukkit;
 +import org.bukkit.event.player.PlayerCommandSendEvent;
 +import org.bukkit.event.server.ServerCommandEvent;
-+import org.magmafoundation.magma.craftbukkit.commnd.CraftBukkitCommandHelper;
  
  public class Commands {
     private static final Logger field_197061_a = LogManager.getLogger();
     private final CommandDispatcher<CommandSource> field_197062_b = new CommandDispatcher<>();
++   private final CommandDispatcher<CommandSource> forgeDispatcher = new CommandDispatcher<>();
  
     public Commands(Commands.EnvironmentType p_i232148_1_) {
 +      this(); // CraftBukkit
@@ -40,7 +48,7 @@
        if (p_i232148_1_.field_237219_d_) {
           PublishCommand.func_198581_a(this.field_197062_b);
        }
-+      net.minecraftforge.event.ForgeEventFactory.onCommandRegister(this.field_197062_b, p_i232148_1_);
++      net.minecraftforge.event.ForgeEventFactory.onCommandRegister(this.forgeDispatcher, p_i232148_1_);
  
        this.field_197062_b.findAmbiguities((p_201302_1_, p_201302_2_, p_201302_3_, p_201302_4_) -> {
 -         field_197061_a.warn("Ambiguity between arguments {} and {} with inputs: {}", this.field_197062_b.getPath(p_201302_2_), this.field_197062_b.getPath(p_201302_3_), p_201302_4_);
@@ -97,20 +105,14 @@
        StringReader stringreader = new StringReader(p_197059_2_);
        if (stringreader.canRead() && stringreader.peek() == '/') {
           stringreader.skip();
-@@ -205,7 +_,15 @@
+@@ -205,7 +_,9 @@
  
        try {
           try {
 -            return this.field_197062_b.execute(stringreader, p_197059_1_);
-+            ParseResults<CommandSource> parse = this.field_197062_b.parse(stringreader, p_197059_1_);
-+            net.minecraftforge.event.CommandEvent event = new net.minecraftforge.event.CommandEvent(parse);
-+            if (net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(event)) {
-+               if (event.getException() != null) {
-+                  com.google.common.base.Throwables.throwIfUnchecked(event.getException());
-+               }
++            if (!parseCommand(stringreader, p_197059_1_).isPresent())
 +               return 1;
-+            }
-+            return this.field_197062_b.execute(event.getParseResults());
++            return this.getCurrentDispatcher().execute(parseCommand(stringreader, p_197059_1_).get().getParseResults());
           } catch (CommandException commandexception) {
              p_197059_1_.func_197021_a(commandexception.func_197003_a());
              return 0;
@@ -123,50 +125,83 @@
                 });
                 if (j > 10) {
                    iformattabletextcomponent1.func_240702_b_("...");
-@@ -254,19 +_,49 @@
+@@ -254,19 +_,78 @@
           return 0;
        } finally {
           p_197059_1_.func_197028_i().func_213185_aS().func_76319_b();
+-      }
+-   }
+-
 +         labell = null;
-       }
++      }
++   }
++
++   private Optional<CommandEvent> parseCommand(StringReader stringreader, CommandSource stack) {
++      ParseResults<CommandSource> parse = this.getCurrentDispatcher().parse(stringreader, stack);
++      net.minecraftforge.event.CommandEvent event = new net.minecraftforge.event.CommandEvent(parse);
++      if (net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(event)) {
++         if (event.getException() != null) {
++            com.google.common.base.Throwables.throwIfUnchecked(event.getException());
++         }
++         return Optional.empty();
++      }
++      return Optional.of(event);
 +   }
 +
 +   public int handleCommand(CommandSource source, String command, String l) {
 +      labell = l;
 +      return func_197059_a(source, command);
-    }
- 
++   }
++
++   //Magma start - rewrite to add forge dispatcher support
     public void func_197051_a(ServerPlayerEntity p_197051_1_) {
 -      Map<CommandNode<CommandSource>, CommandNode<ISuggestionProvider>> map = Maps.newHashMap();
 +      if ( org.spigotmc.SpigotConfig.tabComplete < 0 ) return; // Spigot
 +      // CraftBukkit start
 +      // Register Vanilla commands into builtRoot as before
 +      Map<CommandNode<CommandSource>, CommandNode<ISuggestionProvider>> map = Maps.newIdentityHashMap(); // Use identity to prevent aliasing issues
-+      RootCommandNode vanillaRoot = new RootCommandNode();
-+      RootCommandNode<CommandSource> vanilla = p_197051_1_.field_71133_b.vanillaCommandDispatcher.func_197054_a().getRoot();
-+      map.put(vanilla, vanillaRoot);
-+      this.func_197052_a(vanilla, vanillaRoot, p_197051_1_.func_195051_bN(), (Map) map);
++
++      RootCommandNode<ISuggestionProvider> vanillaRoot = new RootCommandNode<>();
++      Commands vanillaCommands = p_197051_1_.field_71133_b.vanillaCommandDispatcher;
++      map.put(vanillaCommands.func_197054_a().getRoot(), vanillaRoot);
++
++      // FORGE: Use our own command node merging method to handle redirect nodes properly, see issue #7551
++      CommandHelper.mergeCommandNode(vanillaCommands.func_197054_a().getRoot(), vanillaRoot, map, p_197051_1_.func_195051_bN(), ctx -> 0, suggest -> SuggestionProviders.func_197496_b((SuggestionProvider<ISuggestionProvider>) (SuggestionProvider<?>) suggest));
++
 +      // Now build the global commands in a second pass
        RootCommandNode<ISuggestionProvider> rootcommandnode = new RootCommandNode<>();
        map.put(this.field_197062_b.getRoot(), rootcommandnode);
-       this.func_197052_a(this.field_197062_b.getRoot(), rootcommandnode, p_197051_1_.func_195051_bN(), map);
+-      this.func_197052_a(this.field_197062_b.getRoot(), rootcommandnode, p_197051_1_.func_195051_bN(), map);
 +
-+      Collection<String> bukkit = new LinkedHashSet<>();
-+      for (CommandNode node : rootcommandnode.getChildren()) {
-+         bukkit.add(node.getName());
++      CommandHelper.mergeCommandNode(this.field_197062_b.getRoot(), rootcommandnode, map, p_197051_1_.func_195051_bN(), ctx -> 0, suggest -> SuggestionProviders.func_197496_b((SuggestionProvider<ISuggestionProvider>) (SuggestionProvider<?>) suggest));
++
++      LinkedHashSet<String> set = new LinkedHashSet<>();
++      for (CommandNode<ISuggestionProvider> child : rootcommandnode.getChildren()) {
++         set.add(child.getName());
 +      }
-+      PlayerCommandSendEvent event = new PlayerCommandSendEvent(p_197051_1_.getBukkitEntity(), new LinkedHashSet<>(bukkit));
++
++      PlayerCommandSendEvent event = new PlayerCommandSendEvent(p_197051_1_.getBukkitEntity(), new LinkedHashSet<>(set));
 +      event.getPlayer().getServer().getPluginManager().callEvent(event);
++
 +      // Remove labels that were removed during the event
-+      for (String orig : bukkit) {
++      for (String orig : set) {
 +         if (!event.getCommands().contains(orig)) {
-+            CraftBukkitCommandHelper.removeCommand(rootcommandnode, orig);
++            rootcommandnode.removeCommand(orig);
 +         }
 +      }
-+      // CraftBukkit end
++
++      //Now add the forge commands
++      RootCommandNode<ISuggestionProvider> forgeRoot = new RootCommandNode<>();
++      map.put(this.forgeDispatcher.getRoot(), forgeRoot);
++
++      CommandHelper.mergeCommandNode(this.forgeDispatcher.getRoot(), forgeRoot, map, p_197051_1_.func_195051_bN(), ctx -> 0, suggest -> SuggestionProviders.func_197496_b((SuggestionProvider<ISuggestionProvider>) (SuggestionProvider<?>) suggest));
++
++      //Add all the forge commands to the root node
++      forgeRoot.getChildren().forEach(rootcommandnode::addChild);
 +
        p_197051_1_.field_71135_a.func_147359_a(new SCommandListPacket(rootcommandnode));
     }
++   //Magma end
  
     private void func_197052_a(CommandNode<CommandSource> p_197052_1_, CommandNode<ISuggestionProvider> p_197052_2_, CommandSource p_197052_3_, Map<CommandNode<CommandSource>, CommandNode<ISuggestionProvider>> p_197052_4_) {
        for(CommandNode<CommandSource> commandnode : p_197052_1_.getChildren()) {
@@ -174,3 +209,32 @@
           if (commandnode.canUse(p_197052_3_)) {
              ArgumentBuilder<ISuggestionProvider, ?> argumentbuilder = (ArgumentBuilder) commandnode.createBuilder();
              argumentbuilder.requires((p_197060_0_) -> {
+@@ -323,6 +_,10 @@
+       return this.field_197062_b;
+    }
+ 
++   public CommandDispatcher<CommandSource> getForgeDispatcher() {
++      return forgeDispatcher;
++   }
++
+    @Nullable
+    public static <S> CommandSyntaxException func_227481_a_(ParseResults<S> p_227481_0_) {
+       if (!p_227481_0_.getReader().canRead()) {
+@@ -347,6 +_,17 @@
+          throw new IllegalStateException("Unregistered argument types");
+       }
+    }
++
++   //Magma start - add forge dispatcher
++   private boolean forge = false;
++   public void setForge(boolean b) {
++      this.forge = b;
++   }
++
++   private CommandDispatcher<CommandSource> getCurrentDispatcher() {
++      return forge ? getForgeDispatcher() : func_197054_a();
++   }
++   //Magma end
+ 
+    public static enum EnvironmentType {
+       ALL(true, true),

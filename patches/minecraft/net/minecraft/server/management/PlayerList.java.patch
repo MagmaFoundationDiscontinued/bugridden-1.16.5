@@ -1,6 +1,6 @@
 --- a/net/minecraft/server/management/PlayerList.java
 +++ b/net/minecraft/server/management/PlayerList.java
-@@ -1,20 +_,47 @@
+@@ -1,20 +_,48 @@
  package net.minecraft.server.management;
  
 -import com.google.common.collect.Lists;
@@ -49,6 +49,7 @@
 +import org.bukkit.event.player.PlayerQuitEvent;
 +import org.bukkit.event.player.PlayerRespawnEvent;
 +import org.magmafoundation.magma.forge.ForgeInject;
++import org.magmafoundation.magma.permission.MagmaPermissionHandler;
 +import org.spigotmc.event.player.PlayerSpawnLocationEvent;
 +
  import net.minecraft.advancements.PlayerAdvancements;
@@ -117,7 +118,7 @@
     private boolean field_72409_l;
     private final DynamicRegistries.Impl field_232639_s_;
     protected final int field_72405_c;
-@@ -110,8 +_,25 @@
+@@ -110,8 +_,26 @@
     private GameType field_72410_m;
     private boolean field_72407_n;
     private int field_72408_o;
@@ -135,6 +136,7 @@
 +         p_i231425_1_.server = cserver;
 +         p_i231425_1_.console = ColouredConsoleSender.getInstance();
 +         p_i231425_1_.reader.addCompleter(new ConsoleCommandCompleter(p_i231425_1_.server));
++         MagmaPermissionHandler.INSTANCE.initialize(); //Magma
 +      }else{
 +         cserver.playerList = (DedicatedPlayerList) this;
 +      }

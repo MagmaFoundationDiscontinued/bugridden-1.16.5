@@ -37,7 +37,7 @@
     public boolean func_197034_c(int p_197034_1_) {
 +      // CraftBukkit start
 +      CommandNode currentCommand = this.currentCommand;
-+      if (currentCommand != null) {
++      if (currentCommand != null && !currentCommand.isForgeCommand()) {
 +         return hasPermission(p_197034_1_, org.bukkit.craftbukkit.v1_16_R3.command.VanillaCommandWrapper.getPermission(currentCommand));
 +      }
 +      // CraftBukkit end
