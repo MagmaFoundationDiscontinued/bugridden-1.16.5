@@ -16,7 +16,7 @@
  import net.minecraft.entity.player.PlayerEntity;
  import net.minecraft.entity.player.ServerPlayerEntity;
  import net.minecraft.fluid.Fluid;
-@@ -108,17 +_,72 @@
+@@ -108,17 +_,85 @@
  import net.minecraftforge.api.distmarker.OnlyIn;
  import org.apache.logging.log4j.LogManager;
  import org.apache.logging.log4j.Logger;
@@ -31,6 +31,7 @@
 +import org.bukkit.craftbukkit.v1_16_R3.CraftWorld;
 +import org.bukkit.craftbukkit.v1_16_R3.SpigotTimings;
 +import org.bukkit.craftbukkit.v1_16_R3.entity.CraftEntity;
++import org.bukkit.craftbukkit.v1_16_R3.entity.CraftHumanEntity;
 +import org.bukkit.craftbukkit.v1_16_R3.entity.CraftPlayer;
 +import org.bukkit.craftbukkit.v1_16_R3.event.CraftEventFactory;
 +import org.bukkit.craftbukkit.v1_16_R3.event.CraftPortalEvent;
@@ -67,8 +68,20 @@
 +
 +   //Magma start - make it possible to reset the entity
 +   public void resetBukkitEntity() {
++      CraftEntity temp = getBukkitEntity();
++
 +      this.bukkitEntity = null;
 +      getBukkitEntity();
++
++      if (bukkitEntity instanceof CraftPlayer)
++         ((CraftPlayer) bukkitEntity).setFirstPlayed(((CraftPlayer) temp).getFirstPlayed());
++
++      if (bukkitEntity instanceof CraftHumanEntity) //Keep perms on reset
++         ((CraftHumanEntity) bukkitEntity).setPerm(((CraftHumanEntity) temp).getPerm());
++   }
++
++   public void setBukkitEntity(CraftEntity bukkitEntity) {
++      this.bukkitEntity = bukkitEntity;
 +   }
 +   //Magma end
 +

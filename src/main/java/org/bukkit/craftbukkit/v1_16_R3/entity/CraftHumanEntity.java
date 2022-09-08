@@ -588,7 +588,7 @@ public class CraftHumanEntity extends CraftLivingEntity implements HumanEntity {
         return getHandle().drop(dropAll);
     }
 
-    // Magma start
+    //Magma start - permissions
     public PermissibleBase getPerm() {
         return perm;
     }
@@ -596,5 +596,9 @@ public class CraftHumanEntity extends CraftLivingEntity implements HumanEntity {
     public void setPerm(PermissibleBase perm) {
         this.perm = perm;
     }
-    // Magma end
+
+    public boolean isPermissibleInjected() {
+        return !perm.getClass().getSimpleName().equals("PermissibleBase");
+    }
+    //Magma end
 }
