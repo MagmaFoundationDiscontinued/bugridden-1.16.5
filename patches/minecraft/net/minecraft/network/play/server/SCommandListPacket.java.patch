@@ -1,0 +1,67 @@
+--- a/net/minecraft/network/play/server/SCommandListPacket.java
++++ b/net/minecraft/network/play/server/SCommandListPacket.java
+@@ -10,6 +_,7 @@
+ import com.mojang.brigadier.tree.CommandNode;
+ import com.mojang.brigadier.tree.LiteralCommandNode;
+ import com.mojang.brigadier.tree.RootCommandNode;
++import io.netty.buffer.Unpooled;
+ import it.unimi.dsi.fastutil.objects.Object2IntMap;
+ import it.unimi.dsi.fastutil.objects.Object2IntMaps;
+ import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
+@@ -24,6 +_,8 @@
+ import net.minecraft.command.arguments.SuggestionProviders;
+ import net.minecraft.network.IPacket;
+ import net.minecraft.network.PacketBuffer;
++import net.minecraft.util.ResourceLocation;
++import org.spigotmc.SpigotConfig;
+ 
+ public class SCommandListPacket implements IPacket<IClientPlayNetHandler> {
+    private RootCommandNode<ISuggestionProvider> field_197697_a;
+@@ -170,7 +_,23 @@
+       if (p_197696_1_ instanceof ArgumentCommandNode) {
+          ArgumentCommandNode<ISuggestionProvider, ?> argumentcommandnode = (ArgumentCommandNode)p_197696_1_;
+          p_197696_0_.func_180714_a(argumentcommandnode.getName());
+-         ArgumentTypes.func_197484_a(p_197696_0_, argumentcommandnode.getType());
++         //Magma start
++         if(SpigotConfig.bungee){
++            ArgumentTypes.Entry entry = ArgumentTypes.field_197489_b.get(argumentcommandnode.getType().getClass());
++            if (entry == null) {
++               p_197696_0_.func_192572_a(new ResourceLocation(""));
++               return;
++            }
++            if (entry.field_197481_c.func_110624_b().equals("minecraft") || entry.field_197481_c.func_110624_b().equals("brigadier")) {
++               p_197696_0_.func_192572_a(entry.field_197481_c);
++               entry.field_197480_b.func_197072_a(argumentcommandnode.getType(), p_197696_0_);
++            } else {
++               serializeWrappedArgumentType(p_197696_0_, argumentcommandnode.getType(), entry);
++            }
++         } else {
++            ArgumentTypes.func_197484_a(p_197696_0_, argumentcommandnode.getType());
++         }
++         //Magma end
+          if (argumentcommandnode.getCustomSuggestions() != null) {
+             p_197696_0_.func_192572_a(SuggestionProviders.func_197497_a(argumentcommandnode.getCustomSuggestions()));
+          }
+@@ -179,6 +_,22 @@
+       }
+ 
+    }
++
++
++   //Magma start
++   private static final ResourceLocation MOD_ARGUMENT_INDICATOR  = new ResourceLocation("crossstitch", "mod_argument");
++
++   private static void serializeWrappedArgumentType(PacketBuffer packetByteBuf, ArgumentType argumentType, ArgumentTypes.Entry entry) {
++      packetByteBuf.func_192572_a(MOD_ARGUMENT_INDICATOR);
++      packetByteBuf.func_192572_a(entry.field_197481_c);
++
++      PacketBuffer extraData = new PacketBuffer(Unpooled.buffer());
++      entry.field_197480_b.func_197072_a(argumentType, extraData);
++
++      packetByteBuf.func_150787_b(extraData.readableBytes());
++      packetByteBuf.writeBytes(extraData);
++   }
++   //Magma end
+ 
+    public void func_148833_a(IClientPlayNetHandler p_148833_1_) {
+       p_148833_1_.func_195511_a(this);
