@@ -1,11 +1,30 @@
 --- a/net/minecraft/command/arguments/ArgumentTypes.java
 +++ b/net/minecraft/command/arguments/ArgumentTypes.java
-@@ -220,4 +_,8 @@
-          this.field_197481_c = p_i48088_3_;
+@@ -25,7 +_,7 @@
+ 
+ public class ArgumentTypes {
+    private static final Logger field_197488_a = LogManager.getLogger();
+-   private static final Map<Class<?>, ArgumentTypes.Entry<?>> field_197489_b = Maps.newHashMap();
++   public static final Map<Class<?>, ArgumentTypes.Entry<?>> field_197489_b = Maps.newHashMap();
+    private static final Map<ResourceLocation, ArgumentTypes.Entry<?>> field_197490_c = Maps.newHashMap();
+ 
+    public static <T extends ArgumentType<?>> void func_218136_a(String p_218136_0_, Class<T> p_218136_1_, IArgumentSerializer<T> p_218136_2_) {
+@@ -209,7 +_,7 @@
        }
     }
+ 
+-   static class Entry<T extends ArgumentType<?>> {
++   public static class Entry<T extends ArgumentType<?>> {
+       public final Class<T> field_197479_a;
+       public final IArgumentSerializer<T> field_197480_b;
+       public final ResourceLocation field_197481_c;
+@@ -219,5 +_,9 @@
+          this.field_197480_b = p_i48088_2_;
+          this.field_197481_c = p_i48088_3_;
+       }
++   }
 +   @javax.annotation.Nullable public static ResourceLocation getId(ArgumentType<?> type) {
 +      Entry<?> entry = func_201040_a(type);
 +      return entry == null ? null : entry.field_197481_c;
-+   }
+    }
  }
