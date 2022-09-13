@@ -563,7 +563,7 @@
        return explosion;
     }
  
-+   @OnlyIn(Dist.CLIENT)
++   //Magma - remove client dist check
     public String func_72827_u() {
        return this.func_72863_F().func_73148_d();
     }
