@@ -675,26 +675,9 @@
        if (this.func_70608_bn()) {
           this.func_71121_q().func_72863_F().func_217216_a(this, new SAnimateHandPacket(this, 2));
        }
-@@ -862,9 +_,12 @@
-       this.field_71135_a.func_147359_a(new SOpenSignMenuPacket(p_175141_1_.func_174877_v()));
-    }
+@@ -876,6 +_,23 @@
  
--   public void func_71117_bO() {
-+   // CraftBukkit start
-+   public int nextContainerCounter() {
-       this.field_71139_cq = this.field_71139_cq % 100 + 1;
-+      return field_71139_cq;
-    }
-+   // CraftBukkit end
- 
-    public OptionalInt func_213829_a(@Nullable INamedContainerProvider p_213829_1_) {
-       if (p_213829_1_ == null) {
-@@ -874,8 +_,25 @@
-             this.func_71053_j();
-          }
- 
--         this.func_71117_bO();
-+         this.nextContainerCounter();
+          this.func_71117_bO();
           Container container = p_213829_1_.createMenu(this.field_71139_cq, this.field_71071_by, this);
 +         // CraftBukkit start - Inventory open hook
 +         if (container != null) {
@@ -735,8 +718,12 @@
     }
  
     public void func_184826_a(AbstractHorseEntity p_184826_1_, IInventory p_184826_2_) {
+-      if (this.field_71070_bA != this.field_71069_bz) {
+-         this.func_71053_j();
+-      }
+-
 +      // CraftBukkit start - Inventory open hook
-+      this.nextContainerCounter();
+       this.func_71117_bO();
 +      Container container = new HorseInventoryContainer(this.field_71139_cq, this.field_71071_by, p_184826_2_, p_184826_1_);
 +      container.setTitle(p_184826_1_.func_145748_c_());
 +      container = CraftEventFactory.callInventoryOpenEvent(this, container);
@@ -746,11 +733,10 @@
 +      }
 +      // CraftBukkit end
 +
-       if (this.field_71070_bA != this.field_71069_bz) {
-          this.func_71053_j();
-       }
- 
--      this.func_71117_bO();
++      if (this.field_71070_bA != this.field_71069_bz) {
++         this.func_71053_j();
++      }
++
 +      // this.getNextWindowId(); // CraftBukkit - Moved up
        this.field_71135_a.func_147359_a(new SOpenHorseWindowPacket(this.field_71139_cq, p_184826_2_.func_70302_i_(), p_184826_1_.func_145782_y()));
 -      this.field_71070_bA = new HorseInventoryContainer(this.field_71139_cq, this.field_71071_by, p_184826_2_, p_184826_1_);
