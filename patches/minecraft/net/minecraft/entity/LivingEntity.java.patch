@@ -486,14 +486,23 @@
        if (effectinstance != null) {
           this.func_70688_c(effectinstance);
           return true;
-@@ -894,19 +_,56 @@
+@@ -894,19 +_,65 @@
  
     }
  
 +   // CraftBukkit start - Delegate so we can handle providing a reason for health being regained
-    public void func_70691_i(float p_70691_1_) {
-+      heal(p_70691_1_, EntityRegainHealthEvent.RegainReason.CUSTOM);
++   //Magma start - fix mixin inject
++   EntityRegainHealthEvent.RegainReason regainReason = EntityRegainHealthEvent.RegainReason.CUSTOM;
++
++   public void prepareHeal(EntityRegainHealthEvent.RegainReason regainReason) {
++      this.regainReason = regainReason;
 +   }
++
+    public void func_70691_i(float p_70691_1_) {
++      heal(p_70691_1_, regainReason);
++      regainReason = EntityRegainHealthEvent.RegainReason.CUSTOM;
++   }
++   //Magma end
 +
 +   public void heal(float healAmount, EntityRegainHealthEvent.RegainReason regainReason) {
 +      healAmount = net.minecraftforge.event.ForgeEventFactory.onLivingHeal(this, healAmount);
