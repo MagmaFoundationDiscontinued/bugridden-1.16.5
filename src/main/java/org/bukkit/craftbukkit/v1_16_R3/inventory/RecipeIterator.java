@@ -1,8 +1,9 @@
 package org.bukkit.craftbukkit.v1_16_R3.inventory;
 
 import java.util.Iterator;
-import java.util.Map;
 import java.util.Map.Entry;
+
+import it.unimi.dsi.fastutil.objects.Object2ObjectLinkedOpenHashMap;
 import net.minecraft.item.crafting.IRecipe;
 import net.minecraft.item.crafting.IRecipeType;
 import net.minecraft.server.MinecraftServer;
@@ -10,7 +11,7 @@ import net.minecraft.util.ResourceLocation;
 import org.bukkit.inventory.Recipe;
 
 public class RecipeIterator implements Iterator<Recipe> {
-    private final Iterator<Entry<IRecipeType<?>, Map<ResourceLocation, IRecipe<?>>>> recipes;
+    private final Iterator<Entry<IRecipeType<?>, Object2ObjectLinkedOpenHashMap<ResourceLocation, IRecipe<?>>>> recipes; //Magma
     private Iterator<IRecipe<?>> current;
 
     public RecipeIterator() {
@@ -28,7 +29,8 @@ public class RecipeIterator implements Iterator<Recipe> {
             current = recipes.next().getValue().values().iterator();
         }
 
-        return current.next().toBukkitRecipe();
+        Recipe next = current.next().toBukkitRecipe();
+        return next == null ? next() : next; //Magma - skip recipes that have a null bukkit recipe
     }
 
     @Override
