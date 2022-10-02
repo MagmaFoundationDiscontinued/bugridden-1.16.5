@@ -1181,7 +1181,7 @@ public final class CraftServer implements Server {
         Preconditions.checkArgument(recipeKey != null, "recipeKey == null");
 
         ResourceLocation mcKey = CraftNamespacedKey.toMinecraft(recipeKey);
-        return getServer().getRecipeManager().removeRecipe(mcKey);
+        return console.getRecipeManager().removeRecipe(mcKey);
     }
 
     @Override

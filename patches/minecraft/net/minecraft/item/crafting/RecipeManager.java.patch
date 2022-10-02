@@ -1,36 +1,37 @@
 --- a/net/minecraft/item/crafting/RecipeManager.java
 +++ b/net/minecraft/item/crafting/RecipeManager.java
-@@ -9,6 +_,7 @@
+@@ -9,13 +_,9 @@
  import com.google.gson.JsonObject;
  import com.google.gson.JsonParseException;
  import com.google.gson.JsonSyntaxException;
+-import java.util.Collection;
+-import java.util.Collections;
+-import java.util.Comparator;
+-import java.util.List;
+-import java.util.Map;
+-import java.util.Objects;
+-import java.util.Optional;
 +import it.unimi.dsi.fastutil.objects.Object2ObjectLinkedOpenHashMap;
- import java.util.Collection;
- import java.util.Collections;
- import java.util.Comparator;
-@@ -38,7 +_,8 @@
++
++import java.util.*;
+ import java.util.Map.Entry;
+ import java.util.stream.Collectors;
+ import java.util.stream.Stream;
+@@ -38,7 +_,7 @@
  public class RecipeManager extends JsonReloadListener {
     private static final Gson field_223401_a = (new GsonBuilder()).setPrettyPrinting().disableHtmlEscaping().create();
     private static final Logger field_199521_c = LogManager.getLogger();
 -   private Map<IRecipeType<?>, Map<ResourceLocation, IRecipe<?>>> field_199522_d = ImmutableMap.of();
-+   public Map<IRecipeType<?>, Object2ObjectLinkedOpenHashMap<ResourceLocation, IRecipe<?>>> field_199522_d = ImmutableMap.of(); // CraftBukkit
-+   private Map<ResourceLocation, IRecipe<?>> byName = ImmutableMap.of();
++   public Map<IRecipeType<?>, Map<ResourceLocation, IRecipe<?>>> field_199522_d = ImmutableMap.of(); // private->public CraftBukkit
     private boolean field_199523_e;
  
     public RecipeManager() {
-@@ -47,31 +_,65 @@
+@@ -47,13 +_,22 @@
  
     protected void func_212853_a_(Map<ResourceLocation, JsonElement> p_212853_1_, IResourceManager p_212853_2_, IProfiler p_212853_3_) {
        this.field_199523_e = false;
 -      Map<IRecipeType<?>, Builder<ResourceLocation, IRecipe<?>>> map = Maps.newHashMap();
-+      Builder<ResourceLocation, IRecipe<?>> builder = ImmutableMap.builder(); //Magma
-+
-+      // CraftBukkit start - SPIGOT-5667 make sure all types are populated and mutable
-+      Map<IRecipeType<?>, Object2ObjectLinkedOpenHashMap<ResourceLocation, IRecipe<?>>> map1 = Maps.newHashMap();
-+      for (IRecipeType<?> recipeType : Registry.field_218367_H) {
-+         map1.put(recipeType, new Object2ObjectLinkedOpenHashMap<>());
-+      }
-+      // CraftBukkit end
++      Map<IRecipeType<?>, ImmutableMap.Builder<ResourceLocation, IRecipe<?>>> map = Maps.newHashMap();
  
        for(Entry<ResourceLocation, JsonElement> entry : p_212853_1_.entrySet()) {
           ResourceLocation resourcelocation = entry.getKey();
@@ -42,44 +43,37 @@
 +               continue;
 +            }
              IRecipe<?> irecipe = func_215377_a(resourcelocation, JSONUtils.func_151210_l(entry.getValue(), "top element"));
--            map.computeIfAbsent(irecipe.func_222127_g(), (p_223391_0_) -> {
--               return ImmutableMap.builder();
 +            if (irecipe == null) {
 +               field_199521_c.info("Skipping loading recipe {} as it's serializer returned null", resourcelocation);
 +               continue;
 +            }
-+            map1.computeIfAbsent(irecipe.func_222127_g(), (p_223391_0_) -> {
-+               return new Object2ObjectLinkedOpenHashMap<>();
+             map.computeIfAbsent(irecipe.func_222127_g(), (p_223391_0_) -> {
+                return ImmutableMap.builder();
              }).put(resourcelocation, irecipe);
-+            builder.put(resourcelocation, irecipe); //Magma
-          } catch (IllegalArgumentException | JsonParseException jsonparseexception) {
-             field_199521_c.error("Parsing error loading recipe {}", resourcelocation, jsonparseexception);
-          }
-       }
+@@ -68,10 +_,34 @@
+       field_199521_c.info("Loaded {} recipes", (int)map.size());
+    }
  
--      this.field_199522_d = map.entrySet().stream().collect(ImmutableMap.toImmutableMap(Entry::getKey, (p_223400_0_) -> {
--         return p_223400_0_.getValue().build();
-+      this.field_199522_d = (Map) map1.entrySet().stream().collect(ImmutableMap.toImmutableMap(Entry::getKey, (entry1) -> {
-+         return (entry1.getValue()); // CraftBukkit
-       }));
--      field_199521_c.info("Loaded {} recipes", (int)map.size());
--   }
-+      this.byName = builder.build(); //Magma
-+      field_199521_c.info("Loaded {} recipes", (int)map1.size());
-+   }
++   // CraftBukkit start
++   public void addRecipe(final IRecipe<?> irecipe) {
++      org.spigotmc.AsyncCatcher.catchOp("Recipe Add"); // Spigot
 +
-+   // CraftBukkit start - Magma Start
-+   public void addRecipe(IRecipe<?> irecipe) {
-+      Object2ObjectLinkedOpenHashMap<ResourceLocation, IRecipe<?>> map = this.field_199522_d.get(irecipe.func_222127_g()); // CraftBukkit
++      //Magma start - an attempt at fixing recipes
++      Map<IRecipeType<?>, Map<ResourceLocation, IRecipe<?>>> deepCopy = Maps.newHashMap(this.field_199522_d); //Make an editable copy of all recipes
++      Map<ResourceLocation, IRecipe<?>> recipeMap = Maps.newHashMap(deepCopy.get(irecipe.func_222127_g())); //Get the recipe map for the recipe type
 +
-+      if (map.containsKey(irecipe.func_199560_c())) {
++      if (recipeMap.containsKey(irecipe.func_199560_c()))
 +         throw new IllegalStateException("Duplicate recipe ignored with ID " + irecipe.func_199560_c());
-+      } else {
-+         map.putAndMoveToFirst(irecipe.func_199560_c(), irecipe); // CraftBukkit - SPIGOT-4638: last recipe gets priority
++      else {
++         recipeMap.put(irecipe.func_199560_c(), irecipe); //Add the recipe to the recipe map
++         deepCopy.replace(irecipe.func_222127_g(), ImmutableMap.copyOf(recipeMap)); //Make maps immutable again!
 +      }
++
++      this.field_199522_d = ImmutableMap.copyOf(deepCopy); //Make maps immutable again!
++      //Magma end
 +   }
-+   // CraftBukkit end - Magma End
- 
++   // CraftBukkit end
++
     public <C extends IInventory, T extends IRecipe<C>> Optional<T> func_215371_a(IRecipeType<T> p_215371_1_, C p_215371_2_, World p_215371_3_) {
 -      return this.func_215366_a(p_215371_1_).values().stream().flatMap((p_215372_3_) -> {
 +      // CraftBukkit start
@@ -92,71 +86,25 @@
     }
  
     public <C extends IInventory, T extends IRecipe<C>> List<T> func_241447_a_(IRecipeType<T> p_241447_1_) {
-@@ -89,7 +_,7 @@
-    }
- 
-    private <C extends IInventory, T extends IRecipe<C>> Map<ResourceLocation, IRecipe<C>> func_215366_a(IRecipeType<T> p_215366_1_) {
--      return (Map)this.field_199522_d.getOrDefault(p_215366_1_, Collections.emptyMap());
-+      return (Map)this.field_199522_d.getOrDefault(p_215366_1_, new Object2ObjectLinkedOpenHashMap<>());
-    }
- 
-    public <C extends IInventory, T extends IRecipe<C>> NonNullList<ItemStack> func_215369_c(IRecipeType<T> p_215369_1_, C p_215369_2_, World p_215369_3_) {
-@@ -108,9 +_,7 @@
-    }
- 
-    public Optional<? extends IRecipe<?>> func_215367_a(ResourceLocation p_215367_1_) {
--      return this.field_199522_d.values().stream().map((p_215368_1_) -> {
--         return p_215368_1_.get(p_215367_1_);
--      }).filter(Objects::nonNull).findFirst();
-+      return Optional.ofNullable(this.byName.get(p_215367_1_));
-    }
- 
-    public Collection<IRecipe<?>> func_199510_b() {
-@@ -132,19 +_,40 @@
-       }).func_199425_a_(p_215377_0_, p_215377_1_);
-    }
- 
--   @OnlyIn(Dist.CLIENT)
-    public void func_223389_a(Iterable<IRecipe<?>> p_223389_1_) {
-       this.field_199523_e = false;
--      Map<IRecipeType<?>, Map<ResourceLocation, IRecipe<?>>> map = Maps.newHashMap();
--      p_223389_1_.forEach((p_223392_1_) -> {
--         Map<ResourceLocation, IRecipe<?>> map1 = map.computeIfAbsent(p_223392_1_.func_222127_g(), (p_223390_0_) -> {
--            return Maps.newHashMap();
-+      Map<IRecipeType<?>, Object2ObjectLinkedOpenHashMap<ResourceLocation, IRecipe<?>>> map = Maps.newHashMap();
-+      Builder<ResourceLocation, IRecipe<?>> builder = ImmutableMap.builder();
-+      p_223389_1_.forEach((p_199908_) -> {
-+         Object2ObjectLinkedOpenHashMap<ResourceLocation, IRecipe<?>> map1 = map.computeIfAbsent(p_199908_.func_222127_g(), (p_199912_) -> {
-+            return new Object2ObjectLinkedOpenHashMap<>();
-          });
--         IRecipe<?> irecipe = map1.put(p_223392_1_.func_199560_c(), p_223392_1_);
--         if (irecipe != null) {
--            throw new IllegalStateException("Duplicate recipe ignored with ID " + p_223392_1_.func_199560_c());
-+         ResourceLocation resourcelocation = p_199908_.func_199560_c();
-+         IRecipe<?> recipe = map1.put(resourcelocation, p_199908_);
-+         builder.put(resourcelocation, p_199908_);
-+         if (recipe != null) {
-+            throw new IllegalStateException("Duplicate recipe ignored with ID " + resourcelocation);
-          }
+@@ -147,4 +_,23 @@
        });
        this.field_199522_d = ImmutableMap.copyOf(map);
--   }
-+      this.byName = builder.build();
-+   }
+    }
 +
 +   // CraftBukkit start
-+   public boolean removeRecipe(ResourceLocation mcKey) {
-+      for (Map<ResourceLocation, IRecipe<?>> recipes : field_199522_d.values()) {
-+         recipes.remove(mcKey);
++   public boolean removeRecipe(ResourceLocation key) {
++      for (Map<ResourceLocation, IRecipe<?>> recipes : this.field_199522_d.values()) {
++         if (recipes.remove(key) != null)
++            return true;
 +      }
-+      return byName.remove(mcKey) != null;
++
++      return false;
 +   }
 +
 +   public void clearRecipes() {
 +      this.field_199522_d = Maps.newHashMap();
-+
 +      for (IRecipeType<?> recipeType : Registry.field_218367_H) {
-+         this.field_199522_d.put(recipeType, new Object2ObjectLinkedOpenHashMap<>());
++         this.field_199522_d.put(recipeType, Collections.emptyMap());
 +      }
 +   }
 +   // CraftBukkit end
