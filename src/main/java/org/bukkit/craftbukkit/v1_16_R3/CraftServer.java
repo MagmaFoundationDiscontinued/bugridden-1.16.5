@@ -1181,7 +1181,13 @@ public final class CraftServer implements Server {
         Preconditions.checkArgument(recipeKey != null, "recipeKey == null");
 
         ResourceLocation mcKey = CraftNamespacedKey.toMinecraft(recipeKey);
-        return getServer().getRecipeManager().removeRecipe(mcKey);
+        for (Map<ResourceLocation, IRecipe<?>> recipes : getServer().getRecipeManager().recipes.values()) { // TODO: 18/08/2020 Magma Change to Object2ObjectLinkedOpenHashMap
+            if (recipes.remove(mcKey) != null) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     @Override
