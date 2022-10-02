@@ -28,7 +28,8 @@ public class RecipeIterator implements Iterator<Recipe> {
             current = recipes.next().getValue().values().iterator();
         }
 
-        return current.next().toBukkitRecipe();
+        Recipe next = current.next().toBukkitRecipe();
+        return next == null ? next() : next; //Magma - skip recipes that have a null bukkit recipe
     }
 
     @Override
