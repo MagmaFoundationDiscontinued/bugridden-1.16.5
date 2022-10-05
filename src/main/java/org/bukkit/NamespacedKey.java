@@ -4,6 +4,9 @@ import com.google.common.base.Preconditions;
 import java.util.Locale;
 import java.util.UUID;
 import java.util.regex.Pattern;
+
+import net.minecraft.util.ResourceLocation;
+import org.bukkit.craftbukkit.v1_16_R3.util.CraftNamespacedKey;
 import org.bukkit.plugin.Plugin;
 import org.jetbrains.annotations.NotNull;
 
@@ -35,6 +38,24 @@ public final class NamespacedKey implements net.kyori.adventure.key.Key { // Pap
     //
     private final String namespace;
     private final String key;
+
+    //Magma start - redirect some functions
+    public static NamespacedKey fromStringOrNull(String string) {
+        return CraftNamespacedKey.fromStringOrNull(string);
+    }
+
+    public static NamespacedKey fromString(String string) {
+        return CraftNamespacedKey.fromString(string);
+    }
+
+    public static NamespacedKey fromMinecraft(ResourceLocation minecraft) {
+        return CraftNamespacedKey.fromMinecraft(minecraft);
+    }
+
+    public static ResourceLocation toMinecraft(NamespacedKey key) {
+        return CraftNamespacedKey.toMinecraft(key);
+    }
+    //Magma end
 
     /**
      * Create a key in a specific namespace.
