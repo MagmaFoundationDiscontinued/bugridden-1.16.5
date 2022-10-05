@@ -91,12 +91,12 @@
 +      }
 +   }
 +
-+   public final ITextComponent getTitle() {
++   public ITextComponent getTitle() { //Magma - make not final
 +      Preconditions.checkState(this.title != null, (Object) "Title not set");
 +      return this.title;
 +   }
 +
-+   public final void setTitle(final ITextComponent title) {
++   public void setTitle(final ITextComponent title) { //Magma - make not final
 +      Preconditions.checkState(this.title == null, (Object) "Title already set");
 +      this.title = title;
 +   }
