@@ -56,32 +56,34 @@
     public void func_213323_x_() {
        double d0 = this.func_226277_ct_();
        double d1 = this.func_226278_cu_();
-@@ -131,14 +_,20 @@
-    }
+@@ -132,15 +_,20 @@
  
     public void func_184201_a(EquipmentSlotType p_184201_1_, ItemStack p_184201_2_) {
--      switch(p_184201_1_.func_188453_a()) {
-+      // CraftBukkit start
-+      this.setItemStackToSlot(p_184201_1_, p_184201_2_, false);
-+   }
-+
-+   public void setItemStackToSlot(EquipmentSlotType slotIn, ItemStack stack, boolean silent ) {
-+      // CraftBukkit end
-+      switch(slotIn.func_188453_a()) {
-       case HAND:
+       switch(p_184201_1_.func_188453_a()) {
+-      case HAND:
 -         this.func_184606_a_(p_184201_2_);
 -         this.field_184799_bw.set(p_184201_1_.func_188454_b(), p_184201_2_);
-+         this.playEquipSound(stack, silent); // CraftBukkit
-+         this.field_184799_bw.set(slotIn.func_188454_b(), stack);
-          break;
-       case ARMOR:
+-         break;
+-      case ARMOR:
 -         this.func_184606_a_(p_184201_2_);
 -         this.field_184800_bx.set(p_184201_1_.func_188454_b(), p_184201_2_);
-+         this.playEquipSound(stack, silent); // CraftBukkit
-+         this.field_184800_bx.set(slotIn.func_188454_b(), stack);
++         case HAND:
++            this.func_184606_a_(p_184201_2_);
++            this.field_184799_bw.set(p_184201_1_.func_188454_b(), p_184201_2_);
++            break;
++         case ARMOR:
++            this.func_184606_a_(p_184201_2_);
++            this.field_184800_bx.set(p_184201_1_.func_188454_b(), p_184201_2_);
        }
++   }
  
++   public void setItemStackToSlot(EquipmentSlotType slotIn, ItemStack stack, boolean silent ) {
++      this.silenceEquipSound(silent);
++      this.func_184201_a(slotIn, stack);
++      this.silenceEquipSound(false); //reset just to be sure
     }
+ 
+    public boolean func_174820_d(int p_174820_1_, ItemStack p_174820_2_) {
 @@ -371,6 +_,22 @@
        if (!itemstack.func_190926_b() && (this.field_175442_bg & 1 << p_226529_2_.func_188452_c() + 8) != 0) {
           return false;

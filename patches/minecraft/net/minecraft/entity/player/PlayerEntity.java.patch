@@ -871,37 +871,19 @@
        this.field_71068_ca += p_82242_1_;
        if (this.field_71068_ca < 0) {
           this.field_71068_ca = 0;
-@@ -1623,15 +_,21 @@
-    }
- 
-    public void func_184201_a(EquipmentSlotType p_184201_1_, ItemStack p_184201_2_) {
--      if (p_184201_1_ == EquipmentSlotType.MAINHAND) {
--         this.func_184606_a_(p_184201_2_);
--         this.field_71071_by.field_70462_a.set(this.field_71071_by.field_70461_c, p_184201_2_);
--      } else if (p_184201_1_ == EquipmentSlotType.OFFHAND) {
--         this.func_184606_a_(p_184201_2_);
--         this.field_71071_by.field_184439_c.set(0, p_184201_2_);
--      } else if (p_184201_1_.func_188453_a() == EquipmentSlotType.Group.ARMOR) {
--         this.func_184606_a_(p_184201_2_);
--         this.field_71071_by.field_70460_b.set(p_184201_1_.func_188454_b(), p_184201_2_);
-+      // CraftBukkit start
-+      this.setItemStackToSlot(p_184201_1_, p_184201_2_, false);
-+   }
-+
-+   public void setItemStackToSlot(EquipmentSlotType slotIn, ItemStack stack, boolean silent) {
-+      // CraftBukkit end
-+      if (slotIn == EquipmentSlotType.MAINHAND) {
-+         this.playEquipSound(stack, silent); // CraftBukkit
-+         this.field_71071_by.field_70462_a.set(this.field_71071_by.field_70461_c, stack);
-+      } else if (slotIn == EquipmentSlotType.OFFHAND) {
-+         this.playEquipSound(stack, silent); // CraftBukkit
-+         this.field_71071_by.field_184439_c.set(0, stack);
-+      } else if (slotIn.func_188453_a() == EquipmentSlotType.Group.ARMOR) {
-+         this.playEquipSound(stack, silent); // CraftBukkit
-+         this.field_71071_by.field_70460_b.set(slotIn.func_188454_b(), stack);
+@@ -1633,7 +_,12 @@
+          this.func_184606_a_(p_184201_2_);
+          this.field_71071_by.field_70460_b.set(p_184201_1_.func_188454_b(), p_184201_2_);
        }
++   }
  
++   public void setItemStackToSlot(EquipmentSlotType slotIn, ItemStack stack, boolean silent) {
++      this.silenceEquipSound(silent);
++      this.func_184201_a(slotIn, stack);
++      this.silenceEquipSound(false); //reset just to be sure
     }
+ 
+    public boolean func_191521_c(ItemStack p_191521_1_) {
 @@ -1685,10 +_,9 @@
              }
  
