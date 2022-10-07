@@ -228,24 +228,32 @@
  
           for(int i = 0; i < 20; ++i) {
              double d0 = this.field_70146_Z.nextGaussian() * 0.02D;
-@@ -563,9 +_,15 @@
+@@ -562,8 +_,14 @@
+       this.field_70708_bq = p_213332_1_;
     }
  
-    protected void func_184606_a_(ItemStack p_184606_1_) {
--      if (!p_184606_1_.func_190926_b()) {
-+      // CraftBukkit start
-+      this.playEquipSound(p_184606_1_, false);
++   //Magma start - add function for silencing equip sound
++   private boolean silentEquipSound = false;
++   protected void silenceEquipSound(boolean silent) {
++      silentEquipSound = silent;
 +   }
 +
-+   protected void playEquipSound(ItemStack stack, boolean silent) {
-+      if (!stack.func_190926_b() && !silent) {
-+         // CraftBukkit end
+    protected void func_184606_a_(ItemStack p_184606_1_) {
+-      if (!p_184606_1_.func_190926_b()) {
++      if (!p_184606_1_.func_190926_b() && !silentEquipSound) { //Magma
           SoundEvent soundevent = SoundEvents.field_187719_p;
--         Item item = p_184606_1_.func_77973_b();
-+         Item item = stack.func_77973_b();
+          Item item = p_184606_1_.func_77973_b();
           if (item instanceof ArmorItem) {
-             soundevent = ((ArmorItem)item).func_200880_d().func_200899_b();
-          } else if (item == Items.field_185160_cR) {
+@@ -574,7 +_,9 @@
+ 
+          this.func_184185_a(soundevent, 1.0F, 1.0F);
+       }
++      silentEquipSound = false; //Magma - reset
+    }
++   //Magma end
+ 
+    public void func_213281_b(CompoundNBT p_213281_1_) {
+       p_213281_1_.func_74776_a("Health", this.func_110143_aJ());
 @@ -623,6 +_,17 @@
           }
        }
