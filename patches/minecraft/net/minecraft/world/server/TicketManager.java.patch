@@ -46,48 +46,56 @@
           return true;
        } else {
           if (!this.field_219387_o.isEmpty()) {
-@@ -134,7 +_,7 @@
+@@ -134,7 +_,35 @@
        }
     }
  
--   private void func_219347_a(long p_219347_1_, Ticket<?> p_219347_3_) {
 +   private void register(long p_219347_1_, Ticket<?> p_219347_3_) {
-       SortedArraySet<Ticket<?>> sortedarrayset = this.func_229848_e_(p_219347_1_);
-       int i = func_229844_a_(sortedarrayset);
-       Ticket<?> ticket = sortedarrayset.func_226175_a_(p_219347_3_);
-@@ -143,9 +_,28 @@
-          this.field_219378_f.func_215491_b(p_219347_1_, p_219347_3_.func_219477_b(), true);
-       }
- 
--   }
--
--   private void func_219349_b(long p_219349_1_, Ticket<?> p_219349_3_) {
++      SortedArraySet<Ticket<?>> sortedarrayset = this.func_229848_e_(p_219347_1_);
++      int i = func_229844_a_(sortedarrayset);
++      Ticket<?> ticket = sortedarrayset.func_226175_a_(p_219347_3_);
++      ticket.func_229861_a_(this.field_219389_q);
++      if (p_219347_3_.func_219477_b() < i) {
++         this.field_219378_f.func_215491_b(p_219347_1_, p_219347_3_.func_219477_b(), true);
++      }
++
 +      if (p_219347_3_.isForceTicks()) {
 +          SortedArraySet<Ticket<?>> tickets = forcedTickets.computeIfAbsent(p_219347_1_, e -> SortedArraySet.func_226172_a_(4));
 +          tickets.func_226175_a_(ticket);
 +      }
 +   }
 +
++   //Magma start - fix issue with weirding gadget
 +   /**
 +    * Magma - Copy of {@link #register(long, Ticket)} with boolean check
 +    */
-+   private boolean addTicket(long chunkPosIn, Ticket<?> ticketIn) { // CraftBukkit - void -> boolean
-+      SortedArraySet<Ticket<?>> sortedarrayset = this.func_229848_e_(chunkPosIn);
-+      int i = func_229844_a_(sortedarrayset);
-+      Ticket<?> ticket = sortedarrayset.func_226175_a_(ticketIn);
-+      ticket.func_229861_a_(this.field_219389_q);
-+      if (ticketIn.func_219477_b() < i) {
-+         this.field_219378_f.func_215491_b(chunkPosIn, ticketIn.func_219477_b(), true);
-+      }
-+
-+      return ticketIn == ticket; // CraftBukkit
++   private boolean addTicketB(long chunkPosIn, Ticket<?> ticketIn) { // CraftBukkit - void -> boolean //Magma - move to new function
++      func_219347_a(chunkPosIn, ticketIn);
++      Ticket<?> tmp = this.addTicket_ticket;
++      this.addTicket_ticket = null; //reset
++      return ticketIn == tmp; // CraftBukkit
 +   }
 +
++   private @Nullable Ticket<?> addTicket_ticket;
+    private void func_219347_a(long p_219347_1_, Ticket<?> p_219347_3_) {
++      this.addTicket_ticket = null; //reset
+       SortedArraySet<Ticket<?>> sortedarrayset = this.func_229848_e_(p_219347_1_);
+       int i = func_229844_a_(sortedarrayset);
+       Ticket<?> ticket = sortedarrayset.func_226175_a_(p_219347_3_);
+@@ -143,9 +_,11 @@
+          this.field_219378_f.func_215491_b(p_219347_1_, p_219347_3_.func_219477_b(), true);
+       }
+ 
++      this.addTicket_ticket = ticket;
+    }
++   //Magma end
+ 
+-   private void func_219349_b(long p_219349_1_, Ticket<?> p_219349_3_) {
 +   private void release(long p_219349_1_, Ticket<?> p_219349_3_) {
        SortedArraySet<Ticket<?>> sortedarrayset = this.func_229848_e_(p_219349_1_);
        if (sortedarrayset.remove(p_219349_3_)) {
        }
-@@ -155,24 +_,71 @@
+@@ -155,7 +_,38 @@
        }
  
        this.field_219378_f.func_215491_b(p_219349_1_, func_229844_a_(sortedarrayset), false);
@@ -121,14 +129,13 @@
 +
 +   // CraftBukkit - start
 +   public <T> boolean addTicketAtLevel(TicketType<T> ticketType, ChunkPos chunkcoordintpair, int level, T identifier) {
-+      return this.addTicket(chunkcoordintpair.func_201841_a(), new Ticket<>(ticketType, level, identifier));
++      return this.addTicketB(chunkcoordintpair.func_201841_a(), new Ticket<>(ticketType, level, identifier));
 +   }
 +   // CraftBukkit - end
  
     public <T> void func_219356_a(TicketType<T> p_219356_1_, ChunkPos p_219356_2_, int p_219356_3_, T p_219356_4_) {
--      this.func_219347_a(p_219356_2_.func_201841_a(), new Ticket<>(p_219356_1_, p_219356_3_, p_219356_4_));
-+      this.addTicket(p_219356_2_.func_201841_a(), new Ticket<>(p_219356_1_, p_219356_3_, p_219356_4_));
-    }
+       this.func_219347_a(p_219356_2_.func_201841_a(), new Ticket<>(p_219356_1_, p_219356_3_, p_219356_4_));
+@@ -163,8 +_,16 @@
  
     public <T> void func_219345_b(TicketType<T> p_219345_1_, ChunkPos p_219345_2_, int p_219345_3_, T p_219345_4_) {
        Ticket<T> ticket = new Ticket<>(p_219345_1_, p_219345_3_, p_219345_4_);
@@ -146,9 +153,8 @@
 +   // CraftBukkit - end
  
     public <T> void func_219331_c(TicketType<T> p_219331_1_, ChunkPos p_219331_2_, int p_219331_3_, T p_219331_4_) {
--      this.func_219347_a(p_219331_2_.func_201841_a(), new Ticket<>(p_219331_1_, 33 - p_219331_3_, p_219331_4_));
-+      this.addTicket(p_219331_2_.func_201841_a(), new Ticket<>(p_219331_1_, 33 - p_219331_3_, p_219331_4_));
-    }
+       this.func_219347_a(p_219331_2_.func_201841_a(), new Ticket<>(p_219331_1_, 33 - p_219331_3_, p_219331_4_));
+@@ -172,7 +_,15 @@
  
     public <T> void func_219362_d(TicketType<T> p_219362_1_, ChunkPos p_219362_2_, int p_219362_3_, T p_219362_4_) {
        Ticket<T> ticket = new Ticket<>(p_219362_1_, 33 - p_219362_3_, p_219362_4_);
@@ -157,7 +163,7 @@
 +   }
 +
 +   public <T> void registerTicking(TicketType<T> type, ChunkPos pos, int distance, T value) {
-+      this.addTicket(pos.func_201841_a(), new Ticket<>(type, 33 - distance, value, true));
++      this.func_219347_a(pos.func_201841_a(), new Ticket<>(type, 33 - distance, value, true));
 +   }
 +
 +   public <T> void releaseTicking(TicketType<T> type, ChunkPos pos, int distance, T value) {
@@ -165,12 +171,9 @@
     }
  
     private SortedArraySet<Ticket<?>> func_229848_e_(long p_229848_1_) {
-@@ -184,9 +_,9 @@
-    protected void func_219364_a(ChunkPos p_219364_1_, boolean p_219364_2_) {
-       Ticket<ChunkPos> ticket = new Ticket<>(TicketType.field_219491_d, 31, p_219364_1_);
+@@ -186,7 +_,7 @@
        if (p_219364_2_) {
--         this.func_219347_a(p_219364_1_.func_201841_a(), ticket);
-+         this.addTicket(p_219364_1_.func_201841_a(), ticket);
+          this.func_219347_a(p_219364_1_.func_201841_a(), ticket);
        } else {
 -         this.func_219349_b(p_219364_1_.func_201841_a(), ticket);
 +         this.removeTicket(p_219364_1_.func_201841_a(), ticket);
@@ -207,15 +210,6 @@
     class ChunkTicketTracker extends ChunkDistanceGraph {
        public ChunkTicketTracker() {
           super(ChunkManager.field_219249_a + 2, 16, 256);
-@@ -358,7 +_,7 @@
-                TicketManager.this.field_219385_m.func_212871_a_(ChunkTaskPriorityQueueSorter.func_219069_a(() -> {
-                   TicketManager.this.field_219388_p.execute(() -> {
-                      if (this.func_215505_c(this.func_215471_c(p_215504_1_))) {
--                        TicketManager.this.func_219347_a(p_215504_1_, ticket);
-+                        TicketManager.this.addTicket(p_215504_1_, ticket);
-                         TicketManager.this.field_219387_o.add(p_215504_1_);
-                      } else {
-                         TicketManager.this.field_219386_n.func_212871_a_(ChunkTaskPriorityQueueSorter.func_219073_a(() -> {
 @@ -372,7 +_,7 @@
              } else {
                 TicketManager.this.field_219386_n.func_212871_a_(ChunkTaskPriorityQueueSorter.func_219073_a(() -> {
