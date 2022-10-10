@@ -29,31 +29,62 @@
     private final IWorldPosCallable field_217033_c;
     private final IntReferenceHolder field_217034_d = IntReferenceHolder.func_221492_a();
     private Runnable field_217035_e = () -> {
-@@ -36,12 +_,24 @@
-          LoomContainer.this.func_75130_a(this);
-          LoomContainer.this.field_217035_e.run();
-       }
-+      // CraftBukkit start
-+      @Override
-+      public Location getLocation() {
-+         return field_217040_j.getLocation();
-+      }
-+      // CraftBukkit end
-    };
-    private final IInventory field_217041_k = new Inventory(1) {
-       public void func_70296_d() {
-          super.func_70296_d();
-          LoomContainer.this.field_217035_e.run();
-       }
-+      // CraftBukkit start
-+      @Override
-+      public Location getLocation() {
-+         return field_217041_k.getLocation();
-+      }
-+      // CraftBukkit end
-    };
+@@ -30,19 +_,8 @@
+    private final Slot field_217038_h;
+    private final Slot field_217039_i;
+    private long field_226622_j_;
+-   private final IInventory field_217040_j = new Inventory(3) {
+-      public void func_70296_d() {
+-         super.func_70296_d();
+-         LoomContainer.this.func_75130_a(this);
+-         LoomContainer.this.field_217035_e.run();
+-      }
+-   };
+-   private final IInventory field_217041_k = new Inventory(1) {
+-      public void func_70296_d() {
+-         super.func_70296_d();
+-         LoomContainer.this.field_217035_e.run();
+-      }
+-   };
++   private final IInventory field_217040_j;
++   private final IInventory field_217041_k;
  
     public LoomContainer(int p_i50073_1_, PlayerInventory p_i50073_2_) {
+       this(p_i50073_1_, p_i50073_2_, IWorldPosCallable.field_221489_a);
+@@ -50,6 +_,33 @@
+ 
+    public LoomContainer(int p_i50074_1_, PlayerInventory p_i50074_2_, final IWorldPosCallable p_i50074_3_) {
+       super(ContainerType.field_221524_r, p_i50074_1_);
++      //Magma start - add location
++      this.field_217040_j = new Inventory(3) {
++         public void func_70296_d() {
++            super.func_70296_d();
++            LoomContainer.this.func_75130_a(this);
++            LoomContainer.this.field_217035_e.run();
++         }
++         // CraftBukkit start
++         @Override
++         public Location getLocation() {
++            return p_i50074_3_.getLocation();
++         }
++         // CraftBukkit end
++      };
++      this.field_217041_k = new Inventory(1) {
++         public void func_70296_d() {
++            super.func_70296_d();
++            LoomContainer.this.field_217035_e.run();
++         }
++         // CraftBukkit start
++         @Override
++         public Location getLocation() {
++            return p_i50074_3_.getLocation();
++         }
++         // CraftBukkit end
++      };
++      //Magma end
+       this.field_217033_c = p_i50074_3_;
+       this.field_217036_f = this.func_75146_a(new Slot(this.field_217040_j, 0, 13, 26) {
+          public boolean func_75214_a(ItemStack p_75214_1_) {
 @@ -101,6 +_,7 @@
        }
  

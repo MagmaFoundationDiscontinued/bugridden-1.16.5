@@ -1,6 +1,6 @@
 --- a/net/minecraft/inventory/container/CartographyContainer.java
 +++ b/net/minecraft/inventory/container/CartographyContainer.java
-@@ -14,8 +_,29 @@
+@@ -14,22 +_,33 @@
  import net.minecraft.util.SoundCategory;
  import net.minecraft.util.SoundEvents;
  import net.minecraft.world.storage.MapData;
@@ -29,34 +29,58 @@
 +
     private final IWorldPosCallable field_216999_d;
     private long field_226605_f_;
-    public final IInventory field_216998_c = new Inventory(2) {
-@@ -23,12 +_,26 @@
-          CartographyContainer.this.func_75130_a(this);
-          super.func_70296_d();
-       }
-+
-+      // CraftBukkit start
-+      @Override
-+      public Location getLocation() {
-+         return field_216998_c.getLocation();
-+      }
-+      // CraftBukkit end
-    };
-    private final CraftResultInventory field_217001_f = new CraftResultInventory() {
-       public void func_70296_d() {
-          CartographyContainer.this.func_75130_a(this);
-          super.func_70296_d();
-       }
-+
-+      // CraftBukkit start
-+      @Override
-+      public Location getLocation() {
-+         return field_216998_c.getLocation();
-+      }
-+      // CraftBukkit end
-    };
+-   public final IInventory field_216998_c = new Inventory(2) {
+-      public void func_70296_d() {
+-         CartographyContainer.this.func_75130_a(this);
+-         super.func_70296_d();
+-      }
+-   };
+-   private final CraftResultInventory field_217001_f = new CraftResultInventory() {
+-      public void func_70296_d() {
+-         CartographyContainer.this.func_75130_a(this);
+-         super.func_70296_d();
+-      }
+-   };
++   public final IInventory field_216998_c;
++   private final CraftResultInventory field_217001_f;
  
     public CartographyContainer(int p_i50093_1_, PlayerInventory p_i50093_2_) {
+       this(p_i50093_1_, p_i50093_2_, IWorldPosCallable.field_221489_a);
+@@ -37,6 +_,34 @@
+ 
+    public CartographyContainer(int p_i50094_1_, PlayerInventory p_i50094_2_, final IWorldPosCallable p_i50094_3_) {
+       super(ContainerType.field_226625_v_, p_i50094_1_);
++      //Magma start - add location
++      this.field_216998_c = new Inventory(2) {
++         public void func_70296_d() {
++            CartographyContainer.this.func_75130_a(this);
++            super.func_70296_d();
++         }
++
++         // CraftBukkit start
++         @Override
++         public Location getLocation() {
++            return p_i50094_3_.getLocation();
++         }
++         // CraftBukkit end
++      };
++      this.field_217001_f = new CraftResultInventory() {
++         public void func_70296_d() {
++            CartographyContainer.this.func_75130_a(this);
++            super.func_70296_d();
++         }
++
++         // CraftBukkit start
++         @Override
++         public Location getLocation() {
++            return p_i50094_3_.getLocation();
++         }
++         // CraftBukkit end
++      };
++      //Magma end
+       this.field_216999_d = p_i50094_3_;
+       this.func_75146_a(new Slot(this.field_216998_c, 0, 15, 15) {
+          public boolean func_75214_a(ItemStack p_75214_1_) {
 @@ -80,9 +_,11 @@
           this.func_75146_a(new Slot(p_i50094_2_, k, 8 + k * 18, 142));
        }
