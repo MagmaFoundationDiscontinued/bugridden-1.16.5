@@ -11,18 +11,18 @@
  
  public class StonecutterContainer extends Container {
     private final IWorldPosCallable field_217088_g;
-@@ -37,9 +_,31 @@
-          StonecutterContainer.this.func_75130_a(this);
-          StonecutterContainer.this.field_217094_m.run();
-       }
-+
-+      // CraftBukkit start
-+      @Override
-+      public Location getLocation() {
-+         return field_217088_g.getLocation();
-+      }
-+      // CraftBukkit end
+@@ -31,21 +_,46 @@
+    final Slot field_217086_e;
+    private Runnable field_217094_m = () -> {
     };
+-   public final IInventory field_217087_f = new Inventory(1) {
+-      public void func_70296_d() {
+-         super.func_70296_d();
+-         StonecutterContainer.this.func_75130_a(this);
+-         StonecutterContainer.this.field_217094_m.run();
+-      }
+-   };
++   public final IInventory field_217087_f;
     private final CraftResultInventory field_217095_n = new CraftResultInventory();
  
 +   // CraftBukkit start
@@ -43,6 +43,28 @@
     public StonecutterContainer(int p_i50059_1_, PlayerInventory p_i50059_2_) {
        this(p_i50059_1_, p_i50059_2_, IWorldPosCallable.field_221489_a);
     }
+ 
+    public StonecutterContainer(int p_i50060_1_, PlayerInventory p_i50060_2_, final IWorldPosCallable p_i50060_3_) {
+       super(ContainerType.field_221529_w, p_i50060_1_);
++      //Magma start - add location
++      this.field_217087_f = new Inventory(1) {
++         public void func_70296_d() {
++            super.func_70296_d();
++            StonecutterContainer.this.func_75130_a(this);
++            StonecutterContainer.this.field_217094_m.run();
++         }
++
++         // CraftBukkit start
++         @Override
++         public Location getLocation() {
++            return p_i50060_3_.getLocation();
++         }
++         // CraftBukkit end
++      };
++      //Magma end
+       this.field_217088_g = p_i50060_3_;
+       this.field_217090_i = p_i50060_2_.field_70458_d.field_70170_p;
+       this.field_217085_d = this.func_75146_a(new Slot(this.field_217087_f, 0, 20, 33));
 @@ -85,6 +_,7 @@
        }
  

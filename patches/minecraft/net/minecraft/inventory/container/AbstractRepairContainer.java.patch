@@ -1,13 +1,46 @@
 --- a/net/minecraft/inventory/container/AbstractRepairContainer.java
 +++ b/net/minecraft/inventory/container/AbstractRepairContainer.java
-@@ -9,6 +_,7 @@
+@@ -9,15 +_,12 @@
  import net.minecraft.inventory.Inventory;
  import net.minecraft.item.ItemStack;
  import net.minecraft.util.IWorldPosCallable;
++import org.bukkit.Location;
 +import org.bukkit.craftbukkit.v1_16_R3.inventory.CraftInventoryView;
  
  public abstract class AbstractRepairContainer extends Container {
     protected final CraftResultInventory field_234642_c_ = new CraftResultInventory();
+-   protected final IInventory field_234643_d_ = new Inventory(2) {
+-      public void func_70296_d() {
+-         super.func_70296_d();
+-         AbstractRepairContainer.this.func_75130_a(this);
+-      }
+-   };
++   protected final IInventory field_234643_d_;
+    protected final IWorldPosCallable field_234644_e_;
+    protected final PlayerEntity field_234645_f_;
+ 
+@@ -29,6 +_,21 @@
+ 
+    public AbstractRepairContainer(@Nullable ContainerType<?> p_i231587_1_, int p_i231587_2_, PlayerInventory p_i231587_3_, IWorldPosCallable p_i231587_4_) {
+       super(p_i231587_1_, p_i231587_2_);
++      //Magma start - add location
++      this.field_234643_d_ = new Inventory(2) {
++         public void func_70296_d() {
++            super.func_70296_d();
++            AbstractRepairContainer.this.func_75130_a(this);
++         }
++
++         // CraftBukkit start
++         @Override
++         public Location getLocation() {
++            return p_i231587_4_.getLocation();
++         }
++         // CraftBukkit end
++      };
++      //Magma end
+       this.field_234644_e_ = p_i231587_4_;
+       this.field_234645_f_ = p_i231587_3_.field_70458_d;
+       this.func_75146_a(new Slot(this.field_234643_d_, 0, 27, 47));
 @@ -77,6 +_,7 @@
     }
  

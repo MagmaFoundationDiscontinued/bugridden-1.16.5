@@ -12,7 +12,7 @@
  import net.minecraft.enchantment.EnchantmentData;
  import net.minecraft.enchantment.EnchantmentHelper;
  import net.minecraft.entity.player.PlayerEntity;
-@@ -23,6 +_,16 @@
+@@ -23,14 +_,19 @@
  import net.minecraft.util.registry.Registry;
  import net.minecraftforge.api.distmarker.Dist;
  import net.minecraftforge.api.distmarker.OnlyIn;
@@ -28,22 +28,17 @@
 +import org.bukkit.event.enchantment.PrepareItemEnchantEvent;
  
  public class EnchantmentContainer extends Container {
-    private final IInventory field_75168_e = new Inventory(2) {
-@@ -30,6 +_,13 @@
-          super.func_70296_d();
-          EnchantmentContainer.this.func_75130_a(this);
-       }
-+
-+      // CraftBukkit start
-+      @Override
-+      public Location getLocation() {
-+         return field_217006_g.getLocation();
-+      }
-+      // CraftBukkit end
-    };
+-   private final IInventory field_75168_e = new Inventory(2) {
+-      public void func_70296_d() {
+-         super.func_70296_d();
+-         EnchantmentContainer.this.func_75130_a(this);
+-      }
+-   };
++   private final IInventory field_75168_e;
     private final IWorldPosCallable field_217006_g;
     private final Random field_75169_l = new Random();
-@@ -38,6 +_,11 @@
+    private final IntReferenceHolder field_178149_f = IntReferenceHolder.func_221492_a();
+@@ -38,12 +_,32 @@
     public final int[] field_185001_h = new int[]{-1, -1, -1};
     public final int[] field_185002_i = new int[]{-1, -1, -1};
  
@@ -55,6 +50,27 @@
     public EnchantmentContainer(int p_i50085_1_, PlayerInventory p_i50085_2_) {
        this(p_i50085_1_, p_i50085_2_, IWorldPosCallable.field_221489_a);
     }
+ 
+    public EnchantmentContainer(int p_i50086_1_, PlayerInventory p_i50086_2_, IWorldPosCallable p_i50086_3_) {
+       super(ContainerType.field_221519_m, p_i50086_1_);
++      //Magma start - add location
++      this.field_75168_e = new Inventory(2) {
++         public void func_70296_d() {
++            super.func_70296_d();
++            EnchantmentContainer.this.func_75130_a(this);
++         }
++
++         // CraftBukkit start
++         @Override
++         public Location getLocation() {
++            return p_i50086_3_.getLocation();
++         }
++         // CraftBukkit end
++      };
++      //Magma end
+       this.field_217006_g = p_i50086_3_;
+       this.func_75146_a(new Slot(this.field_75168_e, 0, 15, 47) {
+          public boolean func_75214_a(ItemStack p_75214_1_) {
 @@ -56,7 +_,7 @@
        });
        this.func_75146_a(new Slot(this.field_75168_e, 1, 35, 47) {
