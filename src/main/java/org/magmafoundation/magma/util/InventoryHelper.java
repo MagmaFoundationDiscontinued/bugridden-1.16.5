@@ -23,7 +23,6 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import org.bukkit.craftbukkit.v1_16_R3.block.CraftBlockEntityState;
-import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
 import org.magmafoundation.magma.craftbukkit.inventory.CraftCustomInventory;
 
@@ -70,7 +69,7 @@ public class InventoryHelper {
             // Magma start - add forge inventory support
         } else if (state instanceof CraftBlockEntityState) {
             TileEntity tileEntity = ((CraftBlockEntityState) state).getTileEntity();
-            if (tileEntity instanceof Inventory) {
+            if (tileEntity instanceof IInventory) {
                 return new CraftCustomInventory((IInventory) tileEntity);
             }
         }
