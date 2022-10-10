@@ -39,9 +39,12 @@ public class ProxyMethodHandles_Lookup {
             switch (name) {
                 case "getField":
                 case "getDeclaredField":
+                    type = MethodType.methodType(type.returnType(), new Class[]{Class.class, String.class});
+                    clazz = ProxyClass.class;
+                    break;
                 case "getMethod":
                 case "getDeclaredMethod":
-                    type = MethodType.methodType(type.returnType(), new Class[]{Class.class, String.class});
+                    type = MethodType.methodType(type.returnType(), new Class[]{Class.class, String.class, Class[].class});
                     clazz = ProxyClass.class;
                     break;
                 default:
