@@ -704,6 +704,14 @@
        this.func_70071_h_();
        if (this.func_184218_aH()) {
           this.func_184187_bx().func_184232_k(this);
+@@ -1615,7 +_,6 @@
+       return this.func_184205_a(p_184220_1_, false);
+    }
+ 
+-   @OnlyIn(Dist.CLIENT)
+    public boolean func_203003_aK() {
+       return this instanceof LivingEntity;
+    }
 @@ -1627,6 +_,7 @@
           }
        }
