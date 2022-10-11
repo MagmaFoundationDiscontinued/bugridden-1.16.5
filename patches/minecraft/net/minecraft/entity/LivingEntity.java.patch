@@ -401,7 +401,6 @@
 +   }
 +
 +   public boolean addEffect(EffectInstance effectInstanceIn, EntityPotionEffectEvent.Cause cause) {
-+      org.spigotmc.AsyncCatcher.catchOp("effect add"); // Spigot
 +      if (isTickingEffects) {
 +         effectsToProcess.add(new ProcessableEffect(effectInstanceIn, cause));
 +         return true;
@@ -412,7 +411,6 @@
        } else {
 -         EffectInstance effectinstance = this.field_70713_bf.get(p_195064_1_.func_188419_a());
 +         EffectInstance effectinstance = this.field_70713_bf.get(effectInstanceIn.func_188419_a());
-+         net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.living.PotionEvent.PotionAddedEvent(this, effectinstance, effectInstanceIn));
 +
 +         // CraftBukkit start
 +         boolean override = false;
@@ -425,6 +423,8 @@
 +            return false;
 +         }
 +         // CraftBukkit end
++
++         net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.living.PotionEvent.PotionAddedEvent(this, effectinstance, effectInstanceIn));
 +
           if (effectinstance == null) {
 -            this.field_70713_bf.put(p_195064_1_.func_188419_a(), p_195064_1_);
