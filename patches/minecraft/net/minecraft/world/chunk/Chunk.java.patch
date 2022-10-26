@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/chunk/Chunk.java
 +++ b/net/minecraft/world/chunk/Chunk.java
-@@ -5,29 +_,30 @@
+@@ -5,22 +_,25 @@
  import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
  import it.unimi.dsi.fastutil.longs.LongSet;
  import it.unimi.dsi.fastutil.shorts.ShortList;
@@ -28,14 +28,7 @@
  import net.minecraft.crash.CrashReport;
  import net.minecraft.crash.CrashReportCategory;
  import net.minecraft.crash.ReportedException;
- import net.minecraft.entity.Entity;
- import net.minecraft.entity.EntityType;
--import net.minecraft.entity.boss.dragon.EnderDragonEntity;
--import net.minecraft.entity.boss.dragon.EnderDragonPartEntity;
- import net.minecraft.fluid.Fluid;
- import net.minecraft.fluid.FluidState;
- import net.minecraft.fluid.Fluids;
-@@ -53,746 +_,867 @@
+@@ -53,746 +_,868 @@
  import net.minecraft.world.lighting.WorldLightManager;
  import net.minecraft.world.server.ChunkHolder;
  import net.minecraft.world.server.ServerWorld;
@@ -1287,8 +1280,9 @@
 +						p_177414_3_.add(entity);
 +					}
 +
-+					if (entity.isMultipartEntity()) {
-+						for (net.minecraftforge.entity.PartEntity<?> enderdragonpartentity : entity.getParts()) {
++					if (false) // // Forge: Fix MC-158205: Moved into World.getEntities()
++					if (entity instanceof EnderDragonEntity) {
++						for(EnderDragonPartEntity enderdragonpartentity : ((EnderDragonEntity)entity).func_213404_dT()) {
 +							if (enderdragonpartentity != p_177414_1_ && enderdragonpartentity.func_174813_aQ().func_72326_a(p_177414_2_) && (p_177414_4_ == null || p_177414_4_.test(enderdragonpartentity))) {
 +								p_177414_3_.add(enderdragonpartentity);
 +							}
