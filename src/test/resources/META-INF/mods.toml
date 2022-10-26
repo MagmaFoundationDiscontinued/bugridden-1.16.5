@@ -80,3 +80,5 @@ license="LGPL v2.1"
     modId="tool_interact_test"
 [[mods]]
     modId="custom_elytra_test"
+[[mods]]
+    modId="audio_stream_test"
