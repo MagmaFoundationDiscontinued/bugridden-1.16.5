@@ -166,7 +166,7 @@ project(':forge') {
 
     ext {
         SPEC_VERSION = '36.2' // This is overwritten by git tag, but here so dev time doesnt explode
-        // The new versioning sceme is <MCVersion>-<ForgeMC>.<RB>.<CommitsSinceRB>
+        // The new versioning scheme is <MCVersion>-<ForgeMC>.<RB>.<CommitsSinceRB>
         // ForgeMC is a unique identifier for every MC version we have supported.
         // Essentially, the same as the old, except dropping the first number, and the builds are no longer unique.
         MCP_ARTIFACT = project(':mcp').mcp.config.get()
@@ -175,7 +175,7 @@ project(':forge') {
         VERSION_JSON = project(':mcp').file('build/mcp/downloadJson/version.json')
         BINPATCH_TOOL = 'net.minecraftforge:binarypatcher:1.0.12:fatjar'
         INSTALLER_TOOLS = 'net.minecraftforge:installertools:1.2.6'
-        FORGE_VERSION = '36.2.35'
+        FORGE_VERSION = '36.2.39'
     }
 
     version "1.16.5-$FORGE_VERSION-" + versioning.info.commit.substring(0, 8) // Use 8 characters for the commit hash
