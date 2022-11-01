@@ -504,10 +504,16 @@
     public double func_70092_e(double p_70092_1_, double p_70092_3_, double p_70092_5_) {
        double d0 = this.func_226277_ct_() - p_70092_1_;
        double d1 = this.func_226278_cu_() - p_70092_3_;
-@@ -1297,6 +_,7 @@
+@@ -1297,6 +_,13 @@
        return false;
     }
  
++   // CraftBukkit start - collidable API
++   public boolean canCollideWithBukkit(Entity entity) {
++      return func_70104_M();
++   }
++   // CraftBukkit end
++
 +
     public void func_191956_a(Entity p_191956_1_, int p_191956_2_, DamageSource p_191956_3_) {
        if (p_191956_1_ instanceof ServerPlayerEntity) {
