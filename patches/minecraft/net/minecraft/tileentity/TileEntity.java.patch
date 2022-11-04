@@ -8,10 +8,11 @@
  import net.minecraft.network.play.server.SUpdateTileEntityPacket;
  import net.minecraft.util.Mirror;
  import net.minecraft.util.ResourceLocation;
-@@ -15,20 +_,35 @@
+@@ -15,20 +_,36 @@
  import net.minecraftforge.api.distmarker.OnlyIn;
  import org.apache.logging.log4j.LogManager;
  import org.apache.logging.log4j.Logger;
++import org.bukkit.Location;
 +import org.bukkit.craftbukkit.v1_16_R3.SpigotTimings;
 +import org.bukkit.craftbukkit.v1_16_R3.persistence.CraftPersistentDataContainer;
 +import org.bukkit.craftbukkit.v1_16_R3.persistence.CraftPersistentDataTypeRegistry;
@@ -114,7 +115,7 @@
     public void func_222814_r() {
        if (!this.field_222816_g) {
           this.field_222816_g = true;
-@@ -183,4 +_,14 @@
+@@ -183,4 +_,21 @@
           }, this::func_174877_v);
        }
     }
@@ -128,4 +129,11 @@
 +      return InventoryHelper.getHolder(field_145850_b, field_174879_c, useSnapshot);
 +   }
 +   // CraftBukkit start
++
++   //Magma start - location
++   public Location getLocation() {
++      if (this.field_145850_b == null) return null;
++      return new Location(this.field_145850_b.getWorldCB(), this.field_174879_c.func_177958_n(), this.field_174879_c.func_177956_o(), this.field_174879_c.func_177952_p());
++   }
++   //Magma end
  }
