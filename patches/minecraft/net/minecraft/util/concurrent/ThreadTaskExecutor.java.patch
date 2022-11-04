@@ -1,0 +1,10 @@
+--- a/net/minecraft/util/concurrent/ThreadTaskExecutor.java
++++ b/net/minecraft/util/concurrent/ThreadTaskExecutor.java
+@@ -44,7 +_,6 @@
+       return this.field_213171_b;
+    }
+ 
+-   @OnlyIn(Dist.CLIENT)
+    public <V> CompletableFuture<V> func_213169_a(Supplier<V> p_213169_1_) {
+       return this.func_213164_aw() ? CompletableFuture.supplyAsync(p_213169_1_, this) : CompletableFuture.completedFuture(p_213169_1_.get());
+    }
