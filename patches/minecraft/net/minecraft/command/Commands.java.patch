@@ -44,7 +44,7 @@
        AdvancementCommand.func_198199_a(this.field_197062_b);
        AttributeCommand.func_241003_a_(this.field_197062_b);
        ExecuteCommand.func_198378_a(this.field_197062_b);
-@@ -186,16 +_,59 @@
+@@ -186,17 +_,63 @@
        if (p_i232148_1_.field_237219_d_) {
           PublishCommand.func_198581_a(this.field_197062_b);
        }
@@ -88,10 +88,12 @@
 +      if (sender.func_197023_e().getServerCB().getCommandBlockOverride(args[0])) {
 +         args[0] = "minecraft:" + args[0];
 +      }
-+      return this.func_197059_a(sender, joiner.join(args));
++      String newCommand = joiner.join(args);
++      return this.handleCommand(sender, newCommand, newCommand, false);
 +   }
 +
 +   public String labell;
++   private boolean stripSlash = true;
     public int func_197059_a(CommandSource p_197059_1_, String p_197059_2_) {
 +      if (labell == null) labell = p_197059_2_;
 +      // CraftBukkit end
@@ -103,8 +105,10 @@
 +      else label = labell;
 +      p_197059_2_ = bukevent.getCommand();
        StringReader stringreader = new StringReader(p_197059_2_);
++
        if (stringreader.canRead() && stringreader.peek() == '/') {
           stringreader.skip();
+       }
 @@ -205,7 +_,9 @@
  
        try {
@@ -125,7 +129,7 @@
                 });
                 if (j > 10) {
                    iformattabletextcomponent1.func_240702_b_("...");
-@@ -254,19 +_,78 @@
+@@ -254,19 +_,80 @@
           return 0;
        } finally {
           p_197059_1_.func_197028_i().func_213185_aS().func_76319_b();
@@ -133,6 +137,7 @@
 -   }
 -
 +         labell = null;
++         stripSlash = true;
 +      }
 +   }
 +
@@ -148,8 +153,9 @@
 +      return Optional.of(event);
 +   }
 +
-+   public int handleCommand(CommandSource source, String command, String l) {
++   public int handleCommand(CommandSource source, String command, String l, boolean stripSlash) {
 +      labell = l;
++      this.stripSlash = stripSlash;
 +      return func_197059_a(source, command);
 +   }
 +
