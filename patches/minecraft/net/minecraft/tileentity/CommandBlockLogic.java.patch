@@ -8,15 +8,24 @@
  
  public abstract class CommandBlockLogic implements ICommandSource {
     private static final SimpleDateFormat field_145766_a = new SimpleDateFormat("HH:mm:ss");
-@@ -34,6 +_,11 @@
-    private ITextComponent field_145762_d;
+@@ -35,6 +_,11 @@
     private String field_145763_e = "";
     private ITextComponent field_145761_f = field_226655_c_;
-+
+ 
 +   // CraftBukkit start
 +   @Override
 +   public abstract CommandSender getBukkitSender(CommandSource wrapper);
 +   // CraftBukkit end
- 
++
     public int func_145760_g() {
        return this.field_145764_b;
+    }
+@@ -124,7 +_,7 @@
+                      }
+ 
+                   });
+-                  minecraftserver.func_195571_aL().func_197059_a(commandsource, this.field_145763_e);
++                  minecraftserver.func_195571_aL().dispatchServerCommand(commandsource, this.field_145763_e); //CraftBukkit
+                } catch (Throwable throwable) {
+                   CrashReport crashreport = CrashReport.func_85055_a(throwable, "Executing command block");
+                   CrashReportCategory crashreportcategory = crashreport.func_85058_a("Command to be executed");

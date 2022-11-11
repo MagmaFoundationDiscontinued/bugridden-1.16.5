@@ -56,7 +56,7 @@ public class ForgeCommandWrapper extends BukkitCommand {
 
         CommandSource icommandlistener = getListener(sender);
         dispatcher.setForge(true);
-        dispatcher.handleCommand(icommandlistener, toDispatcher(args, getName()), toDispatcher(args, commandLabel));
+        dispatcher.handleCommand(icommandlistener, toDispatcher(args, getName()), toDispatcher(args, commandLabel), true);
         dispatcher.setForge(false);
         return true;
     }
