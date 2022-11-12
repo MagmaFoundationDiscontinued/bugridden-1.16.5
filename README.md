@@ -9,6 +9,9 @@
 [![](https://img.shields.io/discord/612695539729039411.svg?logo=discord&logoWidth=18&colorB=7289DA)](https://discord.gg/magma)
 </div>
 
+# Note: This version is End Of Life and will no longer be updated.
+# Please use Magma [1.12.2](https://git.magmafoundation.org/magmafoundation/Magma) or [1.18.2](https://git.magmafoundation.org/magmafoundation/Magma-1-18-x) instead.
+
 ## ❓ About
 
 Magma is the next generation of hybrid minecraft server softwares.
