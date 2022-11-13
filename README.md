@@ -9,8 +9,10 @@
 [![](https://img.shields.io/discord/612695539729039411.svg?logo=discord&logoWidth=18&colorB=7289DA)](https://discord.gg/magma)
 </div>
 
-# Note: This version is End Of Life and will no longer be updated.
-# Please use Magma [1.12.2](https://git.magmafoundation.org/magmafoundation/Magma) or [1.18.2](https://git.magmafoundation.org/magmafoundation/Magma-1-18-x) instead.
+# ❗ Note: This version is End Of Life and will no longer be updated.
+Please use Magma [1.12.2](https://git.magmafoundation.org/magmafoundation/Magma) or [1.18.2](https://git.magmafoundation.org/magmafoundation/Magma-1-18-x) instead.
+
+If you need a 1.16 Forge/Bukkit implementation, checkout [Mohist](https://github.com/MohistMC/Mohist/tree/1.16.5) (active) or [Arclight](https://github.com/IzzelAliz/Arclight/tree/1.16) (LTS).
 
 ## ❓ About
 
