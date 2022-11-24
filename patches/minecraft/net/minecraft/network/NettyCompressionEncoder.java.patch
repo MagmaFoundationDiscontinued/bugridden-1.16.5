@@ -13,9 +13,9 @@
           packetbuffer.func_150787_b(0);
           packetbuffer.writeBytes(p_encode_2_);
        } else {
-+         if (!DISABLE_PACKET_DEBUG && i > 2097152) {
++         if (!DISABLE_PACKET_DEBUG && i > 8388608) { //Magma - 2097152 -> 8388608
 +            p_encode_2_.markReaderIndex();
-+            LOGGER.error("Attempted to send packet over maximum protocol size: {} > 2097152\nData:\n{}", i,
++            LOGGER.error("Attempted to send packet over maximum protocol size: {} > 8388608\nData:\n{}", i,
 +                    net.minecraftforge.fml.common.network.ByteBufUtils.getContentDump(p_encode_2_));
 +            p_encode_2_.resetReaderIndex();
 +         }
